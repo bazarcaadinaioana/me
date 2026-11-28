@@ -46,7 +46,7 @@ Impaginazione: formato 6 × 9 pollici, indice cliccabile con numeri di pagina, t
 ## ⚠️ Da fare prima di pubblicare
 
 1. **Revisione di Irina (indispensabile per Etsy).** Dal 22 ottobre 2026 Etsy vieta le "guide funzionali" generate con l'AI, anche se dichiarate. Il libro è stato generato con l'AI: per venderlo correttamente su Etsy serve un contributo reale e sostanziale di Irina. Segui la checklist in `consegna/pubblicazione-etsy-e-amazon.md` (riquadri "L'esperienza di Irina", prova dei prompt, riscrittura di introduzione e conclusione) e conserva le prove del lavoro.
-2. **Dichiarazioni AI.** Sono già nel colophon e nell'introduzione, pensate per essere valide su Etsy e su KDP. Su KDP rispondi "sì" a testo e immagini generati con l'AI (e a traduzione per l'edizione inglese).
+2. **Dichiarazioni AI.** Su richiesta dell'autrice, i libri non contengono più una nota sull'uso dell'AI (colophon e introduzione). Restano però obbligatorie le dichiarazioni **verso le piattaforme**: nell'inserzione Etsy (opzione sull'uso dell'AI e testo di trasparenza in `consegna/pubblicazione-etsy-e-amazon.md`) e nel modulo KDP ("sì" a testo e immagini generati con l'AI, e a traduzione per l'edizione inglese).
 3. **KDP Select.** Se un giorno iscrivi l'ebook a KDP Select, durante l'iscrizione non potrà essere venduto in digitale su Etsy.
 4. **Prezzi degli strumenti.** Alcuni derivano da fonti di terze parti (segnalato nel libro). Ricontrolla le pagine ufficiali alla data di uscita.
 

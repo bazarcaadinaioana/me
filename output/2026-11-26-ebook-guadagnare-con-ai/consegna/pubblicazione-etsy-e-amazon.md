@@ -54,7 +54,7 @@ Il libro è già impostato per KDP:
 
 - formato interno **6 × 9 pollici** (formato standard KDP), indice cliccabile, EPUB pronto per il caricamento come ebook Kindle;
 - copertina Kindle **1600 × 2560 px** (`copertine/copertina-*-kindle-1600x2560.png`);
-- dichiarazione AI già presente nel colophon e nell'introduzione;
+- nessuna nota sull'AI all'interno del libro (scelta editoriale dell'autrice): la dichiarazione si fa nel modulo KDP, come indicato sotto;
 - descrizione, 7 parole chiave e categorie in `descrizioni-e-seo-*.md`.
 
 **Nel modulo KDP, sezione contenuti AI:**

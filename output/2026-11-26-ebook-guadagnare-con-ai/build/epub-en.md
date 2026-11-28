@@ -70,12 +70,6 @@ AI tools change every month: new features appear, model names change, prices go 
 
 For this reason, before you buy a subscription or open a store, **always check the official pricing and policy pages**. It's a habit that will serve you throughout your working life, not just with this book. At the end of the book you'll find a list of official sources to consult.
 
-## A note on how this book was made
-
-In keeping with what it teaches, this book openly declares how it was made. **The text, diagrams and cover were generated with artificial intelligence tools**, based on an editorial project by the author, who defined its goals, structure and quality criteria and is responsible for its review, source checking and updates. This English edition was adapted from the Italian edition with the help of AI tools and then checked. Information about platforms, prices and regulations was verified against public sources.
-
-We say this because it's exactly the behavior we'll ask you to adopt: **use AI as a tool, disclose it clearly, and always take personal responsibility for the quality of what you sell**.
-
 This book is not tax, legal or financial advice. For decisions about taxes, contracts and legal structures, consult a qualified professional in your country.
 
 

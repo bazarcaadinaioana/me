@@ -70,12 +70,6 @@ Gli strumenti di intelligenza artificiale cambiano ogni mese: nascono funzioni n
 
 Per questo motivo, prima di acquistare un abbonamento o di aprire un negozio, **controlla sempre la pagina ufficiale dei prezzi e delle regole**. È un'abitudine che ti servirà per tutta la vita professionale, non solo con questo libro. In fondo al volume trovi l'elenco delle fonti ufficiali da consultare.
 
-## Una nota su come è stato realizzato questo libro
-
-Coerentemente con quanto insegna, questo libro dichiara apertamente come è nato. **Il testo, i diagrammi e la copertina sono stati generati con strumenti di intelligenza artificiale**, a partire da un progetto editoriale dell'autrice, che ne ha definito obiettivi, struttura e criteri di qualità e ne cura la revisione, la verifica delle fonti e gli aggiornamenti. Le informazioni su piattaforme, prezzi e norme sono state controllate su fonti pubbliche.
-
-Lo diciamo perché è esattamente il comportamento che ti chiederemo di adottare: **usare l'AI come strumento, dichiararlo con chiarezza, e rispondere sempre in prima persona della qualità di ciò che vendi**.
-
 Questo libro non costituisce consulenza fiscale, legale o finanziaria. Per le decisioni che riguardano tasse, contratti e forme giuridiche rivolgiti a un professionista abilitato nel tuo Paese.
 
 
