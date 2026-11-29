@@ -1,0 +1,9 @@
+/* Aggiunte per l'interno cartaceo KDP: niente fondi a piena pagina (nessun bleed), resa in bianco e nero */
+@page partpage { background: none; }
+section.part { color: var(--ink); padding-top: 2.6in; text-align: left; }
+section.part h1 { color: var(--ink); }
+section.part p { color: #3a4254; }
+section.part .plabel { color: #6b5a33; }
+/* toni leggermente più scuri: in B/N i colori chiari diventano grigi troppo tenui */
+.recap h3, section.chapter .clabel, ol li::marker { color: #6b5a33; }
+a { border-bottom: none; }

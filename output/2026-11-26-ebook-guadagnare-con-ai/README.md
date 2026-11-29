@@ -17,6 +17,7 @@ Autrice: **Irina B.**
 | 7 | Descrizione commerciale italiana | `consegna/descrizioni-e-seo-IT.md` |
 | 8 | Descrizione commerciale inglese | `consegna/descriptions-and-seo-EN.md` |
 | 9 | Parole chiave SEO | Negli stessi due file: titolo SEO e 13 tag per Etsy, 7 campi parole chiave e categorie per KDP, parole chiave generali |
+| + | **Pacchetto Amazon KDP** | `consegna/kdp/`: interno cartaceo 6×9 (PDF di stampa), copertina completa del cartaceo con dorso e retro (PDF, 300 dpi), copertine ebook JPG 1600×2560 e `SCHEDA-KDP.md` con ogni campo da compilare, descrizioni HTML, parole chiave, prezzi e checklist |
 | + | Guida alla pubblicazione con AI | `consegna/pubblicazione-etsy-e-amazon.md`: cosa dichiarare su Etsy e KDP, checklist di revisione di Irina, testi di trasparenza |
 
 ### Titoli (ottimizzati per la ricerca, conformi alle regole KDP)
@@ -55,8 +56,10 @@ Impaginazione: formato 6 × 9 pollici, indice cliccabile con numeri di pagina, t
 ```bash
 python3 build/diagrammi.py immagini      # diagrammi SVG
 python3 build/grafiche.py                # copertine e promo
-python3 build/build.py it                # PDF + EPUB italiano
-python3 build/build.py en                # PDF + EPUB inglese
+python3 build/kdp.py svg                 # diagrammi PNG per Kindle
+python3 build/build.py it                # PDF, interno cartaceo KDP ed EPUB italiano
+python3 build/build.py en                # idem inglese
+python3 build/kdp.py copertine           # copertine KDP (ebook JPG + cartaceo con dorso)
 ```
 
 Sorgenti modificabili in `sorgenti/it/` e `sorgenti/en/` (Markdown). Dipendenze: pandoc, weasyprint, beautifulsoup4, playwright (Chromium già presente).

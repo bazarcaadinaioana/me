@@ -20,7 +20,7 @@ META = {
    part="Parte", chapter="Capitolo", toc="Indice", edition="Edizione italiana · 2026",
    author="Irina B.",
    colophon=[
-     "<strong>Guadagnare con l'Intelligenza Artificiale</strong><br/>Prima edizione digitale, novembre 2026.",
+     "<strong>Guadagnare con l'Intelligenza Artificiale</strong><br/>Prima edizione, novembre 2026.",
      "Informazioni su piattaforme, prezzi e normative verificate a novembre 2026. Prezzi e regole cambiano frequentemente: verifica sempre le fonti ufficiali indicate in appendice.",
      "Questo libro ha scopo esclusivamente informativo e didattico. Non costituisce consulenza fiscale, legale o finanziaria e non garantisce alcun risultato economico. Tutti gli esempi economici sono ipotetici; i personaggi degli esempi sono immaginari.",
      "I nomi di prodotti e servizi citati sono marchi dei rispettivi proprietari e sono usati a solo scopo descrittivo. Nessuna affiliazione o sponsorizzazione.",
@@ -32,7 +32,7 @@ META = {
    part="Part", chapter="Chapter", toc="Contents", edition="English edition · 2026",
    author="Irina B.",
    colophon=[
-     "<strong>Make Money with Artificial Intelligence</strong><br/>First digital edition, November 2026.",
+     "<strong>Make Money with Artificial Intelligence</strong><br/>First edition, November 2026.",
      "Information about platforms, prices and regulations was checked in November 2026. Prices and rules change often: always check the official sources listed in the appendix.",
      "This book is for information and educational purposes only. It is not tax, legal or financial advice and does not guarantee any financial result. All financial examples are hypothetical; the people in the examples are fictional.",
      "Product and service names mentioned are trademarks of their respective owners and are used for descriptive purposes only. No affiliation or sponsorship is implied.",
@@ -106,6 +106,15 @@ fc = FontConfiguration()
 HTML(string=doc, base_url=ROOT).write_pdf(pdf_path, stylesheets=[CSS(filename=os.path.join(B, "libro.css"), font_config=fc)], font_config=fc)
 print("PDF:", pdf_path)
 
+# ---------- Interno cartaceo KDP (6x9, senza copertina, senza bleed, stampabile in B/N) ----------
+KDP = os.path.join(OUT, "kdp"); os.makedirs(KDP, exist_ok=True)
+doc_print = doc.replace(f'<div class="cover"><img src="{META["cover"]}" alt=""/></div>', "")
+print_pdf = os.path.join(KDP, META["out"] + "-cartaceo-interno-6x9.pdf")
+HTML(string=doc_print, base_url=ROOT).write_pdf(print_pdf, stylesheets=[
+    CSS(filename=os.path.join(B, "libro.css"), font_config=fc),
+    CSS(filename=os.path.join(B, "stampa.css"), font_config=fc)], font_config=fc)
+print("PDF cartaceo:", print_pdf)
+
 # ---------- EPUB ----------
 pn = cn = 0
 def num(m):
@@ -116,11 +125,13 @@ def num(m):
     cn += 1; return f"# {cn}. {title} {{.chapter}}"
 md_epub = re.sub(r"^# (.+?) \{\.(part|chapter)\}\s*$", num, md, flags=re.M)
 md_epub = re.sub(r"\{\.unnumbered \.(front|appendix)\}", r"{.\1}", md_epub)
+# Kindle gestisce meglio le immagini raster: diagrammi in PNG (generati da build/kdp.py)
+md_epub = re.sub(r"immagini/(diagramma-[a-z0-9]+-(?:it|en))\.svg", r"immagini/png/\1.png", md_epub)
 open(os.path.join(B, f"epub-{LANG}.md"), "w", encoding="utf-8").write(md_epub)
 epub_path = os.path.join(OUT, META["out"] + ".epub")
 fonts = sorted(glob.glob(os.path.join(B, "fonts", "*.ttf")))
 cmd = ["pandoc", os.path.join(B, f"epub-{LANG}.md"), "-o", epub_path, "--toc", "--toc-depth=1", "--split-level=1",
-       "--css", os.path.join(B, "epub.css"), "--epub-cover-image", os.path.join(ROOT, META["cover"]),
+       "--css", os.path.join(B, "epub.css"), "--epub-cover-image", os.path.join(OUT, "kdp", META["out"] + "-copertina-ebook-1600x2560.jpg"),
        "--metadata", f"title={META['title']}", "--metadata", f"subtitle={META['subtitle']}",
        "--metadata", f"lang={LANG}", "--metadata", f"author={META['author']}",
        "--metadata", "date=2026-11", "--metadata", f"rights=© 2026",

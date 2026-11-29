@@ -180,7 +180,7 @@ Un modello linguistico è stato "addestrato" leggendo un'enorme quantità di tes
 
 Quando gli scrivi una domanda, il modello non "cerca la risposta" in un archivio. **Costruisce la risposta un pezzetto alla volta**, scegliendo ogni volta il pezzetto più adatto in base al contesto: la tua domanda, le istruzioni che hai dato, la conversazione precedente.
 
-![Come un modello linguistico costruisce una risposta: legge il contesto, calcola le continuazioni più probabili e ne sceglie una, un pezzo alla volta.](immagini/diagramma-token-it.svg)
+![Come un modello linguistico costruisce una risposta: legge il contesto, calcola le continuazioni più probabili e ne sceglie una, un pezzo alla volta.](immagini/png/diagramma-token-it.png)
 
 ### Che cosa sono i token
 
@@ -370,7 +370,7 @@ Ricordi il funzionamento dei modelli? Producono la continuazione più plausibile
 
 Per non dimenticare nulla, usa questo schema in cinque parti. Non è una formula magica: è una lista di controllo.
 
-![Il metodo RCOFE: Ruolo, Contesto, Obiettivo, Formato, Esempi e vincoli.](immagini/diagramma-prompt-it.svg)
+![Il metodo RCOFE: Ruolo, Contesto, Obiettivo, Formato, Esempi e vincoli.](immagini/png/diagramma-prompt-it.png)
 
 | Elemento | Domanda a cui risponde | Esempio |
 |---|---|---|
@@ -645,7 +645,7 @@ L'AI generativa crea opportunità in quattro direzioni:
 
 Nella Parte 2 analizzeremo dodici modi di guadagnare. Per orientarti, ecco come si distribuiscono per tipo di reddito e tempo necessario per vedere i primi risultati. Le valutazioni sono qualitative e indicative.
 
-![Matrice delle 12 attività: servizi (reddito più rapido, legato al tempo) e prodotti (reddito più lento, scalabile).](immagini/diagramma-matrice-it.svg)
+![Matrice delle 12 attività: servizi (reddito più rapido, legato al tempo) e prodotti (reddito più lento, scalabile).](immagini/png/diagramma-matrice-it.png)
 
 | Attività | Tipo | Primi incassi possibili | Scalabilità |
 |---|---|---|---|
@@ -3026,7 +3026,7 @@ Una **strategia di marketing** risponde a quattro domande: **a chi** parlo, **co
 
 Le persone raramente comprano al primo contatto. Attraversano fasi:
 
-![Il percorso del cliente: scoperta, interesse, fiducia, acquisto, fedeltà.](immagini/diagramma-funnel-it.svg)
+![Il percorso del cliente: scoperta, interesse, fiducia, acquisto, fedeltà.](immagini/png/diagramma-funnel-it.png)
 
 | Fase | Obiettivo | Contenuti tipici |
 |---|---|---|
@@ -4510,7 +4510,7 @@ Questo piano trasforma il libro in azione. In 30 giorni sceglierai un'attività,
 - Crea un **diario di progetto** (un documento in cui ogni giorno scrivi in 3 righe: cosa ho fatto, cosa ho imparato, cosa farò domani).
 - Decidi un budget massimo per i 30 giorni (consiglio: non più di 50–100 €).
 
-![Le quattro settimane del piano: scegliere, costruire, presentare, testare.](immagini/diagramma-30giorni-it.svg)
+![Le quattro settimane del piano: scegliere, costruire, presentare, testare.](immagini/png/diagramma-30giorni-it.png)
 
 ## Settimana 1 — Scegliere e validare
 

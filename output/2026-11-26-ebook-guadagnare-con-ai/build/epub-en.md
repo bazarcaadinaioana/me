@@ -180,7 +180,7 @@ A language model has been "trained" by reading an enormous quantity of text: boo
 
 When you type a question, the model doesn't "look up the answer" in an archive. **It builds the answer one small piece at a time**, each time choosing the most suitable piece based on context: your question, the instructions you gave, the previous conversation.
 
-![How a language model builds an answer: it reads the context, calculates the most likely continuations and chooses one, one piece at a time.](immagini/diagramma-token-en.svg)
+![How a language model builds an answer: it reads the context, calculates the most likely continuations and chooses one, one piece at a time.](immagini/png/diagramma-token-en.png)
 
 ### What tokens are
 
@@ -370,7 +370,7 @@ Remember how models work? They produce the most plausible continuation *given th
 
 So you don't forget anything, use this five-part framework. It isn't a magic formula: it's a checklist.
 
-![The RCOFE method: Role, Context, Objective, Format, Examples & limits.](immagini/diagramma-prompt-en.svg)
+![The RCOFE method: Role, Context, Objective, Format, Examples & limits.](immagini/png/diagramma-prompt-en.png)
 
 | Element | Question it answers | Example |
 |---|---|---|
@@ -646,7 +646,7 @@ Generative AI creates opportunities in four directions:
 
 In Part 2 we'll analyze twelve ways to make money. To get your bearings, here's how they compare by type of income and time needed to see the first results. The ratings are qualitative and indicative.
 
-![Matrix of the 12 business models: services (faster income, tied to your time) and products (slower income, scalable).](immagini/diagramma-matrice-en.svg)
+![Matrix of the 12 business models: services (faster income, tied to your time) and products (slower income, scalable).](immagini/png/diagramma-matrice-en.png)
 
 | Business model | Type | First income possible | Scalability |
 |---|---|---|---|
@@ -3027,7 +3027,7 @@ A **marketing strategy** answers four questions: **who** I'm talking to, **what*
 
 People rarely buy at first contact. They go through stages:
 
-![The customer journey: discovery, interest, trust, purchase, loyalty.](immagini/diagramma-funnel-en.svg)
+![The customer journey: discovery, interest, trust, purchase, loyalty.](immagini/png/diagramma-funnel-en.png)
 
 | Stage | Goal | Typical content |
 |---|---|---|
@@ -4514,7 +4514,7 @@ This plan turns the book into action. In 30 days you'll choose a business, build
 - Create a **project journal** (a document in which every day you write 3 lines: what I did, what I learned, what I'll do tomorrow).
 - Set a maximum budget for the 30 days (suggestion: no more than €50–100).
 
-![The four weeks of the plan: choose, build, present, test.](immagini/diagramma-30giorni-en.svg)
+![The four weeks of the plan: choose, build, present, test.](immagini/png/diagramma-30giorni-en.png)
 
 ## Week 1 — Choose and validate
 
