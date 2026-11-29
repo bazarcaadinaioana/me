@@ -55,23 +55,23 @@ def back_html(lang, W, H, spine_px):
     items = "".join(f"<li>{x}</li>" for x in b["items"])
     return f"""<html><head><style>{G.FONTS}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:{W}px;height:{H}px;background:{G.PAPER};color:{G.BLACK};font-family:Sans;position:relative;overflow:hidden}}
+body{{width:{W}px;height:{H}px;background:radial-gradient(ellipse at 70% 85%, #1a2133 0%, #05070c 65%);color:#ffffff;font-family:Sans;position:relative;overflow:hidden}}
 .c{{position:absolute;left:{0.125*s+0.55*s}px;right:{0.55*s}px;top:{0.125*s+0.75*s}px}}
 .k{{font-weight:600;font-size:{0.11*s}px;letter-spacing:.3em;color:{G.ORANGE};margin-bottom:{0.25*s}px}}
 .h{{font-family:Heavy;font-weight:800;font-size:{0.29*s}px;line-height:1.15;letter-spacing:-.01em;margin-bottom:{0.25*s}px}}
-.b{{font-family:BkSerif;font-size:{0.155*s}px;line-height:1.5;color:#2a2a2a;margin-bottom:{0.25*s}px}}
+.b{{font-family:BkSerif;font-size:{0.155*s}px;line-height:1.5;color:#d7dae2;margin-bottom:{0.25*s}px}}
 ul{{list-style:none;margin-bottom:{0.25*s}px}}
-li{{font-size:{0.15*s}px;font-weight:600;padding:{0.07*s}px 0 {0.07*s}px {0.25*s}px;position:relative;border-bottom:1px solid #e2dccf}}
+li{{font-size:{0.15*s}px;font-weight:600;padding:{0.07*s}px 0 {0.07*s}px {0.25*s}px;position:relative;border-bottom:1px solid rgba(255,255,255,.14)}}
 li::before{{content:"";position:absolute;left:0;top:{0.14*s}px;width:{0.08*s}px;height:{0.08*s}px;border-radius:50%;background:{G.ORANGE}}}
-.f{{font-family:BkSerif;font-style:italic;font-size:{0.15*s}px;color:#444}}
-.au{{position:absolute;left:{0.125*s+0.55*s}px;bottom:{0.125*s+0.6*s}px;font-family:Heavy;font-weight:800;font-size:{0.2*s}px;letter-spacing:.3em;color:{G.BLACK}}}
+.f{{font-family:BkSerif;font-style:italic;font-size:{0.15*s}px;color:#b9bdc8}}
+.au{{position:absolute;left:{0.125*s+0.55*s}px;bottom:{0.125*s+0.6*s}px;font-family:Heavy;font-weight:800;font-size:{0.2*s}px;letter-spacing:.3em;color:#ffffff}}
 </style></head><body><div class="c"><div class="k">{b['cat']}</div><div class="h">{b['hook']}</div>
 <div class="b">{b['body']}</div><ul>{items}</ul><div class="f">{b['foot']}</div></div><div class="au">IRINA B.</div></body></html>"""
 
 def spine_html(lang, W, H):
     b = BOOKS[lang]; fs = min(W * 0.42, 70)
     return f"""<html><head><style>{G.FONTS}
-*{{margin:0;padding:0}} body{{width:{W}px;height:{H}px;background:{G.BLACK};overflow:hidden;position:relative}}
+*{{margin:0;padding:0}} body{{width:{W}px;height:{H}px;background:#05070c;overflow:hidden;position:relative}}
 .r{{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap;
 font-family:Heavy;font-weight:900;font-size:{fs}px;color:#ffffff;letter-spacing:.04em}}
 .r span{{color:{G.ORANGE};margin-left:{fs*1.2}px;letter-spacing:.16em}}</style></head>

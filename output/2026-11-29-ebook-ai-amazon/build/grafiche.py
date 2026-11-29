@@ -81,31 +81,32 @@ def growth(w, h):
     out += f'<polygon points="{x2+a*0.9:.0f},{y2-a*0.9:.0f} {x2-a*0.2:.0f},{y2-a*0.75:.0f} {x2+a*0.75:.0f},{y2+a*0.2:.0f}" fill="#ffffff"/>'
     return out + "</svg>"
 
+SFONDO = os.path.join(ROOT, "copertine", "sfondo.jpg")
+
 def cover_html(lang, W, H):
     t = TXT[lang]; u = W / 100
     feats = "".join(f"<span>{x}</span>" for x in t["badges"])
-    big = 15.2 if lang == "it" else 14.6
+    big = 14.6 if lang == "it" else 15.6
+    bg = b64(SFONDO, "image/jpeg")
     return f"""<html><head><style>{FONTS}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:{W}px;height:{H}px;background:{PAPER};color:{BLACK};font-family:Sans;position:relative;overflow:hidden}}
-.disc{{position:absolute;right:{-12*u}px;top:{-10*u}px;width:{66*u}px;height:{66*u}px;border-radius:50%;background:{ORANGE}}}
-.chart{{position:absolute;right:{8*u}px;top:{14*u}px}}
-.kicker{{position:absolute;top:{8*u}px;left:{8*u}px;font-weight:700;font-size:{2.15*u}px;letter-spacing:.22em;text-transform:uppercase;color:{BLACK}}}
-.kicker::before{{content:"";display:block;width:{9*u}px;height:{0.7*u}px;background:{BLACK};margin-bottom:{2*u}px}}
-.title{{position:absolute;left:{7.5*u}px;right:{5*u}px;top:{H*(0.36 if lang=="it" else 0.315)}px;font-family:Heavy;font-weight:900;line-height:.9;letter-spacing:-.035em}}
-.title .a{{display:block;font-size:{big*u}px}}
-.title .b{{display:block;font-size:{big*u}px}}
-.title .c{{display:block;font-size:{(9.6 if lang=='it' else 14.6)*u}px;color:{ORANGE};margin-top:{1.2*u}px;letter-spacing:-.03em}}
-.sub{{position:absolute;left:{8*u}px;right:{10*u}px;top:{H*0.70}px;font-family:BkSerif;font-size:{3.2*u}px;line-height:1.38;color:#2a2a2a}}
-.band{{position:absolute;left:0;right:0;bottom:{H*0.085}px;height:{8.2*u}px;background:{BLACK};display:flex;align-items:center;justify-content:space-around;padding:0 {5*u}px}}
-.band span{{color:#fff;font-family:Heavy;font-weight:800;font-size:{2.75*u}px;letter-spacing:.02em;text-transform:uppercase}}
-.band span:not(:last-child)::after{{content:"";display:inline-block;width:{1*u}px;height:{1*u}px;border-radius:50%;background:{ORANGE};margin-left:{3.2*u}px;vertical-align:middle}}
-.au{{position:absolute;left:0;right:0;bottom:{H*0.028}px;text-align:center;font-family:Heavy;font-weight:800;font-size:{3.6*u}px;letter-spacing:.32em;color:{BLACK}}}
-</style></head><body><div class="disc"></div>
-<div class="chart">{growth(int(40*u), int(31*u))}</div>
+body{{width:{W}px;height:{H}px;background:#05070c;color:#fff;font-family:Sans;position:relative;overflow:hidden}}
+.bg{{position:absolute;inset:0;background:url({bg}) center 70%/cover no-repeat}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,6,12,.92) 0%, rgba(4,6,12,.78) 30%, rgba(4,6,12,.15) 55%, rgba(4,6,12,.05) 70%, rgba(4,6,12,.85) 100%)}}
+.kicker{{position:absolute;top:{6.5*u}px;left:0;right:0;text-align:center;font-weight:700;font-size:{2.2*u}px;letter-spacing:.42em;text-transform:uppercase;color:{ORANGE}}}
+.title{{position:absolute;left:{6*u}px;right:{6*u}px;top:{12*u}px;text-align:center;font-family:Heavy;font-weight:900;line-height:.92;letter-spacing:-.03em;text-shadow:0 {0.4*u}px {2*u}px rgba(0,0,0,.45)}}
+.title .a,.title .b{{display:block;font-size:{big*u}px}}
+.title .c{{display:block;font-size:{(8.6 if lang=='it' else 15.6)*u}px;color:{ORANGE};margin-top:{1.6*u}px;letter-spacing:-.02em}}
+.rule{{width:{12*u}px;height:{0.5*u}px;background:{ORANGE};margin:{3.2*u}px auto {2.6*u}px}}
+.sub{{font-family:BkSerif;font-size:{3.05*u}px;line-height:1.38;color:#e9ebf0;font-weight:400;letter-spacing:0;text-shadow:none;max-width:{80*u}px;margin:0 auto}}
+.band{{position:absolute;left:{6*u}px;right:{6*u}px;bottom:{H*0.115}px;display:flex;justify-content:center;gap:{1.6*u}px}}
+.band span{{border:{0.25*u}px solid rgba(255,255,255,.75);background:rgba(5,7,12,.55);color:#fff;font-family:Heavy;font-weight:800;font-size:{2.35*u}px;letter-spacing:.03em;text-transform:uppercase;padding:{1.1*u}px {1.8*u}px;border-radius:{0.6*u}px}}
+.au{{position:absolute;left:0;right:0;bottom:{H*0.04}px;text-align:center;font-family:Heavy;font-weight:800;font-size:{4*u}px;letter-spacing:.34em;color:#fff}}
+</style></head><body><div class="bg"></div><div class="shade"></div>
 <div class="kicker">{t['kicker']}</div>
-<div class="title"><span class="a">{t['t'][0]}</span><span class="b">{t['t'][1]}</span><span class="c">{t['t'][2]}</span></div>
-<div class="sub">{t['sub']}</div><div class="band">{feats}</div><div class="au">IRINA B.</div></body></html>"""
+<div class="title"><span class="a">{t['t'][0]}</span><span class="b">{t['t'][1]}</span><span class="c">{t['t'][2]}</span>
+<div class="rule"></div><div class="sub">{t['sub']}</div></div>
+<div class="band">{feats}</div><div class="au">IRINA B.</div></body></html>"""
 
 def promo_html(lang, kind, W, H, cover_png):
     t = TXT[lang]
