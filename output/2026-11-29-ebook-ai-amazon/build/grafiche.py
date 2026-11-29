@@ -90,9 +90,9 @@ def cover_html(lang, W, H):
     bg = b64(SFONDO, "image/jpeg")
     return f"""<html><head><style>{FONTS}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:{W}px;height:{H}px;background:#05070c;color:#fff;font-family:Sans;position:relative;overflow:hidden}}
-.bg{{position:absolute;inset:0;background:url({bg}) center 70%/cover no-repeat}}
-.shade{{position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,6,12,.92) 0%, rgba(4,6,12,.78) 30%, rgba(4,6,12,.15) 55%, rgba(4,6,12,.05) 70%, rgba(4,6,12,.85) 100%)}}
+body{{width:{W}px;height:{H}px;background:radial-gradient(ellipse at 50% 30%, #0d1220 0%, #05070c 70%);color:#fff;font-family:Sans;position:relative;overflow:hidden}}
+.bg{{position:absolute;left:0;right:0;top:{H-W*0.79}px;bottom:0;background:url({bg}) 44% 100%/140% auto no-repeat;-webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 38%);mask-image:linear-gradient(to bottom, transparent 0%, #000 38%)}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg, rgba(5,7,12,0) 0%, rgba(5,7,12,0) 75%, rgba(5,7,12,.75) 88%, #05070c 100%)}}
 .kicker{{position:absolute;top:{6.5*u}px;left:0;right:0;text-align:center;font-weight:700;font-size:{2.2*u}px;letter-spacing:.42em;text-transform:uppercase;color:{ORANGE}}}
 .title{{position:absolute;left:{6*u}px;right:{6*u}px;top:{12*u}px;text-align:center;font-family:Heavy;font-weight:900;line-height:.92;letter-spacing:-.03em;text-shadow:0 {0.4*u}px {2*u}px rgba(0,0,0,.45)}}
 .title .a,.title .b{{display:block;font-size:{big*u}px}}

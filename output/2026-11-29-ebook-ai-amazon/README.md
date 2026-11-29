@@ -10,7 +10,7 @@ Edizione pensata per **Amazon KDP**, diversa da quella venduta su Etsy (`output/
 |---|---|---|
 | Titolo IT | Guadagnare con l'Intelligenza Artificiale | **Intelligenza Artificiale per Guadagnare Online** |
 | Titolo EN | Make Money with Artificial Intelligence | **Make Money Online with AI** |
-| Copertina | Scura, oro, elegante | **Chiara, nero e arancio, stile bestseller business** |
+| Copertina | Scura, oro, elegante | **Fotografica: laptop con ologramma di rete neurale (immagine generata), titolo bianco e arancio, stile bestseller business** |
 | Capitoli | 40 | **44** (+ tecniche avanzate di prompt, documenti/dati/agenti, sistema di lavoro settimanale, errori più costosi) |
 | Parole (per lingua) | circa 44.300 | **circa 50.400** |
 | Altro | — | Ogni metodo ha "Come far crescere l'attività" + domande frequenti; ogni tutorial ha "Problemi comuni e soluzioni"; nuova appendice "Modelli pronti"; introduzione riscritta; colori interni coordinati alla copertina |
