@@ -197,6 +197,7 @@ STILI = {
     "dolce": (84, [0, 9, 5, 7], carillon, False, 4),
     "nanna": (66, [0, 5, 0, 7], carillon, False, 3),
     "natale": (104, [0, 5, 7, 0], carillon, "campanelli", 4),
+    "furbetta": (92, [9, 5, 9, 4], marimba, False, 4),
 }
 
 
@@ -296,6 +297,94 @@ def effetto(nome):
         k = np.exp(-((t - 0.25) / 0.12) ** 2)
         y = np.convolve(n, np.ones(20) / 20, mode="same")
         return y * k * 0.5
+    rnd = np.random.default_rng(sum(map(ord, nome)))
+    if nome == "swish":  # passaggio veloce
+        t = _t(0.35)
+        n = rnd.standard_normal(len(t))
+        k = np.exp(-((t - 0.12) / 0.06) ** 2)
+        y = np.convolve(n, np.ones(6) / 6, mode="same") - np.convolve(n, np.ones(40) / 40, mode="same")
+        return y * k * 0.9
+    if nome == "plop":  # cade nel liquido
+        t = _t(0.3)
+        f = 700 * np.exp(-t * 18) + 220
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14) * 0.55
+    if nome == "ding":  # idea / momento
+        t = _t(1.4)
+        f = nota(88)
+        return (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 4)) * np.exp(-t * 2.2) * 0.4
+    if nome == "tonfo":  # caduta morbida
+        t = _t(0.45)
+        f = 45 + 80 * np.exp(-t * 20)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
+        n = np.convolve(rnd.standard_normal(len(t)), np.ones(60) / 60, mode="same") * np.exp(-t * 25)
+        return (x + n * 2) * 0.7
+    if nome == "slurp":  # risucchio buffo con la cannuccia
+        t = _t(0.9)
+        n = rnd.standard_normal(len(t))
+        lfo = 0.5 + 0.5 * np.sin(2 * np.pi * 9 * t)
+        y = np.convolve(n, np.ones(12) / 12, mode="same") * lfo
+        f = 300 + 250 * t
+        y += 0.3 * np.sin(2 * np.pi * np.cumsum(f) / SR) * lfo
+        env = np.minimum(1, t / 0.05) * np.minimum(1, (0.9 - t) / 0.15)
+        return y * env * 0.5
+    if nome == "punta_di_piedi":  # passetti leggeri
+        x = np.zeros(int(1.6 * SR))
+        for i in range(6):
+            tt = _t(0.06)
+            s = np.sin(2 * np.pi * (900 + 100 * (i % 2)) * tt) * np.exp(-tt * 90) * 0.25
+            j = int(i * 0.26 * SR)
+            x[j:j + len(s)] += s
+        return x
+    if nome == "passetti":  # corsa
+        x = np.zeros(int(1.2 * SR))
+        for i in range(10):
+            tt = _t(0.05)
+            s = np.sin(2 * np.pi * (500 + 120 * (i % 2)) * tt) * np.exp(-tt * 80) * 0.3
+            j = int(i * 0.11 * SR)
+            x[j:j + len(s)] += s
+        return x
+    if nome == "cucchiaino":  # tintinnio nella tazza
+        x = np.zeros(int(1.6 * SR))
+        for i in range(5):
+            tt = _t(0.25)
+            f = 2600 + 300 * (i % 3)
+            s = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 1.5 * tt)) * np.exp(-tt * 30) * 0.18
+            j = int(i * 0.3 * SR)
+            x[j:j + len(s)] += s
+        return x
+    if nome == "versa":  # versare il latte
+        t = _t(1.5)
+        n = rnd.standard_normal(len(t))
+        y = np.convolve(n, np.ones(25) / 25, mode="same") * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * t))
+        env = np.minimum(1, t / 0.2) * np.minimum(1, (1.5 - t) / 0.3)
+        return y * env * 1.2
+    if nome == "sacchetto":  # fruscio di carta
+        t = _t(0.5)
+        n = rnd.standard_normal(len(t))
+        y = n - np.convolve(n, np.ones(8) / 8, mode="same")
+        return y * (np.abs(np.sin(2 * np.pi * 7 * t)) ** 3) * np.exp(-t * 3) * 0.25
+    if nome == "risatina":  # risatina acuta (senza parole)
+        x = np.zeros(int(1.0 * SR))
+        for i in range(5):
+            tt = _t(0.12)
+            f = 900 - i * 40 + 120 * np.sin(2 * np.pi * 30 * tt)
+            s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.12) * 0.22
+            j = int(i * 0.15 * SR)
+            x[j:j + len(s)] += s
+        return x
+    if nome == "zzz":  # russare dolce
+        t = _t(2.2)
+        n = np.convolve(rnd.standard_normal(len(t)), np.ones(80) / 80, mode="same")
+        env = np.maximum(0, np.sin(2 * np.pi * t / 2.2)) ** 2
+        return n * env * 2.5
+    if nome == "stupore":  # "boing" corto di sorpresa
+        t = _t(0.35)
+        f = 300 + 500 * t / 0.35
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6) * 0.4
+    if nome == "scivola":
+        t = _t(0.6)
+        f = 900 - 700 * t / 0.6
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3) * 0.3
     if nome == "passi":
         t = _t(0.08)
         return np.sin(2 * np.pi * 110 * t) * np.exp(-t * 60) * 0.25

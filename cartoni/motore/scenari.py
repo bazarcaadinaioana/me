@@ -192,6 +192,33 @@ DECORI = {
 
 # ------------------------------------------------------------------ scenario
 
+class SfondoImmagine:
+    """Scenario fatto da un'immagine (es. un ambiente disegnato o generato), adattata a tutto schermo."""
+
+    def __init__(self, percorso, W, H, pavimento=0.9, neve=False, seme=1):
+        im = Image.open(percorso).convert("RGB")
+        k = max(W / im.width, H / im.height)
+        im = im.resize((int(im.width * k + 0.5), int(im.height * k + 0.5)), Image.LANCZOS)
+        x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+        self.cielo = im.crop((x0, y0, x0 + W, y0 + H))
+        self.terra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        self.nome = "immagine"
+        self.ora = "giorno"
+        self.W, self.H = W, H
+        self.terra_y = int(pavimento * H if pavimento <= 1.5 else pavimento)
+        rnd = random.Random(seme)
+        self.neve = neve
+        self.fiocchi = [(rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(2, 6), rnd.uniform(0.04, 0.1),
+                         rnd.uniform(0, 6.28)) for _ in range(160)]
+
+    def anima_cielo(self, img, t):
+        pass
+
+    def anima_davanti(self, img, t):
+        if self.neve:
+            Scenario.anima_davanti(self, img, t)
+
+
 class Scenario:
     def __init__(self, nome, ora, W, H, decori=(), seme=1):
         self.nome = nome if nome in SCENARI else "prato"
@@ -373,7 +400,7 @@ class Scenario:
                 d.line(pts, fill=(255, 255, 255, 140 - k * 25), width=5)
 
     def anima_davanti(self, img, t):
-        if self.nome != "neve":
+        if self.nome not in ("neve", "immagine"):
             return
         d = ImageDraw.Draw(img, "RGBA")
         W, H = self.W, self.H
@@ -450,9 +477,42 @@ def oggetto(tipo, altezza=160):
         pn.poly([(cx - 90, by - 105), (cx + 90, by - 105), (cx, by - 10)], (240, 70, 110), ol=CONTORNO, olw=5)
         pn.ell(cx - 42, by - 120, 50, 50, (240, 70, 110))
         pn.ell(cx + 42, by - 120, 50, 50, (240, 70, 110))
+    elif tipo == "tazza":
+        pn.rett(cx - 62, by - 120, cx + 62, by, (214, 48, 49), r=18, ol=CONTORNO, olw=5)
+        pn.d.arc([(cx + 40) * s, (by - 100) * s, (cx + 105) * s, (by - 35) * s], 270, 90, fill=CONTORNO, width=int(26 * s))
+        pn.d.arc([(cx + 45) * s, (by - 95) * s, (cx + 100) * s, (by - 40) * s], 270, 90, fill=(214, 48, 49), width=int(14 * s))
+        pn.ell(cx, by - 120, 62, 14, (110, 60, 40), ol=CONTORNO, olw=4)
+        pn.ell(cx - 14, by - 66, 16, 16, (255, 245, 235))
+        pn.ell(cx + 14, by - 66, 16, 16, (255, 245, 235))
+        pn.poly([(cx - 29, by - 62), (cx + 29, by - 62), (cx, by - 34)], (255, 245, 235))
+        pn.rett(cx - 56, by - 112, cx - 40, by - 20, (236, 100, 100), r=8)
+    elif tipo == "marshmallow":
+        pn.rett(cx - 60, by - 90, cx + 60, by, (255, 250, 244), r=26, ol=CONTORNO, olw=5)
+        pn.ell(cx, by - 88, 58, 16, (255, 255, 255))
+        pn.ell(cx - 25, by - 50, 12, 20, (245, 232, 225))
+    elif tipo == "sacchetto":
+        pn.poly([(cx - 70, by), (cx + 70, by), (cx + 60, by - 150), (cx - 60, by - 150)], (226, 196, 150), ol=CONTORNO, olw=5)
+        pn.poly([(cx - 60, by - 150), (cx + 60, by - 150), (cx + 50, by - 175), (cx - 50, by - 175)], (210, 178, 130), ol=CONTORNO, olw=4)
+        pn.rett(cx - 34, by - 100, cx + 34, by - 60, (255, 250, 244), r=14, ol=CONTORNO, olw=3)
+    elif tipo == "cannuccia":
+        pn.poly([(cx - 8, by), (cx + 8, by), (cx + 30, by - 230), (cx + 14, by - 230)], (255, 255, 255), ol=CONTORNO, olw=3)
+        for k in range(5):
+            y0 = by - 20 - k * 44
+            pn.poly([(cx - 6 + k * 4.4, y0), (cx + 8 + k * 4.4, y0), (cx + 10 + k * 4.4, y0 - 20), (cx - 4 + k * 4.4, y0 - 20)], (230, 60, 80))
+    elif tipo == "sgabello":
+        legno = (186, 120, 70)
+        for dx in (-55, 55):
+            pn.poly([(cx + dx - 10, by), (cx + dx + 10, by), (cx + dx * 0.7 + 8, by - 230), (cx + dx * 0.7 - 8, by - 230)], legno, ol=CONTORNO, olw=4)
+        pn.rett(cx - 50, by - 110, cx + 50, by - 96, scuro(legno, 0.1), ol=CONTORNO, olw=3)
+        pn.rett(cx - 78, by - 250, cx + 78, by - 225, legno, r=10, ol=CONTORNO, olw=4)
+    elif tipo == "coperta":
+        pn.rett(cx - 125, by - 120, cx + 125, by, (200, 50, 55), r=30, ol=CONTORNO, olw=5)
+        for k in range(-100, 120, 50):
+            pn.linea([(cx + k, by - 115), (cx + k, by - 5)], (240, 220, 210), 8)
+        pn.linea([(cx - 120, by - 60), (cx + 120, by - 60)], (240, 220, 210), 8)
     else:  # aggiungi altri oggetti qui
         pn.ell(cx, by - 80, 80, 80, (200, 200, 200), ol=CONTORNO, olw=5)
     return img.resize((img.width // SS, img.height // SS), Image.LANCZOS)
 
 
-OGGETTI = ("mela", "palla", "regalo", "stella", "torta", "libro", "fiore", "fungo", "carota", "cuore")
+OGGETTI = ("tazza", "marshmallow", "sacchetto", "cannuccia", "sgabello", "coperta", "mela", "palla", "regalo", "stella", "torta", "libro", "fiore", "fungo", "carota", "cuore")

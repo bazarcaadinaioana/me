@@ -15,9 +15,10 @@ FOGLIO_L, FOGLIO_A = 1000, 1300
 PIEDI = (500, 1250)
 SS = 2  # supercampionamento per bordi lisci
 
-TIPI = ("orso", "coniglio", "gatto", "volpe", "pulcino", "bambino", "bambina")
+TIPI = ("panda_rosso", "orso", "coniglio", "gatto", "volpe", "pulcino", "bambino", "bambina")
 
 COLORI_BASE = {
+    "panda_rosso": "#EA7633",
     "orso": "#B9783F", "coniglio": "#F2EEF0", "gatto": "#F3A64A", "volpe": "#EE7A2F",
     "pulcino": "#FFD43B", "bambino": "#4C9BE8", "bambina": "#F06FA4",
 }
@@ -135,7 +136,10 @@ def _occhi(p, cx, cy, posa, sep=95, rx=52, ry=64, colore_occhio=(40, 30, 35)):
     emo = posa.emozione
     for s in (-1, 1):
         ex = cx + s * sep + lk * 0.6
-        if posa.occhi_chiusi:
+        if emo in ("ride", "beato"):  # occhi chiusi felici ^ ^
+            p.arco(ex, cy + 22, rx * 0.85, ry * 0.62, 200, 340, p.cc, 15)
+            continue
+        if posa.occhi_chiusi or emo == "assonnato":
             p.arco(ex, cy + 6, rx * 0.8, ry * 0.45, 20, 160, p.cc, 13)
             continue
         ery = ry * (1.12 if emo in ("sorpreso", "paura") else 1.0)
@@ -143,6 +147,15 @@ def _occhi(p, cx, cy, posa, sep=95, rx=52, ry=64, colore_occhio=(40, 30, 35)):
         pr = rx * (0.58 if emo in ("sorpreso", "paura") else 0.7)
         px = ex + lk
         py = cy + (4 if emo == "triste" else 6)
+        if emo == "innamorato":  # occhi a cuore
+            hr = rx * 0.42
+            rosso = (232, 52, 88)
+            p.ellisse(px - hr * 0.55, py - hr * 0.3, hr * 0.62, hr * 0.62, rosso, bordo=False)
+            p.ellisse(px + hr * 0.55, py - hr * 0.3, hr * 0.62, hr * 0.62, rosso, bordo=False)
+            p.forma([(px - hr * 1.12, py - hr * 0.1), (px + hr * 1.12, py - hr * 0.1), (px, py + hr * 1.15)], rosso,
+                    bordo=False)
+            p.ellisse(px - hr * 0.6, py - hr * 0.5, hr * 0.22, hr * 0.22, (255, 255, 255), bordo=False)
+            continue
         p.ellisse(px, py, pr, pr * 1.1, colore_occhio, bordo=False)
         p.ellisse(px - pr * 0.35, py - pr * 0.42, pr * 0.34, pr * 0.34, (255, 255, 255), bordo=False)
         p.ellisse(px + pr * 0.38, py + pr * 0.38, pr * 0.14, pr * 0.14, (255, 255, 255), bordo=False)
@@ -181,6 +194,8 @@ def _bocca(p, cx, cy, posa, larg=1.0, colore=(120, 36, 48)):
             p.arco(cx, cy + 34, w * 0.8, 30, 200, 340, p.cc, 12)
         elif emo == "sorpreso":
             p.ellisse(cx, cy + 12, 20, 24, colore)
+        elif emo == "assonnato":
+            p.ellisse(cx, cy + 14, 14, 11, colore)
         elif emo == "arrabbiato":
             p.linea([(cx - w * 0.6, cy + 16), (cx, cy + 8), (cx + w * 0.6, cy + 16)], p.cc, 12)
         elif emo == "neutro":
@@ -350,6 +365,52 @@ def disegna_volpe(p, posa, c):
         pass
 
 
+def disegna_panda_rosso(p, posa, c):
+    """Panda rossa (Ginger): pelo arancio, ciuffi crema sulle guance, zampe marroni, coda ad anelli."""
+    base = rgb(c["colore"])
+    crema = rgb(c.get("crema", "#FFF0DA"))
+    marrone = rgb(c.get("zampe", "#5E3320"))
+    # coda ad anelli (dietro, dal lato della schiena)
+    pts = [(390, 1090), (300, 1075), (225, 1020), (180, 945), (170, 860), (190, 780), (230, 715)]
+    for i in range(len(pts) - 1, -1, -1):
+        x, y = pts[i]
+        r = 100 - i * 3
+        p.ellisse_ombra(x, y, r, r * 0.92, crema if i % 2 else base, ang=0.3)
+    # gambe e corpo (parte bassa marrone come nella scheda)
+    _gambe(p, posa, marrone, scuro(marrone, 0.1))
+    p.ellisse(500, 1000, 175, 172, marrone)
+    p.ellisse(500, 968, 168, 140, base, bordo=False)
+    p.ellisse(470, 930, 70, 45, chiaro(base, 0.12), bordo=False)
+    _braccio(p, 360, 905, posa.braccio_s, -1, 150, 62, marrone, marrone)
+    _braccio(p, 640, 905, posa.braccio_d, 1, 150, 62, marrone, marrone)
+    cy = 630
+    lk = posa.sguardo * 14
+    # orecchie
+    for s in (-1, 1):
+        x = 500 + s * 175
+        p.forma([(x - 95 * s, cy - 150), (x + 5 * s, cy - 285), (x + 95 * s, cy - 120)], base)
+        p.forma([(x - 55 * s, cy - 155), (x + 2 * s, cy - 245), (x + 58 * s, cy - 135)], crema, bordo=False)
+        p.forma([(x - 25 * s, cy - 150), (x + 2 * s, cy - 200), (x + 28 * s, cy - 140)], scuro(base, 0.35), bordo=False)
+    # ciuffi di pelo ai lati del viso (il tratto più riconoscibile)
+    for s in (-1, 1):
+        ciuffo = [(500 + s * 200, cy - 10), (500 + s * 300, cy + 25), (500 + s * 262, cy + 62), (500 + s * 318, cy + 100),
+                  (500 + s * 255, cy + 128), (500 + s * 290, cy + 168), (500 + s * 190, cy + 175)]
+        p.forma(ciuffo, crema)
+    p.ellisse_ombra(500, cy, 265, 238, base)
+    # guance e muso crema
+    for s in (-1, 1):
+        p.ellisse(505 + s * 140 + lk * 0.4, cy + 92, 118, 92, crema, bordo=False)
+    p.ellisse(510 + lk, cy + 100, 102, 84, crema, bordo=False)
+    # macchie chiare sopra gli occhi
+    for s in (-1, 1):
+        p.ellisse(505 + s * 98 + lk * 0.6, cy - 118, 46, 28, crema, bordo=False)
+    _guance(p, 505 + lk * 0.5, cy + 72, sep=175)
+    _occhi(p, 505, cy - 28, posa, colore_occhio=(45, 26, 20))
+    p.ellisse(512 + lk * 1.2, cy + 58, 36, 26, (35, 24, 22), bordo=False)
+    p.ellisse(503 + lk * 1.2, cy + 50, 12, 7, (255, 255, 255), bordo=False)
+    _bocca(p, 512, cy + 96, posa)
+
+
 def disegna_pulcino(p, posa, c):
     base = c["colore"]
     arancio = (255, 140, 40)
@@ -440,6 +501,7 @@ def disegna_bambina(p, posa, c):
 
 
 DISEGNI = {
+    "panda_rosso": disegna_panda_rosso,
     "orso": disegna_orso, "coniglio": disegna_coniglio, "gatto": disegna_gatto, "volpe": disegna_volpe,
     "pulcino": disegna_pulcino, "bambino": disegna_bambino, "bambina": disegna_bambina,
 }

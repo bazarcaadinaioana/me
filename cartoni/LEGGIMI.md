@@ -80,6 +80,10 @@ Un episodio di 2 minuti richiede circa 2–3 minuti di calcolo con 4 processori.
 | `velocita` | `1` normale, `1.1` più veloce, `0.9` più lenta |
 | `altezza` | `1` normale, `0.75` più piccolo |
 
+| `tipo: "ritagli"` + `cartella` | personaggio **identico ai tuoi disegni**: le pose originali di una scheda, animate come marionette (vedi sotto) |
+| `mano` | solo ritagli: dove tiene gli oggetti, `[avanti, altezza]` in frazioni dell'altezza (default `[0.2, 0.36]`) |
+| `andatura` | solo ritagli: `cammina` o `saltella` (coniglietti) |
+
 Ogni tipo ha già una voce adatta: cambiala solo se vuoi. Anche il `narratore` si può regolare
 (`"narratore": {"voce": "paola", "tono": 0, "velocita": 0.95}` in cima al file).
 
@@ -92,13 +96,21 @@ Ogni tipo ha già una voce adatta: cambiala solo se vuoi. Anche il `narratore` s
 | `in_scena` | chi c'è all'inizio e dove: `{"bruno": {"x": 0.3, "emozione": "felice"}}` |
 | `camera` | `auto` (si avvicina a chi parla, default) o `fissa` |
 | `azioni` | l'elenco di quello che succede, in ordine |
+| `sfondo` | un'immagine come ambiente (es. `"ambienti/cucina.png"`, percorso rispetto alla sceneggiatura) |
+| `pavimento` | dove poggiano i piedi: pixel (su 1080) o frazione, es. `930` |
+| `neve` | `true`: nevica davanti alla scena |
+| `altezza_personaggi` | altezza dei personaggi rispetto allo schermo (default `0.42`) |
+| `davanti` | mobili che coprono i personaggi sollevati (nascosti dietro): poligoni `[[x,y],…]` o un'immagine-maschera in bianco e nero |
+| `apertura` / `chiusura` | `cerchio` (default), `sfuma`, `taglio` |
+| `musica` | stile della musica per questa scena (cambia con dissolvenza) |
+| `coda` | secondi in più alla fine della scena |
 
 ### Azioni (si possono combinare nella stessa riga)
 | Campo | Cosa fa |
 |---|---|
 | `"chi": "bruno", "dice": "…"` | battuta con voce, bocca animata e sottotitolo |
 | `"narratore": "…"` | voce del narratore |
-| `"emozione"` | `felice`, `neutro`, `triste`, `sorpreso`, `arrabbiato`, `paura` |
+| `"emozione"` | `felice`, `neutro`, `triste`, `sorpreso`, `arrabbiato`, `paura`, `ride`, `beato`, `assonnato`, `innamorato` (i ritagli usano le teste della scheda, es. anche `furbo`) |
 | `"gesto"` | `saluta`, `balla`, `indica`, `evviva`, `pensa`, `applaude`, `spallucce`, `abbraccia` |
 | `"entra": "sinistra"/"destra", "x": 0.6` | entra camminando fino a x |
 | `"va_a": 0.7` | cammina fino a x |
@@ -111,11 +123,38 @@ Ogni tipo ha già una voce adatta: cambiala solo se vuoi. Anche il `narratore` s
 | `"camera": "vicino"` / `"primo_piano"` / `"largo"` | inquadratura per quell'azione (`"su": "bruno"`) |
 | `"pausa": 1.5` | aspetta |
 | `"insieme": true` | parte insieme all'azione precedente invece che dopo |
+| `"veloce": true` / `"punta_di_piedi": true` | con `entra`/`va_a`/`esce`: corre o cammina di soppiatto (`"velocita": 1.5` per regolare) |
+| `"salta": true, "sale": 245` | salta e atterra più in alto (sopra una poltrona, dietro un mobile); `"sale": 0` per tornare giù |
+| `"cade": 2.5` | scivola e cade all'indietro con le stelline, poi si rialza |
+| `"posa": "seduta_tazza"` | (ritagli) usa una posa della scheda |
+| `"prende": "id"` / `"posa_oggetto": {"id":…, "x":…, "y":…}` | l'oggetto passa in mano al personaggio / viene appoggiato (y = pixel sopra il pavimento) |
+| `"mostra": "marshmallow", "in_mano": true` | l'oggetto compare direttamente in mano |
+| `"cambia": {"id": "tazza", "immagine": "…png"}` | cambia l'aspetto di un oggetto |
+| `"suono": "plop"` | effetto sonoro: `pop`, `boing`, `magia`, `swish`, `plop`, `ding`, `tonfo`, `slurp`, `punta_di_piedi`, `passetti`, `cucchiaino`, `versa`, `sacchetto`, `risatina`, `zzz`, `stupore`, `scivola` |
+| `"silenzio": 1.5` | la musica si ferma per un momento (effetto comico) |
+| `"effetto": "zzz"` | anche `zzz` (dorme) |
+| `"muto": true` | niente suono automatico per quell'azione |
 | `"file_voce": "voci/riga3.wav"` | usa una voce registrata (o fatta con un servizio esterno) al posto di quella automatica |
 
 ### Musica
-`allegra`, `avventura`, `dolce`, `nanna` (ninna nanna in 3/4), `natale` (con campanelli), oppure `null`
+`allegra`, `avventura`, `dolce`, `nanna` (ninna nanna in 3/4), `natale` (con campanelli), `furbetta`, oppure `null`
 per niente musica. Cambia `"seme_musica": 12` per avere un'altra melodia con lo stesso stile.
+
+## Personaggi "a ritagli" (uguali ai tuoi disegni)
+1. Prepara una scheda del personaggio (pose in alto, teste con le espressioni sotto) e un file come
+   `ginger-ritagli.json` con i riquadri di ogni posa e testa.
+2. `python3 cartoni/strumenti/ritaglia.py ginger-ritagli.json` — ingrandisce la scheda 4 volte con
+   Real-ESRGAN (gratis, in locale) e stacca ogni posa dallo sfondo.
+3. In `ritagli/<nome>/personaggio.json` si segnano per ogni posa i piedi, la scala, il verso e le "ossa"
+   (testa, braccia, gambe, coda, orecchie): l'app le muove con piccole deformazioni morbide
+   (respiro, passi, coda che ondeggia, salti con schiacciamento), cambia le teste per le espressioni
+   e fa sbattere gli occhi. Il disegno resta quello originale.
+
+Esempio completo: l'episodio di Ginger nel progetto KDP (`cartone/ep1-the-last-marshmallow.json`).
+Si può fare anche un episodio **muto** (solo musica ed effetti): basta non usare `dice`, mettere
+`"leggi_titolo": false` e `"finale": {"dice": ""}`. Nel finale `immagine` mostra per esempio la copertina di un libro.
+
+Prove veloci: `--foto 12 30` (fotogrammi), `--da 40 --a 55` (solo un pezzo di video).
 
 ## Consigli per un canale per bambini che funziona
 - **2–5 minuti** per episodio (o raccolte da 20–30 minuti unendo più episodi); frasi **brevi**, chiare, tante emozioni.
@@ -134,5 +173,7 @@ a pagamento) le singole battute e usarle con `file_voce`.
 - `crea.py` — il "regista": legge la sceneggiatura, calcola i tempi, disegna i fotogrammi in parallelo, monta video e audio
 - `motore/personaggi.py` — i personaggi vettoriali (aggiungerne uno nuovo = una funzione di disegno)
 - `motore/scenari.py` — scenari, decorazioni e oggetti
+- `motore/ritagli.py` — le marionette fatte con i disegni originali (ossa, espressioni, occhi)
+- `strumenti/ritaglia.py`, `strumenti/esrgan.py` — ingrandimento e ritaglio delle schede personaggio
 - `motore/audio.py` — voci, musica originale, effetti sonori
 - `font/` — Fredoka (licenza OFL, libera anche per uso commerciale)
