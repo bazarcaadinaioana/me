@@ -55,3 +55,9 @@ Ogni video nasce da un trend verificato da Tia e passa il controllo qualità di 
 - Niente prezzi, sconti, disponibilità o numeri che non siano in `negozio.md`, nelle richieste o in `dati/`.
 - Gli agenti non pubblicano nulla sui social e non contattano clienti: preparano, la titolare approva.
 - Alla fine di ogni giro: commit e push sul branch di lavoro con un messaggio chiaro.
+
+## Progetto a parte: cartoni animati per YouTube (`cartoni/`)
+Fabbrica di cartoni 2D per bambini, separata dal negozio (non segue `negozio.md`).
+Quando la titolare chiede un episodio: scrivi la sceneggiatura JSON in `cartoni/esempi/` seguendo
+`cartoni/LEGGIMI.md`, prova qualche fotogramma con `--foto`, poi crea il video con
+`python3 cartoni/crea.py <scheda>.json` (uscita in `cartoni/episodi/<nome>/`). Gratis, nessun limite di crediti.

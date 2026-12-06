@@ -1,0 +1,4 @@
+.modelli/
+.cache/
+__pycache__/
+episodi/*/fotogramma-*.png

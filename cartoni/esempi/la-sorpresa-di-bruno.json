@@ -1,0 +1,101 @@
+{
+  "serie": "Gli Amici del Bosco",
+  "titolo": "La sorpresa di Bruno",
+  "descrizione": "Oggi è il compleanno di Lilla la coniglietta! Bruno l'orsetto e Pio il pulcino preparano una sorpresa speciale: contiamo insieme le mele e prepariamo una torta. Una storia dolce sull'amicizia e sulla gioia di fare un regalo.",
+  "tag": ["cartoni animati", "cartoni per bambini", "storie per bambini", "amicizia", "imparare a contare", "compleanno", "italiano"],
+  "musica": "allegra",
+  "colori_sigla": ["#7BD3F7", "#5BBFEA"],
+  "personaggi": {
+    "bruno": {"tipo": "orso", "nome": "Bruno"},
+    "pio": {"tipo": "pulcino", "nome": "Pio"},
+    "lilla": {"tipo": "coniglio", "nome": "Lilla", "colore": "#F4EEF6"}
+  },
+  "scene": [
+    {
+      "scenario": "prato",
+      "ora": "giorno",
+      "oggetti": [{"tipo": "casa", "x": 0.14}, {"tipo": "melo", "x": 0.86}, {"tipo": "cespuglio", "x": 0.45, "y": 10}],
+      "in_scena": {"bruno": {"x": 0.38}},
+      "azioni": [
+        {"narratore": "Era una bella mattina di sole nel Bosco Fiorito."},
+        {"chi": "bruno", "dice": "Ciao bambini! Io sono Bruno!", "gesto": "saluta", "camera": "vicino"},
+        {"chi": "bruno", "dice": "Sapete che giorno è oggi? È il compleanno della mia amica Lilla!", "gesto": "evviva"},
+        {"chi": "bruno", "dice": "Voglio farle una sorpresa... ma quale?", "gesto": "pensa", "emozione": "neutro"},
+        {"chi": "pio", "entra": "destra", "x": 0.64},
+        {"chi": "pio", "dice": "Pio pio! Ciao Bruno! Perché sei così pensieroso?", "emozione": "felice"},
+        {"chi": "bruno", "dice": "Ciao Pio! Oggi è il compleanno di Lilla e non so che regalo farle!", "gesto": "spallucce"},
+        {"chi": "pio", "dice": "Lilla adora le torte di mele! Facciamogliene una!", "salta": true, "emozione": "felice"},
+        {"chi": "bruno", "dice": "Che bella idea! Andiamo a raccogliere le mele!", "emozione": "felice", "gesto": "evviva"},
+        {"chi": "bruno", "esce": "destra"},
+        {"chi": "pio", "esce": "destra", "insieme": true}
+      ]
+    },
+    {
+      "scenario": "bosco",
+      "ora": "giorno",
+      "oggetti": [{"tipo": "fungo", "x": 0.12}, {"tipo": "sasso", "x": 0.9}],
+      "azioni": [
+        {"chi": "bruno", "entra": "sinistra", "x": 0.35},
+        {"chi": "pio", "entra": "sinistra", "x": 0.55, "insieme": true},
+        {"narratore": "Bruno e Pio camminano nel bosco, e trovano un albero pieno di mele rosse."},
+        {"chi": "pio", "dice": "Guarda, Bruno! Le mele! Contiamole insieme ai bambini!", "gesto": "indica"},
+        {"mostra": "mela", "x": 0.68, "id": "mela1"},
+        {"chi": "bruno", "dice": "Una!", "emozione": "felice"},
+        {"mostra": "mela", "x": 0.76, "id": "mela2"},
+        {"chi": "pio", "dice": "Due!"},
+        {"mostra": "mela", "x": 0.84, "id": "mela3"},
+        {"chi": "bruno", "dice": "Tre! Tre mele rosse e succose!", "gesto": "evviva", "effetto": "stelline"},
+        {"chi": "pio", "dice": "Bravissimi! Ora possiamo fare la torta!", "salta": 2},
+        {"chi": "bruno", "va_a": 0.7},
+        {"nascondi": "mela1"},
+        {"nascondi": "mela2", "insieme": true},
+        {"nascondi": "mela3", "insieme": true},
+        {"chi": "bruno", "dice": "Presto, torniamo a casa!", "emozione": "felice"},
+        {"chi": "bruno", "esce": "destra"},
+        {"chi": "pio", "esce": "destra", "insieme": true}
+      ]
+    },
+    {
+      "scenario": "casa",
+      "ora": "giorno",
+      "in_scena": {"bruno": {"x": 0.3}, "pio": {"x": 0.5}},
+      "azioni": [
+        {"narratore": "A casa, Bruno e Pio impastano, mescolano e infornano."},
+        {"chi": "pio", "dice": "Un po' di farina, un po' di zucchero...", "gesto": "applaude"},
+        {"chi": "bruno", "dice": "E le nostre tre mele!", "gesto": "evviva"},
+        {"mostra": "torta", "x": 0.7, "scala": 1.4, "id": "torta"},
+        {"effetto": "stelline", "x": 0.7},
+        {"chi": "bruno", "dice": "Ooh! Che torta meravigliosa!", "emozione": "sorpreso", "camera": "vicino", "su": "bruno"},
+        {"chi": "pio", "dice": "Shh! Sta arrivando Lilla! Nascondiamoci!", "emozione": "sorpreso", "gesto": "indica"},
+        {"chi": "bruno", "esce": "sinistra"},
+        {"chi": "pio", "esce": "sinistra", "insieme": true}
+      ]
+    },
+    {
+      "scenario": "casa",
+      "ora": "giorno",
+      "oggetti": [{"tipo": "torta", "x": 0.7, "scala": 1.4}],
+      "azioni": [
+        {"chi": "lilla", "entra": "sinistra", "x": 0.45, "emozione": "neutro"},
+        {"chi": "lilla", "dice": "C'è nessuno? Bruno? Pio? Dove siete?", "emozione": "neutro"},
+        {"chi": "bruno", "entra": "sinistra", "x": 0.2, "emozione": "felice"},
+        {"chi": "pio", "entra": "destra", "x": 0.88, "insieme": true},
+        {"chi": "bruno", "dice": "Sorpresa! Buon compleanno, Lilla!", "gesto": "evviva", "effetto": "cuori"},
+        {"chi": "pio", "dice": "Buon compleanno!", "salta": 2, "insieme": true},
+        {"chi": "lilla", "dice": "Una torta di mele! È proprio la mia preferita!", "emozione": "sorpreso", "camera": "vicino"},
+        {"chi": "lilla", "dice": "Grazie, amici miei! Siete i migliori amici del mondo!", "emozione": "felice", "gesto": "abbraccia", "effetto": "cuori"},
+        {"chi": "bruno", "dice": "Fare una sorpresa a chi vuoi bene è la cosa più bella!", "gesto": "saluta"},
+        {"chi": "lilla", "gesto": "balla", "pausa": 2.5},
+        {"chi": "bruno", "gesto": "balla", "insieme": true},
+        {"chi": "pio", "gesto": "balla", "insieme": true, "effetto": "note"},
+        {"narratore": "E così, tutti insieme, festeggiarono il compleanno più dolce del Bosco Fiorito."}
+      ]
+    }
+  ],
+  "finale": {
+    "testo": "Ciao ciao!",
+    "sottotitolo": "Alla prossima avventura!",
+    "dice": "Ciao ciao, amici! Ci vediamo alla prossima avventura!"
+  },
+  "miniatura": {"scena": 4, "testo": "Buon compleanno Lilla!"}
+}
