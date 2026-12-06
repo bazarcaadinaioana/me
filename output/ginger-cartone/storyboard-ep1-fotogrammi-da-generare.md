@@ -12,7 +12,7 @@ Ogni immagine qui sotto è il **primo fotogramma** di una clip. Nella Fase 4 il 
 
 **Testo da mettere all'inizio di ogni prompt:**
 
-> Frame from a 2D animated TV cartoon. Use the attached background exactly as the set and draw the characters exactly as in the attached model sheets: same face, same colors, same proportions, flat 2D colors, soft cel shading, clean dark outlines. Ginger is a red panda with brown legs and paws, orange and cream ringed tail, no clothes. Snowy is a small white bunny, about half of Ginger's height. 16:9, no text.
+> Frame from a 2D animated TV cartoon. Use the attached background exactly as the set and draw the characters exactly as in the attached model sheets: same face, same colors, same proportions, flat 2D colors, soft cel shading, clean dark outlines. Ginger is a boy red panda with brown legs and paws, orange and cream ringed tail, no clothes. Snowy is a small white bunny, about half of Ginger's height. 16:9, no text.
 
 **Prima, la scena senza tazza:** nella cucina che hai generato c'è già una tazza con i marshmallow sul tavolino.
 Nella storia invece la tazza arriva più avanti (scena 10). Fai prima questa modifica con `ambienti/casa-cucina-soggiorno.png` allegata:
@@ -33,7 +33,7 @@ Salvala come `ambienti/casa-cucina-soggiorno-senza-tazza.png` e usala per le sce
 | 6 | casa-cucina-soggiorno-senza-tazza | Close-up: Ginger with a surprised face, mouth open, looking at the empty spot on the counter. |
 | 7 | casa-cucina-soggiorno-senza-tazza | Wide shot: Snowy runs fast across the wooden floor toward the living corner, laughing, holding the marshmallow; Ginger runs after him from the kitchen, determined face. |
 | 8 | casa-cucina-soggiorno-senza-tazza | Wide shot of the living corner: Snowy jumps onto the armchair; Ginger slips on the round rug, legs in the air, the rug starts rolling up. |
-| 9 | casa-cucina-soggiorno-senza-tazza | Medium shot: Ginger rolled up inside the round rug like a burrito, only her angry head out; Snowy on the armchair laughing and pointing at her. |
+| 9 | casa-cucina-soggiorno-senza-tazza | Medium shot: Ginger rolled up inside the round rug like a burrito, only his angry head out; Snowy on the armchair laughing and pointing at him. |
 | 10 | casa-cucina-soggiorno | Medium shot: Ginger, with a sly smile, places the red mug of hot cocoa on the small round table, then peeks out from behind the armchair. |
 | 11 | casa-cucina-soggiorno | Medium shot: Snowy tiptoes toward the mug on the table, sniffing the air, holding the marshmallow. Ginger's ears are visible behind the armchair. |
 | 12 | casa-cucina-soggiorno | Close-up: Snowy at the table with eyes closed, smelling the cocoa; the marshmallow falls from his paw into the mug with a little splash. |

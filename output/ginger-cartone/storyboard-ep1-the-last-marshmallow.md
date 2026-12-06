@@ -13,12 +13,12 @@ Per ogni scena sono indicati inquadratura, chi c'è, dove si trova, cosa succede
 | 1 | Campo largo, la casa innevata da fuori | Esterno, sera | Nevica, la finestra della casa è illuminata. Titolo «Ginger in: The Last Marshmallow». | Musica dolce, vento leggero |
 | 2 | Campo medio, cucina | Ginger al bancone | Ginger prepara la cioccolata calda. Versa il latte e mescola, felice (espressione *Happy*). | Cucchiaino, gorgoglio |
 | 3 | Primo piano | La tazza e la mano di Ginger | Apre il sacchetto dei marshmallow: ne è rimasto **uno solo**. Lo guarda con gli occhi a cuore. | «Pop» del sacchetto |
-| 4 | Campo medio | Ginger | Sta per metterlo nella tazza… si ferma e annusa la cioccolata, beata, a occhi chiusi (*Laughing*). | Respiro beato |
+| 4 | Campo medio | Ginger | Sta per metterlo nella tazza… si ferma e annusa la cioccolata, beato, a occhi chiusi (*Laughing*). | Respiro beato |
 | 5 | Dettaglio | Il bancone | Una zampetta bianca spunta da sotto il bancone e **ruba il marshmallow**. | «Swish» veloce |
 | 6 | Primo piano | Ginger | Riapre gli occhi: il marshmallow non c'è più (*Surprised*). Guarda a destra e a sinistra. | «Boing» di stupore |
 | 7 | Campo largo | Cucina e soggiorno | Snowy scappa ridendo col marshmallow (*Running Fast*). Ginger lo vede e lo insegue (*Running*). | Musica d'inseguimento, passetti |
-| 8 | Campo largo | Soggiorno | Inseguimento intorno al tavolino. Snowy salta sulla poltrona, Ginger scivola sul tappeto e ci finisce avvolta dentro. | Scivolata, tonfo morbido |
-| 9 | Campo medio | Ginger arrotolata nel tappeto | Solo la testa fuori, offesa (*Angry*). Snowy ride (*Laughing*). | Risata di Snowy |
+| 8 | Campo largo | Soggiorno | Inseguimento intorno al tavolino. Snowy salta sulla poltrona, Ginger scivola sul tappeto e ci finisce avvolto dentro. | Scivolata, tonfo morbido |
+| 9 | Campo medio | Ginger arrotolato nel tappeto | Solo la testa fuori, offeso (*Angry*). Snowy ride (*Laughing*). | Risata di Snowy |
 | 10 | Campo medio | Ginger | Ha un'idea: prende la tazza di cioccolata calda e la mette in bella vista sul tavolino, poi si nasconde dietro la poltrona. | Musica «furbetta» |
 | 11 | Campo medio | Snowy | Si avvicina in punta di piedi alla tazza (*Sneaking*), attirato dal profumo. Il marshmallow in mano. | Passetti in punta di piedi |
 | 12 | Primo piano | Snowy | Annusa la cioccolata, chiude gli occhi beato… e lascia cadere il marshmallow nella tazza. | «Plop» |
