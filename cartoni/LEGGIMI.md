@@ -201,3 +201,43 @@ a pagamento) le singole battute e usarle con `file_voce`.
 - Azioni `"appare": true` (con `x`, `y`) e `"sparisce": true`: comparire dalla porta, rientrare in casa.
 - Oggetti in mano (`"in_mano": true`): disegnati dentro la zampa (dita davanti); `"presa"` regola l'altezza.
 - Ricerca su come lavorano gli studi: `RICERCA-ANIMAZIONE-2D.md`.
+
+## Scrittore di scene (`scrivi.py`): continuare la storia
+Scrive da solo la sceneggiatura, gratis e senza AI: regole di regia e "ricette" di storie comiche.
+- `python3 cartoni/scrivi.py --continua ep1.json`: scrive l'**episodio successivo**. Riparte da dove finiva il precedente
+  (es. dormivano sul divano, quindi si svegliano) e usa una ricetta diversa (`--ricetta furto|nascondino|regalo`,
+  `--oggetto torta`, `--seme 3` per un'altra variante). Salva `trama-epN-….json`, `epN-….json` e `epN-….storyboard.md`
+  (la storia scena per scena, da leggere e correggere).
+- `python3 cartoni/scrivi.py trama.json`: da una trama a "momenti" a una sceneggiatura completa.
+- `--ricette`: mostra le ricette disponibili.
+- Le stanze stanno in `<cartella>/casa/stanze.json`: sfondo, pavimento, ambiente vivo e luce. Contiene anche:
+  - `porte`: dove si arriva uscendo da un lato o dalla porta di casa;
+  - `punti`: posti con un nome, es. `tazza` (x, y), `dietro_divano` (x, sale), `divano`.
+
+**Trama a momenti:** `{"titolo", "logline", "scene": [{"stanza": "cucina", "nota": "…", "momenti": [...]}]}`.
+Ogni momento è `{"fa": …, "chi": …}`, con:
+| `fa` | campi | cosa diventa |
+|---|---|---|
+| `arriva` | `a` (punto o x), `con` (oggetto in mano), `di_soppiatto`, `di_corsa` | entra dal lato/porta giusti per la stanza da cui viene |
+| `va` | `a` | cammina fin lì (e ci sale sopra, se il punto ha `sale`) |
+| `posa` | `su` (punto) | appoggia l'oggetto che ha in mano, con un dettaglio |
+| `gusta` | | annusa beata, inquadratura vicina |
+| `ruba` | `oggetto`, `scappa` | primo piano furbo, salto e presa, poi fuga verso la scena dopo |
+| `si_accorge` | `verso`, `poi` | primo piano sorpreso con stacco, poi arrabbiata |
+| `insegue` | `dietro`, `cade` | corsa con la camera che segue; tutti e due escono verso la stanza dopo |
+| `cerca`, `cade`, `idea`, `ride`, `reagisce` | | reazioni con la loro inquadratura |
+| `nasconde` / `sbuca` | `dietro` (punto), `spaventa` | si nasconde dietro un mobile, poi salta fuori |
+| `mostra`, `regala`, `pace`, `dorme`, `esce` | | oggetti, finale dolce, uscite |
+| `azioni` | `azioni`: [...] | azioni di `crea.py` scritte a mano |
+
+**Regia automatica:**
+- apertura larga (panoramica all'esterno);
+- primi piani con stacco sulle reazioni;
+- la camera segue chi corre;
+- mai due inquadrature uguali di fila;
+- musica scelta dal tipo di scena (avventura, furbetta, nanna).
+
+**Continuità:**
+- chi resta in una stanza ci resta, anche nascosto;
+- gli oggetti restano dove sono stati posati, o in mano a chi li ha presi;
+- chi esce rientra dalla porta che porta alla stanza da cui viene.

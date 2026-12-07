@@ -61,3 +61,4 @@ Fabbrica di cartoni 2D per bambini, separata dal negozio (non segue `negozio.md`
 Quando la titolare chiede un episodio: scrivi la sceneggiatura JSON in `cartoni/esempi/` seguendo
 `cartoni/LEGGIMI.md`, prova qualche fotogramma con `--foto`, poi crea il video con
 `python3 cartoni/crea.py <scheda>.json` (uscita in `cartoni/episodi/<nome>/`). Gratis, nessun limite di crediti.
+Per continuare la storia: `python3 cartoni/scrivi.py --continua <episodio>.json` scrive l'episodio dopo (vedi LEGGIMI).

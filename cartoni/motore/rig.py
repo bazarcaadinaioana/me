@@ -295,8 +295,8 @@ class Rig:
                 st = pre[ya - y0:yb - y0, xa - x0:xb - x0].copy()
                 # dita: la parte della zampa vicina al punto di presa resta davanti all'oggetto
                 gy, gx = np.mgrid[ya:yb, xa:xb].astype(np.float32)
-                r = max(ww, hh) * 0.5
-                vicino = np.clip(1.3 - np.hypot(gx - q[0], gy - (q[1] + hh * 0.05)) / r, 0, 1)
+                r = max(ww, hh) * 0.36  # solo la punta della zampa (le dita), non tutto il braccio
+                vicino = np.clip(1.15 - np.hypot(gx - q[0], gy - (q[1] + hh * 0.18)) / r, 0, 1)
                 dita = braccio_a[ya:yb, xa:xb] * vicino
                 st *= (1 - dita)[..., None]
                 reg = tela[ya:yb, xa:xb]
