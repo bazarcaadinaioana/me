@@ -177,3 +177,16 @@ a pagamento) le singole battute e usarle con `file_voce`.
 - `strumenti/ritaglia.py`, `strumenti/esrgan.py` — ingrandimento e ritaglio delle schede personaggio
 - `motore/audio.py` — voci, musica originale, effetti sonori
 - `font/` — Fredoka (licenza OFL, libera anche per uso commerciale)
+
+## Ambiente vivo e luce (scene con `sfondo` immagine)
+- `"ambiente": [...]` anima lo sfondo disegnato senza deformarlo (dettagli in `motore/ambiente.py`):
+  `finestra` (neve sui vetri), `fuoco`, `ondeggia` (piante, tende; `perno` alto/basso), `acqua`, `nuvole`,
+  `luce` (alone che tremola; `"sopra": true` illumina anche i personaggi), `lucine`, `vapore` (anche `"oggetto": "<id>"`), `polvere`.
+- `"luce_personaggi": {"x","y","colore","forza","ombra","raggio"}`: lato dei personaggi verso la luce più caldo, l'altro in ombra.
+- Ombre di contatto morbide automatiche (restano a terra durante i salti).
+
+## Rig a pezzi (`rig.json` nella cartella del personaggio, motore `motore/rig.py`)
+- Viste `lato` e `fronte` smontate in pezzi (testa, braccia, gambe, coda) con `poligono`, `perno`, `z`, `padre`, `mano`.
+- Pezzi figli della testa con `stacca` (es. `orecchie`, `orecchio_a`, `orecchio_b`): orecchie con movimento secondario
+  automatico (ritardo sul corpo, giù se triste/assonnato, su se sorpreso).
+- Gesto `gira`: giro di 360° (fronte → tre quarti → lato → retro → …).

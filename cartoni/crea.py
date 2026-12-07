@@ -19,6 +19,7 @@ Uso:
 Tutto gratis e in locale. Vedi cartoni/LEGGIMI.md per come si scrive una sceneggiatura.
 """
 import argparse
+import copy
 import json
 import math
 import multiprocessing as mp
@@ -33,12 +34,13 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI))
 
 from motore import audio  # noqa: E402
+from motore.ambiente import Ambiente  # noqa: E402
 from motore.personaggi import COLORI_BASE, TIPI, Posa, rgb, sprite  # noqa: E402
 from motore.scenari import OGGETTI, TINTA_ORA, Scenario, SfondoImmagine, oggetto  # noqa: E402
 
@@ -47,8 +49,8 @@ W, H = 1920, 1080
 CARTELLA_SCHEDA = Path(".")
 IRIDE = 0.7           # secondi di apertura/chiusura a cerchio
 PAUSA_BATTUTA = 0.35  # silenzio dopo ogni battuta
-VEL_CAMMINO = 360     # pixel al secondo
-VELOCITA = {"cammina": 1.0, "corre": 2.4, "piedi": 0.4}
+VEL_CAMMINO = 240     # pixel al secondo (i personaggi a pezzi fanno ~3 passi al secondo)
+VELOCITA = {"cammina": 1.0, "corre": 2.6, "piedi": 0.45}
 GESTI = ("saluta", "balla", "indica", "evviva", "pensa", "applaude", "spallucce", "abbraccia", "annusa", "mescola")
 EMOZIONI = ("felice", "neutro", "triste", "sorpreso", "arrabbiato", "paura", "ride", "beato", "assonnato",
             "innamorato")
@@ -316,7 +318,7 @@ def costruisci_piano(ep, fps):
         segmenti.append(dict(tipo="scena", indice=si, t0=t_glob, t1=t_glob + durata,
                              scenario=sc.get("scenario", "prato"), ora=sc.get("ora", "giorno"),
                              sfondo=str(percorso(sc["sfondo"])) if sc.get("sfondo") else None,
-                             pavimento=sc.get("pavimento", 0.92), neve=sc.get("neve", False),
+                             pavimento=sc.get("pavimento", 0.92), neve=sc.get("neve", False), ambiente=sc.get("ambiente", []), luce_pg=sc.get("luce_personaggi"),
                              davanti=[str(percorso(d)) if isinstance(d, str) else d for d in sc.get("davanti", [])], altezza_pg=sc.get("altezza_personaggi", 0.42),
                              tinta=tuple(sc["tinta"]) if "tinta" in sc else None,
                              apertura=apertura, chiusura=chiusura, musica=sc.get("musica", ep.get("musica", "allegra")),
@@ -404,6 +406,18 @@ def stato_x(tr, t):
             return tr["mov"][0][2]
         return tr.get("_x0", 0.5)
     return x
+
+
+def stato_y_base(tr, t):
+    """Altezza del piano d'appoggio sotto i piedi (senza l'arco del salto): serve per l'ombra."""
+    y = tr.get("_y0", 0.0)
+    for (a, b, h, y0, y1) in tr["salti"]:
+        if t >= b:
+            y = y1
+        elif t >= a:
+            u = (t - a) / (b - a)
+            return y0 if u < 0.5 else y1
+    return y
 
 
 def stato_y(tr, t):
@@ -707,6 +721,248 @@ def stato_ritagli(pid, seg, t, fps, posizioni):
     return posa, esp, ang, verso, dy, sx, sy, rot
 
 
+# ------------------------------------------------------------------ personaggi a pezzi (rig)
+
+def rig_per(pid):
+    p = _P["pg"][pid]
+    if p["tipo"] != "ritagli":
+        return {}
+    from motore.rig import rig_di
+    return rig_di(ritagli_di(p["cartella"]))
+
+
+def tiene(pid, seg, t):
+    """True se il personaggio ha qualcosa in mano adesso."""
+    for pr in seg["props"]:
+        if not pr["t0"] <= t < pr["t1"]:
+            continue
+        k = None
+        for c in pr["chiavi"]:
+            if c[0] <= t:
+                k = c
+        if k is not None and k[3] == pid:
+            return True
+    return False
+
+
+def _ciclo(dist, passo):
+    """Fase del passo dalla distanza percorsa: così i piedi non scivolano sul pavimento."""
+    return math.pi * dist / max(1.0, passo)
+
+
+def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
+    """Vista, angoli dei pezzi, corpo (rot/sx/sy/dy), espressione e verso per un personaggio a pezzi.
+    Restituisce None se in questo momento serve una posa disegnata (non smontata)."""
+    pgc = _P["pg"][pid]
+    rigs = rig_per(pid)
+    R = ritagli_di(pgc["cartella"])
+    tr = seg["tracce"][pid]
+    seme = sum(map(ord, pid)) * 0.37
+    emo = ultimo(tr["emo"], t, "felice")
+    esp = ESPR_RITAGLI.get(emo, emo)
+    direzione, tw, stile, manca = in_cammino(tr, t)
+    verso, esplicito = verso_auto(pid, seg, t, fps, posizioni)
+    forzata = ultimo(tr["pose"], t, None)
+    if forzata and not direzione and R.ha_posa(forzata) and forzata not in rigs:
+        return None
+    ha = tiene(pid, seg, t)
+    vista = "fronte"
+    if esplicito and verso and "lato" in rigs:
+        vista = "lato"
+    ang = {}
+    corpo = dict(rot=0.0, sx=1.0, sy=1.0, dy=0.0)
+    # vita: respiro, testa e coda che si muovono un poco anche da fermi
+    resp = math.sin(t * 2.2 + seme)
+    corpo["sy"] = 1 + 0.012 * resp
+    corpo["sx"] = 1 - 0.006 * resp
+    ang["testa"] = 2.5 * math.sin(t * 0.9 + seme) + 1.0 * math.sin(t * 2.3 + seme)
+    ang["coda"] = 7 * math.sin(t * 1.6 + seme)
+    for b, k in (("braccio_a", 1), ("braccio_b", -1), ("braccio_v", 1), ("braccio_l", -1)):
+        ang[b] = 2.5 * k * math.sin(t * 1.3 + seme)
+    if ha:  # tiene un oggetto: la zampa resta in avanti
+        ang["braccio_v"] = 55
+        ang["braccio_b"] = -28
+    # ---------------- camminare, correre, andare in punta di piedi: passi veri
+    if direzione and "lato" in rigs:
+        vista, verso = "lato", direzione
+        m = [m for m in tr["mov"] if m[0] <= t < m[1]][0]
+        dist = abs(stato_x(tr, t) - m[2]) * W
+        if stile == "corre":
+            A, passo, rimb, incl = 42, 0.2 * alt, 0.07, 9
+        elif stile == "piedi":
+            A, passo, rimb, incl = 24, 0.09 * alt, 0.02, 7
+        else:
+            A, passo, rimb, incl = 28, 0.15 * alt, 0.03, 3
+        ph = _ciclo(dist, passo)
+        sn, cs = math.sin(ph), math.cos(ph)
+        ang["gamba_v"] = A * sn
+        ang["gamba_l"] = -A * sn
+        ang["braccio_v"] = -A * 0.9 * sn if not ha else 55 + 4 * sn
+        ang["braccio_l"] = A * 0.9 * sn
+        ang["testa"] = 2.5 * math.sin(2 * ph + 0.5)
+        ang["coda"] = (-14 if stile == "corre" else -4) + 10 * math.sin(ph - 1.0)
+        # il corpo sale quando le gambe passano sotto e scende quando toccano terra
+        su = abs(cs)
+        corpo["dy"] = -rimb * (su if stile != "corre" else su ** 0.6)
+        corpo["sy"] = 1 + 0.03 * (su - 0.5)
+        corpo["sx"] = 1 - 0.02 * (su - 0.5)
+        corpo["rot"] = -incl  # inclinato in avanti (nel disegno che guarda a sinistra)
+        if stile == "piedi":  # di soppiatto: abbassato, zampe davanti al petto
+            corpo["sy"] *= 0.95
+            if not ha:
+                ang["braccio_v"] = 70 + 8 * sn
+                ang["braccio_l"] = 60 - 8 * sn
+            ang["testa"] = 4 + 3 * math.sin(2 * ph)
+        # partenza e frenata: un piccolo slancio
+        if tw < 0.12:
+            corpo["rot"] *= tw / 0.12
+        if manca < 0.15:
+            corpo["rot"] += incl * 1.5 * (1 - manca / 0.15)
+    # ---------------- gesti
+    g = gesto_ora(tr, t)
+    if g and not direzione:
+        nome, da, mancag = g
+        f = ease(min(da, mancag) / 0.22)
+        if nome == "saluta":
+            vista = "fronte"
+            ang["braccio_b"] = (-125 + 20 * math.sin(da * 11)) * f
+            ang["testa"] += 6 * f
+        elif nome in ("evviva", "balla", "applaude"):
+            vista = "fronte"
+            v = math.sin(da * 9)
+            if nome == "evviva":
+                ang["braccio_a"], ang["braccio_b"] = (150 + 10 * v) * f, (-150 - 10 * v) * f
+            else:
+                ang["braccio_a"], ang["braccio_b"] = (40 + 30 * v) * f, (-40 + 30 * v) * f
+                corpo["rot"] = 6 * math.sin(da * 4.5) * f
+                ang["gamba_a"], ang["gamba_b"] = 12 * v * f, 12 * v * f
+            corpo["dy"] = -abs(v) * 0.03 * f
+            ang["coda"] = 18 * math.sin(da * 4.5) * f
+        elif nome in ("prende", "indica"):
+            vista = "lato"
+            ang["braccio_v"] = 80 * f if nome == "prende" else 95 * f
+            corpo["rot"] = -6 * f
+            ang["testa"] = 6 * f
+        elif nome == "mescola":
+            vista = "lato"
+            ang["braccio_v"] = 70 + 14 * math.sin(da * 9)
+            ang["braccio_l"] = 55
+            ang["testa"] = 8 + 2 * math.sin(da * 4.5)
+            corpo["rot"] = -4
+        elif nome == "annusa":
+            vista = "fronte"
+            esp = "ride"
+            ang["testa"] = (-7 + 3 * math.sin(da * 13)) * f
+            corpo["sy"] *= 1 + 0.03 * f
+            corpo["dy"] = -0.01 * f
+        elif nome == "pensa":
+            vista = "fronte"
+            ang["braccio_b"] = -95 * f
+            ang["testa"] = 9 * f
+        elif nome == "spallucce":
+            vista = "fronte"
+            ang["braccio_a"], ang["braccio_b"] = 35 * f, -35 * f
+            corpo["sy"] *= 1 + 0.03 * f
+        elif nome == "abbraccia":
+            vista = "fronte"
+            ang["braccio_a"], ang["braccio_b"] = -40 * f, 40 * f
+        elif nome == "gira":  # piroetta a 360 gradi: fronte, tre quarti, lato, schiena, e di nuovo
+            giro = [("fronte", None), ("posa:tre_quarti", 1), ("lato", 1), ("posa:retro", None),
+                    ("lato", -1), ("posa:tre_quarti", -1), ("fronte", None)]
+            u = min(0.999, da / max(0.3, da + mancag))
+            vista, verso = giro[int(u * len(giro))]
+            corpo["dy"] = -0.05 * math.sin(math.pi * u)
+            ang["braccio_a"], ang["braccio_b"] = 60, -60
+            ang["braccio_v"], ang["braccio_l"] = 70, 60
+            ang["coda"] = 25 * math.sin(2 * math.pi * u)
+    # ---------------- salti: anticipazione, volo, atterraggio
+    u = in_salto(tr, t)
+    if u is not None:
+        if u < 0.14:
+            k = math.sin(math.pi * u / 0.14)
+            corpo["sy"], corpo["sx"] = 1 - 0.16 * k, 1 + 0.1 * k
+            ang["braccio_v"], ang["braccio_l"] = -40 * k, -30 * k
+            ang["braccio_a"], ang["braccio_b"] = -20 * k, 20 * k
+        elif u > 0.88:
+            k = math.sin(math.pi * (u - 0.88) / 0.12)
+            corpo["sy"], corpo["sx"] = 1 - 0.14 * k, 1 + 0.09 * k
+        else:
+            v = (u - 0.14) / 0.74
+            corpo["sy"], corpo["sx"] = 1.08 - 0.08 * v, 0.95 + 0.05 * v
+            ang["braccio_v"], ang["braccio_l"] = 130, 110
+            ang["braccio_a"], ang["braccio_b"] = 140, -140
+            ang["gamba_v"], ang["gamba_l"] = 25 - 40 * v, -20 + 30 * v
+            ang["gamba_a"], ang["gamba_b"] = 15, -15
+            ang["coda"] = -25 * math.cos(math.pi * v)
+    # ---------------- cadute: scivola, vola all'indietro, rimbalza e resta giù; poi si rialza
+    for (a, b) in tr["cadute"]:
+        if a <= t < b:
+            vista = "lato"
+            d, dur = t - a, b - a
+            esp = "sorpreso"
+            if d < 0.35:  # scivolata: le gambe partono in avanti, le braccia in alto
+                k = ease(d / 0.35)
+                corpo["rot"] = 85 * k
+                ang["gamba_v"], ang["gamba_l"] = 70 * k, 50 * k
+                ang["braccio_v"], ang["braccio_l"] = 150 * k, 120 * k
+                corpo["dy"] = -0.12 * math.sin(math.pi * d / 0.35)
+            elif d < dur - 0.5:  # a terra con un rimbalzo
+                e = d - 0.35
+                corpo["rot"] = 85 + 6 * math.exp(-e * 6) * math.sin(e * 25)
+                ang["gamba_v"], ang["gamba_l"] = 40 + 15 * math.sin(e * 3), 25 + 15 * math.sin(e * 3 + 1)
+                ang["braccio_v"], ang["braccio_l"] = 100, 90
+                ang["coda"] = 25 * math.sin(e * 6) * math.exp(-e * 1.5)
+            else:  # si rialza con uno scatto
+                k = 1 - ease((d - (dur - 0.5)) / 0.5)
+                corpo["rot"] = 85 * k
+                ang["gamba_v"], ang["gamba_l"] = 40 * k, 25 * k
+                ang["braccio_v"], ang["braccio_l"] = 100 * k, 90 * k
+    # ---------------- espressioni animate
+    if emo == "ride":
+        ang["testa"] = ang.get("testa", 0) + 5 * math.sin(t * 15)
+        corpo["dy"] -= abs(math.sin(t * 15)) * 0.012
+    if emo == "arrabbiato" and vista == "fronte" and not g:
+        ang["braccio_a"], ang["braccio_b"] = 20, -20
+        corpo["sx"] *= 1 + 0.012 * math.sin(t * 30)
+    if emo == "sorpreso":
+        for (a0, val) in tr["emo"]:
+            if val == "sorpreso" and 0 <= t - a0 < 0.4:
+                k = 1 - (t - a0) / 0.4
+                corpo["sy"] *= 1 + 0.12 * k
+                corpo["sx"] *= 1 - 0.06 * k
+                ang["braccio_a"], ang["braccio_b"] = 60 * k, -60 * k
+                ang["braccio_v"] = 70 * k
+    per = 3.1 + (sum(map(ord, pid)) % 7) * 0.33
+    if vista == "fronte" and esp in ("felice", None) and ((t + seme) % per) < 0.12:
+        esp = "occhi_chiusi"
+    if vista not in rigs and not (vista.startswith("posa:") and R.ha_posa(vista[5:])):
+        vista = "fronte" if "fronte" in rigs else next(iter(rigs))
+    # ---------------- orecchie: movimento secondario (restano indietro quando il corpo si muove)
+    if _orecchie and pgc.get("orecchie_mobili", True) and any(
+            n.startswith("orecch") for r in rigs.values() for n in r.cfg.get("pezzi", {})):
+        dt = 0.07
+        prima = stato_rig(pid, seg, max(0.0, t - dt), fps, posizioni, alt, _orecchie=False)
+        ritardo = 0.0
+        if prima:
+            ritardo = -(corpo["dy"] - prima[2]["dy"]) / dt * 260 - (corpo["rot"] - prima[2]["rot"]) * 0.7
+            ritardo += (ang.get("testa", 0) - prima[1].get("testa", 0)) * -0.8
+        ritardo = max(-30.0, min(30.0, ritardo))
+        umore = {"triste": 30, "assonnato": 34, "arrabbiato": 16, "sorpreso": -6, "spaventato": 22}.get(emo, 0)
+        for (a0, val) in tr["emo"]:
+            if val == "sorpreso" and 0 <= t - a0 < 0.6:  # le orecchie scattano su e vibrano
+                umore = -14 * math.exp(-(t - a0) * 4) * math.cos((t - a0) * 30)
+        f = umore + ritardo + 3 * math.sin(t * 1.7 + seme) + 1.2 * math.sin(t * 4.3 + seme * 2)
+        ang["orecchie"] = f
+        ang["orecchio_a"] = -f - 1.5 * math.sin(t * 2.1 + seme)
+        ang["orecchio_b"] = f + 1.5 * math.sin(t * 2.6 + seme)
+    return vista, ang, corpo, esp, (verso or None)
+
+
+def vista_rig(pid, seg, t, fps, posizioni, alt):
+    st = stato_rig(pid, seg, t, fps, posizioni, alt)
+    return None if st is None else st[0]
+
+
 @lru_cache(maxsize=4000)
 def sprite_finale(tipo, colore, extra, alt, posa, verso, tinta):
     im, (fx, fy) = sprite(tipo, colore, extra, alt, posa)
@@ -733,10 +989,45 @@ def sprite_oggetto(tipo, alt):
     return oggetto(tipo, alt)
 
 
+_MANI = {}  # punto della zampa (nelle coordinate dell'immagine) per tenere gli oggetti
+
+
 def immagine_personaggio(pid, seg, t, fps, posizioni, alt, tinta, forza=None):
     """Immagine RGBA del personaggio, punto dei piedi, spostamento verticale extra e verso."""
     p = _P["pg"][pid]
+    rigs = rig_per(pid)
+    st = stato_rig(pid, seg, t, fps, posizioni, alt) if rigs else None
+    if st is not None:
+        vista, ang, corpo, esp, verso = st
+        if forza:
+            esp = forza.get("espressione", "felice")
+        # girarsi: per un attimo si vede la vista di tre quarti (come nei cartoni)
+        prima = stato_rig(pid, seg, t - 0.1, fps, posizioni, alt) if t > 0.1 else None
+        R = ritagli_di(p["cartella"])
+        if vista.startswith("posa:"):
+            im, (fx, fy) = R.immagine(vista[5:], None, {"coda": ang.get("coda", 0)}, alt, verso)
+            mani = {}
+        elif prima is not None and prima[0] != vista and not prima[0].startswith("posa:") and R.ha_posa("tre_quarti"):
+            v3 = verso or prima[4] or 1
+            im, (fx, fy) = R.immagine("tre_quarti", None, {"coda": ang.get("coda", 0)}, alt, v3)
+            mani = {}
+        else:
+            im, (fx, fy), mani = rigs[vista].immagine(ang, esp, alt, verso, corpo)
+            if abs(corpo.get("rot", 0)) > 45:  # sdraiato: appoggia il corpo a terra
+                bb = im.getbbox()
+                if bb:
+                    fy = bb[3] - 4
+        if tinta != (1, 1, 1):
+            im = applica_tinta(im, tinta)
+        mano = None
+        for nome in ("braccio_v", "braccio_b", "braccio_a"):
+            if nome in mani:
+                mano = mani[nome]
+                break
+        _MANI[pid] = mano
+        return im, (fx, fy), 0.0, (verso or 0)  # il rimbalzo del corpo è già nel disegno
     if p["tipo"] == "ritagli":
+        _MANI[pid] = None
         posa, esp, ang, verso, dy, sx, sy, rot = stato_ritagli(pid, seg, t, fps, posizioni)
         if forza:
             esp = forza.get("espressione", "felice")
@@ -1024,10 +1315,35 @@ def scenario_di(seg):
                         dm.polygon([tuple(p) for p in poly], fill=255)
                 davanti = sc.cielo.convert("RGBA")
                 davanti.putalpha(m)
+            sc = copy.copy(sc)  # lo sfondo è condiviso tra scene: l'ambiente è della scena
+            sc.vivo = Ambiente(seg.get("ambiente", []), sc.cielo, W, H, seg["seme"])
             _cache_scenari[key] = (sc, davanti)
         else:
             _cache_scenari[key] = (Scenario(seg["scenario"], seg["ora"], W, H, seg["decori"], seg["seme"]), None)
     return _cache_scenari[key]
+
+
+def illumina(im, luce, cx, cy, t):
+    """Luce della scena sul personaggio: il lato verso la sorgente è più caldo e chiaro (tremola col fuoco),
+    il lato opposto un po' in ombra. Così il personaggio sta "dentro" l'ambiente e non sembra incollato."""
+    a = np.asarray(im, np.float32)
+    h, w = a.shape[:2]
+    lx, ly = luce.get("x", W), luce.get("y", H / 2)
+    dx, dy = lx - cx, ly - cy
+    n = math.hypot(dx, dy) or 1.0
+    xx = (np.arange(w, dtype=np.float32) - w / 2) / (w / 2)
+    yy = (np.arange(h, dtype=np.float32) - h / 2) / (h / 2)
+    g = np.clip(0.5 + 0.5 * ((dx / n) * xx[None, :] + (dy / n) * yy[:, None]), 0, 1)
+    vicino = max(0.0, 1 - n / float(luce.get("raggio", 2200)))
+    tremola = 1 + 0.18 * math.sin(t * 7.3 + 3) * 0.5 + 0.18 * math.sin(t * 13.1 + 1) * 0.3
+    ombra = np.array(luce.get("ombra", [0.86, 0.84, 0.88]), np.float32)
+    col = np.array(luce.get("colore", [255, 170, 90]), np.float32) / 255.0
+    mul = ombra[None, None, :] + (1 - ombra[None, None, :]) * g[..., None]
+    rgb = a[..., :3] * mul
+    add = (g ** 3)[..., None] * col[None, None, :] * 255 * float(luce.get("forza", 0.25)) * vicino * tremola
+    rgb = 255 - (255 - rgb) * (1 - add / 255)
+    a[..., :3] = np.clip(rgb, 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
 def fotogramma_scena(seg, t, forza=None):
@@ -1036,6 +1352,9 @@ def fotogramma_scena(seg, t, forza=None):
     img = sc.cielo.copy()
     sc.anima_cielo(img, t)
     img.paste(sc.terra, (0, 0), sc.terra)
+    vivo = getattr(sc, "vivo", None)
+    if vivo is not None:
+        img = vivo.sotto(img, t)
     immagine = sc.nome == "immagine"
     interno = sc.nome in ("cameretta", "casa")
     if immagine:
@@ -1053,15 +1372,22 @@ def fotogramma_scena(seg, t, forza=None):
         if visibile(tr, t) or in_cammino(tr, t)[0]:
             posizioni[pid] = stato_x(tr, t)
     disegni = {}
+    mani_img = {}
     for pid, x in posizioni.items():
         p = _P["pg"][pid]
         alt = alt_base * p["altezza"]
         im, (fx, fy), dy, verso = immagine_personaggio(pid, seg, t, fps, posizioni, alt, tinta, forza)
+        mani_img[pid] = _MANI.get(pid)
         y_liv = stato_y(seg["tracce"][pid], t) * H / 1080
+        if seg.get("luce_pg"):
+            im = illumina(im, seg["luce_pg"], x * W, piedi_y - y_liv - alt * 0.5, t)
         disegni[pid] = (im, fx, fy, dy, verso, alt, x * W, piedi_y - y_liv, y_liv)
 
     def mano(pid):
         im, fx, fy, dy, verso, alt, cx, py, _ = disegni[pid]
+        if mani_img.get(pid):
+            hx, hy = mani_img[pid]
+            return cx - fx + hx, py - fy + dy + hy
         mx_, my_ = _P["pg"][pid].get("mano", (0.2, 0.36))
         return cx + (verso or 1) * alt * mx_, py + dy - alt * my_
 
@@ -1094,10 +1420,13 @@ def fotogramma_scena(seg, t, forza=None):
 
     in_mano = {}
     davanti_props = []
+    pos_oggetti = {}
     for p in seg["props"]:
         r = oggetto_ora(p)
         if not r:
             continue
+        if p.get("id"):
+            pos_oggetti[p["id"]] = (r[1][0] + r[0].width / 2, r[1][1], r[0].height)
         if r[2]:
             in_mano.setdefault(r[2], []).append(r)
         elif p.get("davanti"):
@@ -1105,11 +1434,20 @@ def fotogramma_scena(seg, t, forza=None):
         else:
             img.paste(r[0], r[1], r[0])
 
-    ombre = ImageDraw.Draw(img, "RGBA")
+    # ombre di contatto morbide: restano sul piano d'appoggio e si stringono/schiariscono durante i salti
+    ombra = Image.new("L", (W, H), 0)
+    do = ImageDraw.Draw(ombra)
     for pid, (im, fx, fy, dy, verso, alt, cx, py, y_liv) in disegni.items():
-        if y_liv < 5:
-            ow = alt * 0.3 * (1 - min(0.5, -dy / 400))
-            ombre.ellipse([cx - ow, py - alt * 0.03, cx + ow, py + alt * 0.03], fill=(0, 0, 0, 40))
+        tr = seg["tracce"][pid]
+        base = stato_y_base(tr, t) * H / 1080
+        su = max(0.0, y_liv - base)
+        k = max(0.25, 1 - su / (alt * 1.2))
+        oy = piedi_y - base
+        ow = alt * 0.27 * k
+        do.ellipse([cx - ow, oy - alt * 0.028 * k, cx + ow, oy + alt * 0.028 * k], fill=int(130 * k))
+    if disegni:
+        ombra = ombra.filter(ImageFilter.GaussianBlur(alt_base * 0.012 + 2))
+        img.paste((50, 22, 8), (0, 0), ombra)
     # chi è sollevato (y > 0) può stare "dietro" i mobili della maschera `davanti`; chi è a terra sta davanti
     def disegna(gruppo):
         for pid, (im, fx, fy, dy, verso, alt, cx, py, y_liv) in disegni.items():
@@ -1141,6 +1479,8 @@ def fotogramma_scena(seg, t, forza=None):
             ex = (eff["x"] if eff.get("x") is not None else 0.5) * W
             particelle(img, eff, t, ex, piedi_y - alt_base * 0.6, alt_base)
     sc.anima_davanti(img, t)
+    if vivo is not None:
+        img = vivo.sopra(img, t, pos_oggetti)
 
     # camera
     i = min(int(t * fps), len(seg["cam"]) - 1)
