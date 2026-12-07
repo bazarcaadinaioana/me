@@ -162,7 +162,7 @@ class Personaggio:
         return img
 
     # ---------------------------------------------------------- preparazione a una data altezza
-    @lru_cache(maxsize=256)
+    @lru_cache(maxsize=24)
     def _preparata(self, posa, espressione, altezza_px):
         p = self.pose[posa]
         src = self._immagine_posa(posa, espressione)

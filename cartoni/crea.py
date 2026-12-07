@@ -1600,7 +1600,7 @@ def _fotogramma_scena(seg, t, forza, W_out, H_out):
             yl = stato_y(seg["tracce"][pid], t)
             u = min(1.0, max(0.0, yl / max(1.0, piedi_y * 1080 / H - float(pr["y_lontano"]))))
             alt *= 1 + (float(pr.get("scala_lontano", 0.5)) - 1) * u
-            alt = round(alt / 4) * 4  # pochi formati diversi: la cache dei pezzi resta piccola
+            alt = round(alt / 24) * 24  # pochi formati diversi: la cache dei pezzi resta piccola
         im, (fx, fy), dy, verso = immagine_personaggio(pid, seg, t, fps, posizioni, alt, tinta, forza, tenuti_di(pid))
         mani_img[pid] = _MANI.get(pid)
         y_liv = stato_y(seg["tracce"][pid], t) * H / 1080

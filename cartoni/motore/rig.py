@@ -215,7 +215,7 @@ class Rig:
         return pezzi, W, H
 
     # ------------------------------------------------------------------ pezzi alla misura richiesta (ritagliati)
-    @lru_cache(maxsize=64)
+    @lru_cache(maxsize=12)
     def _scala(self, espressione, altezza_px):
         pezzi, W, H = self._pezzi(espressione)
         k = altezza_px / self.P.h_rif * self.pose_cfg.get("scala", 1.0)
