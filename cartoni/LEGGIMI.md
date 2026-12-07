@@ -190,3 +190,14 @@ a pagamento) le singole battute e usarle con `file_voce`.
 - Pezzi figli della testa con `stacca` (es. `orecchie`, `orecchio_a`, `orecchio_b`): orecchie con movimento secondario
   automatico (ritardo sul corpo, giù se triste/assonnato, su se sorpreso).
 - Gesto `gira`: giro di 360° (fronte → tre quarti → lato → retro → …).
+
+## Regia e inquadrature (camera)
+- Scena: `"camera": "auto"` (predefinita: inquadra chi agisce, segue chi corre, si allarga quando entra qualcuno) o `"fissa"`.
+- Azione: `"camera": "largo" | "medio" | "vicino" | "primo_piano" | "dettaglio" | "segui" | "insieme"` con `"su"` e `"durata_camera"`,
+  oppure un dizionario: `{"tipo": "punto", "x": 0.6, "y": 0.5, "zoom": 1.8}`, `{"tipo": "panoramica", "da": [x, y, zoom], "a": [x, y, zoom]}`,
+  con `"taglio": true` (stacco netto) o `"frusta": true` (panoramica velocissima con sfocatura).
+- Le scene con sfondo immagine si disegnano in 4K (`"scala_scena"`, default 2): primi piani nitidi. Gli sfondi conviene darli in 3840x2160.
+- `"prospettiva": {"y_lontano": 810, "scala_lontano": 0.34}`: più in alto = più lontano = più piccolo; nelle azioni di movimento `"a_y"` sposta in profondità.
+- Azioni `"appare": true` (con `x`, `y`) e `"sparisce": true`: comparire dalla porta, rientrare in casa.
+- Oggetti in mano (`"in_mano": true`): disegnati dentro la zampa (dita davanti); `"presa"` regola l'altezza.
+- Ricerca su come lavorano gli studi: `RICERCA-ANIMAZIONE-2D.md`.

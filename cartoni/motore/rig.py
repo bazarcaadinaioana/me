@@ -36,6 +36,57 @@ from PIL import Image
 MARGINE = 0.45
 
 
+def _morbido(nome, val):
+    """Quanto si piega il pezzo vicino all'articolazione (frazione della sua lunghezza). 0 = rigido."""
+    if val is not None:
+        return float(val)
+    for pref, v in (("gamba", 0.45), ("braccio", 0.45), ("coda", 0.6), ("orecch", 0.55), ("testa", 0.22)):
+        if nome.startswith(pref):
+            return v
+    return 0.0
+
+
+def _piega(img, M_padre, perno, ang, morbido, CW, CH):
+    """Disegna un pezzo che si PIEGA invece di ruotare rigido: vicino all'articolazione segue il padre,
+    poi la rotazione cresce dolcemente lungo il pezzo (come un braccio o una coda veri, senza giunture).
+    Mappa inversa per punto fisso: s = R(perno, -ang*w(s)) * u, con u = punto nel sistema del padre."""
+    h, w = img.shape[:2]
+    lung = max(h, w) * morbido
+    px, py = perno
+    # ingombro sullo schermo: angoli del pezzo ruotati a 0 e ad ang
+    ang_r = math.radians(ang)
+    pts = []
+    for a in (0.0, ang_r * 0.5, ang_r):
+        c, s_ = math.cos(a), math.sin(a)
+        for (x, y) in ((0, 0), (w, 0), (0, h), (w, h)):
+            xr = px + (x - px) * c - (y - py) * s_
+            yr = py + (x - px) * s_ + (y - py) * c
+            q = M_padre @ np.array([xr, yr, 1.0])
+            pts.append(q[:2])
+    pts = np.array(pts)
+    x0, y0 = np.floor(pts.min(0)).astype(int) - 3
+    x1, y1 = np.ceil(pts.max(0)).astype(int) + 3
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(CW, x1), min(CH, y1)
+    if x1 <= x0 or y1 <= y0:
+        return None
+    gy, gx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    Mi = np.linalg.inv(M_padre)
+    ux = (Mi[0, 0] * gx + Mi[0, 1] * gy + Mi[0, 2]) - px
+    uy = (Mi[1, 0] * gx + Mi[1, 1] * gy + Mi[1, 2]) - py
+    sx, sy = ux, uy
+    for _ in range(6):
+        d = np.sqrt(sx * sx + sy * sy)
+        wgt = np.clip(d / lung, 0, 1)
+        wgt = wgt * wgt * (3 - 2 * wgt)
+        a = -ang_r * wgt
+        c, s_ = np.cos(a), np.sin(a)
+        sx, sy = ux * c - uy * s_, ux * s_ + uy * c
+    mx = (sx + px).astype(np.float32)
+    my = (sy + py).astype(np.float32)
+    out = cv2.remap(img, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    return out, x0, y0
+
+
 def _maschera(poli, W, H, sfuma=1.2):
     m = np.zeros((H, W), np.uint8)
     pts = np.array([[x * W, y * H] for x, y in poli], np.float32)
@@ -94,11 +145,17 @@ class Rig:
         for nome, p in self.cfg["pezzi"].items():
             if "copia" in p:
                 continue
-            m = _maschera(p["poligono"], W, H) * a
+            mp = _maschera(p["poligono"], W, H)
+            # dentro il corpo il taglio del pezzo è sfumato: il bordo si fonde col pelo ricostruito sotto
+            sg = H * float(self.cfg.get("sfuma_tagli", 0.004))
+            k = int(sg * 2) * 2 + 1
+            sf = cv2.GaussianBlur(cv2.erode(mp, np.ones((k, k), np.uint8)), (0, 0), sg)  # sfuma solo verso l'interno
+            dn = np.clip((dentro - 0.5) * 4, 0, 1)
+            m = (sf * dn + mp * (1 - dn)) * a
             pezzi[nome] = dict(rgb=rgb.copy(), a=m, perno=p["perno"], z=p.get("z", 1),
-                               padre=p.get("padre", "corpo"), mano=p.get("mano"))
+                               padre=p.get("padre", "corpo"), mano=p.get("mano"), morbido=p.get("morbido"))
             if not p.get("sopra", False):  # "sopra": il pezzo resta disegnato anche nel corpo
-                mb = cv2.dilate((m > 0.25).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+                mb = cv2.dilate((mp * a > 0.25).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
                 buco = np.maximum(buco, mb)
         # "stacca": la parte del padre che appartiene solo al figlio (es. le orecchie sopra la testa);
         # il resto del poligono del figlio resta anche nel padre, così all'attacco non si apre nessun buco
@@ -153,7 +210,8 @@ class Rig:
             px, py = o["perno"]
             mn = o.get("mano")
             pezzi[nome] = dict(rgb=rgb2, a=a2, perno=[px + dx, py + dy], z=p.get("z", -1),
-                               padre=p.get("padre", "corpo"), mano=[mn[0] + dx, mn[1] + dy] if mn else None)
+                               padre=p.get("padre", "corpo"), mano=[mn[0] + dx, mn[1] + dy] if mn else None,
+                               morbido=p.get("morbido", o.get("morbido")))
         return pezzi, W, H
 
     # ------------------------------------------------------------------ pezzi alla misura richiesta (ritagliati)
@@ -172,13 +230,13 @@ class Rig:
             w, h = max(1, int((x1 - x0) * k)), max(1, int((y1 - y0) * k))
             pre = cv2.resize(pre, (w, h), interpolation=cv2.INTER_AREA)
             out[nome] = dict(img=pre, ox=x0 * k, oy=y0 * k, perno=(p["perno"][0] * W * k, p["perno"][1] * H * k),
-                             z=p["z"], padre=p["padre"],
+                             z=p["z"], padre=p["padre"], morbido=_morbido(nome, p.get("morbido")),
                              mano=(p["mano"][0] * W * k, p["mano"][1] * H * k) if p.get("mano") else None)
         piedi = self.pose_cfg.get("piedi", [0.5, 0.98])
         return out, (W * k, H * k), (piedi[0] * W * k, piedi[1] * H * k)
 
     # ------------------------------------------------------------------ disegno
-    def immagine(self, angoli=None, espressione=None, altezza_px=400, verso=None, corpo=None):
+    def immagine(self, angoli=None, espressione=None, altezza_px=400, verso=None, corpo=None, tenuti=None):
         """angoli: gradi per pezzo (+ = orario), relativi al padre.
         corpo: dict(rot=gradi attorno ai piedi, sx, sy = schiacciamento attorno ai piedi, dx, dy in frazioni d'altezza).
         Restituisce (PIL RGBA, (fx, fy) piedi, {pezzo: (x, y) della mano}) — le coordinate sono nell'immagine."""
@@ -210,13 +268,65 @@ class Rig:
             return M
 
         tela = np.zeros((CH, CW, 4), np.float32)
+        # oggetti tenuti in mano: fanno parte della marionetta, stanno DENTRO la zampa
+        # (disegnati subito prima del braccio: la zampa ci passa davanti come se lo stringesse)
+        mano_pezzo = None
+        if tenuti:
+            for n in ("braccio_v", "braccio_b", "braccio_a"):
+                if n in pezzi and pezzi[n].get("mano"):
+                    mano_pezzo = n
+                    break
+
+        def metti_tenuti(braccio_a):
+            """Oggetto sopra il palmo, ma con le dita (punta della zampa) davanti: sembra stretto in mano."""
+            q = matrice(mano_pezzo) @ np.array([pezzi[mano_pezzo]["mano"][0], pezzi[mano_pezzo]["mano"][1], 1.0])
+            for ogg, presa in tenuti:
+                a_ = np.asarray(ogg, np.float32) / 255.0
+                pre = np.dstack([a_[..., :3] * a_[..., 3:4], a_[..., 3:4]])
+                if verso and self.verso and verso != self.verso:
+                    pre = pre[:, ::-1]  # l'immagine finale verrà specchiata: l'oggetto resta dritto
+                hh, ww = pre.shape[:2]
+                x0 = int(round(q[0] - ww / 2))
+                y0 = int(round(q[1] - hh * presa))
+                xa, ya = max(0, x0), max(0, y0)
+                xb, yb = min(CW, x0 + ww), min(CH, y0 + hh)
+                if xb <= xa or yb <= ya:
+                    continue
+                st = pre[ya - y0:yb - y0, xa - x0:xb - x0].copy()
+                # dita: la parte della zampa vicina al punto di presa resta davanti all'oggetto
+                gy, gx = np.mgrid[ya:yb, xa:xb].astype(np.float32)
+                r = max(ww, hh) * 0.5
+                vicino = np.clip(1.3 - np.hypot(gx - q[0], gy - (q[1] + hh * 0.05)) / r, 0, 1)
+                dita = braccio_a[ya:yb, xa:xb] * vicino
+                st *= (1 - dita)[..., None]
+                reg = tela[ya:yb, xa:xb]
+                tela[ya:yb, xa:xb] = st + reg * (1 - st[..., 3:4])
+
         for nome in sorted(pezzi, key=lambda n: pezzi[n]["z"]):
             p = pezzi[nome]
+            ang = angoli.get(nome, 0.0)
+            if p.get("morbido") and abs(ang) > 0.5 and nome != "corpo":
+                padre = matrice(p["padre"]) if p["padre"] in pezzi else Mc
+                Mp = padre @ T(p["ox"], p["oy"])
+                r = _piega(p["img"], Mp, (p["perno"][0] - p["ox"], p["perno"][1] - p["oy"]), ang, p["morbido"], CW, CH)
+                if r is None:
+                    continue
+                st, x0, y0 = r
+                hh, ww = st.shape[:2]
+                reg = tela[y0:y0 + hh, x0:x0 + ww]
+                tela[y0:y0 + hh, x0:x0 + ww] = st + reg * (1 - st[..., 3:4])
+                if mano_pezzo and nome == mano_pezzo:
+                    al_b = np.zeros((CH, CW), np.float32)
+                    al_b[y0:y0 + hh, x0:x0 + ww] = st[..., 3]
+                    metti_tenuti(al_b)
+                continue
             M = matrice(nome) @ T(p["ox"], p["oy"])
             strato = cv2.warpAffine(p["img"], M[:2].astype(np.float32), (CW, CH), flags=cv2.INTER_LINEAR,
                                     borderMode=cv2.BORDER_CONSTANT, borderValue=0)
             al = strato[..., 3:4]
             tela = strato + tela * (1 - al)
+            if mano_pezzo and nome == mano_pezzo:
+                metti_tenuti(strato[..., 3])
         al = tela[..., 3:4]
         rgb = tela[..., :3] / np.maximum(al, 1e-4)
         img = Image.fromarray((np.clip(np.dstack([rgb, al]), 0, 1) * 255).astype(np.uint8), "RGBA")

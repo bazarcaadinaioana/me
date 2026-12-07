@@ -205,7 +205,7 @@ class SfondoImmagine:
         self.nome = "immagine"
         self.ora = "giorno"
         self.W, self.H = W, H
-        self.terra_y = int(pavimento * H if pavimento <= 1.5 else pavimento)
+        self.terra_y = int(pavimento * H if pavimento <= 1.5 else pavimento * H / 1080)
         rnd = random.Random(seme)
         self.neve = neve
         self.fiocchi = [(rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(2, 6), rnd.uniform(0.04, 0.1),
@@ -407,7 +407,8 @@ class Scenario:
         for x, y, r, v, ph in self.fiocchi:
             yy = ((y + t * v) % 1.05) * H
             xx = (x * W + math.sin(t * 1.3 + ph) * 25) % W
-            d.ellipse([xx - r, yy - r, xx + r, yy + r], fill=(255, 255, 255, 220))
+            rr = r * H / 1080
+            d.ellipse([xx - rr, yy - rr, xx + rr, yy + rr], fill=(255, 255, 255, 220))
 
 
 def tinta(img, f):

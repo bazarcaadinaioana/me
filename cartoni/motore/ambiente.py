@@ -47,9 +47,11 @@ def _alone(r, colore):
 
 
 class Ambiente:
-    def __init__(self, voci, sfondo, W, H, seme=1):
+    def __init__(self, voci, sfondo, W, H, seme=1, scala=1.0):
         self.W, self.H = W, H
         self.voci = []
+        # le coordinate delle voci sono in pixel 1920x1080: le porto alla risoluzione di lavoro
+        voci = [self._scala(dict(v), scala) for v in (voci or [])] if scala != 1 else voci
         base = np.asarray(sfondo.convert("RGB"), np.float32)
         rnd = random.Random(seme * 31 + 7)
         for k, v in enumerate(voci or []):
@@ -95,6 +97,19 @@ class Ambiente:
             elif tipo == "vapore":
                 v["_fili"] = [(rnd.uniform(0, 1), rnd.uniform(-1, 1)) for _ in range(int(v.get("fili", 3)))]
             self.voci.append(v)
+
+    @staticmethod
+    def _scala(v, k):
+        for c in ("x", "y", "r", "ampiezza"):
+            if isinstance(v.get(c), (int, float)):
+                v[c] = v[c] * k
+        if "zona" in v:
+            v["zona"] = [c * k for c in v["zona"]]
+        if "punti" in v:
+            v["punti"] = [[p[0] * k, p[1] * k] for p in v["punti"]]
+        if v.get("tipo") == "vapore" and not v.get("oggetto"):
+            v["scala"] = v.get("scala", 1.0) * k
+        return v
 
     # ------------------------------------------------------------- sotto i personaggi
     def sotto(self, img, t):

@@ -33,6 +33,7 @@ import time
 from functools import lru_cache
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
@@ -46,6 +47,8 @@ from motore.scenari import OGGETTI, TINTA_ORA, Scenario, SfondoImmagine, oggetto
 
 FONT = QUI / "font" / "Fredoka.ttf"
 W, H = 1920, 1080
+OUT_W, OUT_H = 1920, 1080
+SCALA_SCENA = 2  # le scene si disegnano in 4K e la camera inquadra dentro: primi piani nitidi
 CARTELLA_SCHEDA = Path(".")
 IRIDE = 0.7           # secondi di apertura/chiusura a cerchio
 PAUSA_BATTUTA = 0.35  # silenzio dopo ogni battuta
@@ -191,6 +194,17 @@ def costruisci_piano(ep, fps):
                 tracce[chi]["guarda"].append((inizio, a["guarda"]))
             if "posa" in a and chi:
                 tracce[chi]["pose"].append((inizio, a["posa"]))
+            if a.get("appare") and chi:  # compare sul posto (es. dalla porta di casa)
+                stato[chi]["x"] = float(a.get("x", stato[chi]["x"]))
+                tracce[chi]["vis"].append((inizio, True))
+                tracce[chi]["mov"].append((inizio, inizio + 0.01, stato[chi]["x"], stato[chi]["x"], "cammina"))
+                if "y" in a:
+                    stato[chi]["y"] = float(a["y"])
+                    tracce[chi]["salti"].append((inizio - 0.01, inizio, 0, a["y"], a["y"]))
+                stato[chi]["vis"] = True
+            if a.get("sparisce") and chi:
+                tracce[chi]["vis"].append((inizio, False))
+                stato[chi]["vis"] = False
             if "entra" in a and chi:
                 lato = a["entra"]
                 x0 = -0.15 if lato == "sinistra" else 1.15
@@ -217,6 +231,11 @@ def costruisci_piano(ep, fps):
                 tracce[chi]["vis"].append((inizio + d, False))
                 stato[chi].update(x=x1, vis=False)
                 dur = max(dur, d)
+            if "a_y" in a and chi and any(k in a for k in ("entra", "va_a", "esce")):
+                # cammina anche in profondità (verso la camera o lontano): y cambia senza salto
+                d_m = tracce[chi]["mov"][-1][1] - inizio if tracce[chi]["mov"] else 1.0
+                tracce[chi]["salti"].append((inizio, inizio + max(0.3, d_m), 0, stato[chi]["y"], float(a["a_y"])))
+                stato[chi]["y"] = float(a["a_y"])
             if stile != "cammina" and chi and any(k in a for k in ("entra", "va_a", "esce")) and not a.get("muto"):
                 suoni.append((inizio, "passetti" if stile == "corre" else "punta_di_piedi"))
             if (a.get("salta") or "sale" in a) and chi:
@@ -306,7 +325,10 @@ def costruisci_piano(ep, fps):
                 silenzi.append((t_glob + inizio, t_glob + inizio + float(a["silenzio"])))
                 dur = max(dur, float(a["silenzio"]))
             if "camera" in a:
-                camere.append((inizio, inizio + max(dur, a.get("durata_camera", 1.5)), a["camera"], a.get("su", chi)))
+                cam = a["camera"] if isinstance(a["camera"], dict) else {"tipo": a["camera"]}
+                cam.setdefault("taglio", a.get("taglio_camera", False))
+                camere.append((inizio, inizio + max(dur, a.get("durata_camera", cam.get("durata", 1.5))),
+                               cam.get("tipo", "medio"), cam.get("su", a.get("su", chi)), cam))
             prec = inizio
             t = max(t, inizio + dur)
         chiusura = sc.get("chiusura", "cerchio")
@@ -318,7 +340,7 @@ def costruisci_piano(ep, fps):
         segmenti.append(dict(tipo="scena", indice=si, t0=t_glob, t1=t_glob + durata,
                              scenario=sc.get("scenario", "prato"), ora=sc.get("ora", "giorno"),
                              sfondo=str(percorso(sc["sfondo"])) if sc.get("sfondo") else None,
-                             pavimento=sc.get("pavimento", 0.92), neve=sc.get("neve", False), ambiente=sc.get("ambiente", []), luce_pg=sc.get("luce_personaggi"),
+                             pavimento=sc.get("pavimento", 0.92), neve=sc.get("neve", False), ambiente=sc.get("ambiente", []), luce_pg=sc.get("luce_personaggi"), prospettiva=sc.get("prospettiva"), zoom_auto=sc.get("zoom_auto", 1.4), camera_morbida=sc.get("camera_morbida", 3.2),
                              davanti=[str(percorso(d)) if isinstance(d, str) else d for d in sc.get("davanti", [])], altezza_pg=sc.get("altezza_personaggi", 0.42),
                              tinta=tuple(sc["tinta"]) if "tinta" in sc else None,
                              apertura=apertura, chiusura=chiusura, musica=sc.get("musica", ep.get("musica", "allegra")),
@@ -352,8 +374,19 @@ def costruisci_piano(ep, fps):
     return piano, audio_ev
 
 
+ZOOM_MAX = 2.4
+TIPI_CAMERA = {"largo": 1.0, "medio": 1.3, "vicino": 1.6, "primo_piano": 2.0, "segui": 1.35, "dettaglio": 2.3}
+
+
 def _camere(piano):
-    """Percorso di camera morbido per ogni scena: si avvicina a chi parla o a chi indica la sceneggiatura."""
+    """Regia della telecamera, fotogramma per fotogramma.
+    - "auto" (predefinita): inquadra chi è in scena; segue chi corre lasciandogli spazio davanti; si avvicina
+      a chi parla; si allarga quando entra qualcuno.
+    - azioni con "camera": largo | medio | vicino | primo_piano | dettaglio | segui (su = personaggio),
+      oppure {"tipo": "panoramica", "da": [x, y, zoom], "a": [x, y, zoom]} (x, y in frazioni dello schermo),
+      {"tipo": "punto", "x":.., "y":.., "zoom":..}; "taglio": true = stacco netto invece del movimento.
+    - "fissa": nessun movimento se non quello chiesto dalle azioni.
+    I movimenti seguono una molla smorzata: partono e si fermano dolcemente, come un carrello vero."""
     fps = piano["fps"]
     for seg in piano["segmenti"]:
         if seg["tipo"] != "scena":
@@ -362,30 +395,107 @@ def _camere(piano):
         cam = np.zeros((n, 3), dtype=np.float32)
         piedi = (seg["pavimento"] * H if seg["pavimento"] <= 1.5 else seg["pavimento"]) if seg["sfondo"] else H * 0.86 + 45
         alt = H * seg["altezza_pg"]
-        z, cx, cy = 1.0, W / 2, H / 2
+        modo = seg["camera"]
+
+        def corpo_di(pid, t):
+            tr = seg["tracce"][pid]
+            if not (visibile(tr, t) or in_cammino(tr, t)[0]):
+                return None
+            x = stato_x(tr, t) * W
+            if x < -alt * 0.2 or x > W + alt * 0.2:
+                return None
+            h = alt * piano["pg"][pid]["altezza"]
+            yb = piedi - stato_y(tr, t)
+            return x, yb - h, yb, h
+
+        def inquadra(pids, t, zmax=1.45):
+            box = [c for c in (corpo_di(p, t) for p in pids) if c]
+            if not box:
+                return None
+            x0 = min(b[0] for b in box) - max(b[3] for b in box) * 0.55
+            x1 = max(b[0] for b in box) + max(b[3] for b in box) * 0.55
+            y0 = min(b[1] for b in box) - max(b[3] for b in box) * 0.18
+            y1 = max(b[2] for b in box) + max(b[3] for b in box) * 0.12
+            z = max(1.0, min(zmax, W / max(1, x1 - x0), H / max(1, y1 - y0)))
+            return z, (x0 + x1) / 2, (y0 + y1) / 2
+
+        def avanti(pid, t):
+            """Spazio davanti a chi si muove (la camera anticipa la direzione)."""
+            tr = seg["tracce"][pid]
+            d = in_cammino(tr, t)[0]
+            if not d:
+                return 0.0
+            return d * W * 0.12
+
+        def bersaglio(t):
+            for (a, b, tipo, su, extra) in seg["camere"]:
+                if a <= t < b:
+                    if tipo == "panoramica":
+                        u = ease((t - a) / max(0.01, b - a))
+                        da, aa = extra["da"], extra["a"]
+                        return ((da[2] + (aa[2] - da[2]) * u), (da[0] + (aa[0] - da[0]) * u) * W,
+                                (da[1] + (aa[1] - da[1]) * u) * H), extra.get("taglio") and t - a < 1.0 / fps
+                    if tipo == "punto":
+                        return (extra.get("zoom", 1.3), extra["x"] * W, extra["y"] * H), extra.get("taglio") and t - a < 1.0 / fps
+                    if tipo == "largo":
+                        return (1.0, W / 2, H / 2), extra.get("taglio") and t - a < 1.0 / fps
+                    if tipo == "insieme":
+                        r = inquadra(list(seg["tracce"]), t, extra.get("zoom", 1.45))
+                        if r:
+                            return r, extra.get("taglio") and t - a < 1.0 / fps
+                        continue
+                    c = corpo_di(su, t) if su in seg["tracce"] else None
+                    if c:
+                        x, ytop, yb, h = c
+                        z = extra.get("zoom", TIPI_CAMERA.get(tipo, 1.25))
+                        fy = {"primo_piano": 0.22, "dettaglio": 0.3, "vicino": 0.35}.get(tipo, 0.5)
+                        y = ytop + h * fy if tipo in ("primo_piano", "dettaglio", "vicino") else (ytop + yb) / 2
+                        return (z, x + avanti(su, t) / z, y), extra.get("taglio") and t - a < 1.0 / fps
+            if modo == "fissa":
+                return (1.0, W / 2, H / 2), False
+            # regia automatica
+            chi = [p for p in seg["tracce"] if corpo_di(p, t)]
+            for pid, tr in seg["tracce"].items():
+                for (a, b, _) in tr["parla"]:
+                    if a <= t < b + 0.3 and corpo_di(pid, t):
+                        x, ytop, yb, h = corpo_di(pid, t)
+                        return (1.35, x, ytop + h * 0.4), False
+            if not chi:
+                return (1.0, W / 2, H / 2), False
+            mov = [p for p in chi if in_cammino(seg["tracce"][p], t)[0]]
+            r = inquadra(chi, t, float(seg.get("zoom_auto", 1.4)))
+            if r is None:
+                return (1.0, W / 2, H / 2), False
+            z, x, y = r
+            if len(mov) == 1:
+                x += avanti(mov[0], t) / z
+            return (z, x, y), False
+
+        om = float(seg.get("camera_morbida", 3.2))  # rigidità della molla (più alto = più pronta)
+        st = None
+        vel = np.zeros(3)
+        dt = 1.0 / fps
         for i in range(n):
             t = i / fps
-            tz, tcx, tcy = 1.0 + 0.03 * min(1, t / 8), W / 2, H / 2
-            if seg["camera"] != "fissa":
-                for pid, tr in seg["tracce"].items():
-                    for (a, b, _) in tr["parla"]:
-                        if a <= t < b + 0.3:
-                            tz, tcx, tcy = 1.12, stato_x(tr, t) * W, H * 0.6
-            for (a, b, tipo, su) in seg["camere"]:
-                if a <= t < b:
-                    tr = seg["tracce"].get(su)
-                    if tr:
-                        h = alt * piano["pg"][su]["altezza"]
-                        x, y = stato_x(tr, t) * W, piedi - stato_y(tr, t) - h * 0.62
-                    else:
-                        x, y = W / 2, H / 2
-                    tz = {"vicino": 1.4, "primo_piano": 1.7, "largo": 1.0, "medio": 1.2}.get(tipo, 1.25)
-                    tcx, tcy = (x, y) if tipo != "largo" else (W / 2, H / 2)
-            k = 0.06 if i else 1.0
-            z += (tz - z) * k
-            cx += (tcx - cx) * k
-            cy += (tcy - cy) * k
-            cam[i] = (z, cx, cy)
+            (tz, tx, ty), stacco = bersaglio(t)
+            om_t = om
+            for (a_, b_, _, _, ex_) in seg["camere"]:
+                if a_ <= t < b_ and ex_.get("frusta"):
+                    om_t = 11.0  # panoramica a frusta: veloce, con sfocatura di movimento
+            tz = min(ZOOM_MAX, max(1.0, tz))
+            tgt = np.array([tz, tx, ty], np.float64)
+            if st is None or stacco:
+                st = tgt.copy()
+                vel[:] = 0
+            else:
+                for _ in range(2):  # due mezzi passi: più stabile
+                    h_ = dt / 2
+                    acc = om_t * om_t * (tgt - st) - 2 * om_t * vel
+                    vel += acc * h_
+                    st += vel * h_
+            z = max(1.0, st[0])
+            hw, hh = W / (2 * z), H / (2 * z)
+            cam[i] = (z, min(max(st[1], hw), W - hw), min(max(st[2], hh), H - hh))
         seg["cam"] = cam
 
 
@@ -416,6 +526,8 @@ def stato_y_base(tr, t):
             y = y1
         elif t >= a:
             u = (t - a) / (b - a)
+            if h == 0:
+                return y0 + (y1 - y0) * u
             return y0 if u < 0.5 else y1
     return y
 
@@ -780,8 +892,8 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
     for b, k in (("braccio_a", 1), ("braccio_b", -1), ("braccio_v", 1), ("braccio_l", -1)):
         ang[b] = 2.5 * k * math.sin(t * 1.3 + seme)
     if ha:  # tiene un oggetto: la zampa resta in avanti
-        ang["braccio_v"] = 55
-        ang["braccio_b"] = -28
+        ang["braccio_v"] = 72
+        ang["braccio_b"] = 32
     # ---------------- camminare, correre, andare in punta di piedi: passi veri
     if direzione and "lato" in rigs:
         vista, verso = "lato", direzione
@@ -797,7 +909,7 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
         sn, cs = math.sin(ph), math.cos(ph)
         ang["gamba_v"] = A * sn
         ang["gamba_l"] = -A * sn
-        ang["braccio_v"] = -A * 0.9 * sn if not ha else 55 + 4 * sn
+        ang["braccio_v"] = -A * 0.9 * sn if not ha else 72 + 5 * sn
         ang["braccio_l"] = A * 0.9 * sn
         ang["testa"] = 2.5 * math.sin(2 * ph + 0.5)
         ang["coda"] = (-14 if stile == "corre" else -4) + 10 * math.sin(ph - 1.0)
@@ -958,6 +1070,38 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
     return vista, ang, corpo, esp, (verso or None)
 
 
+def stato_rig_morbido(pid, seg, t, fps, posizioni, alt):
+    """Come stato_rig, ma ogni passaggio tra un gesto e l'altro è raccordato (media pesata nel tempo):
+    niente scatti quando un gesto inizia o finisce. Mentre cammina/corre il filtro è stretto,
+    così i passi restano ampi e netti."""
+    st = stato_rig(pid, seg, t, fps, posizioni, alt)
+    if st is None:
+        return None
+    vista, ang, corpo, esp, verso = st
+    k = 0.3 if in_cammino(seg["tracce"][pid], t)[0] else 1.0
+    pesi = ((-0.12, 0.08), (-0.06, 0.24), (0.06, 0.24), (0.12, 0.08))
+    sa = {n: v * 0.36 for n, v in ang.items()}
+    sc = {n: v * 0.36 for n, v in corpo.items()}
+    tot = 0.36
+    for (d, w) in pesi:
+        tt = t + d * k
+        if tt < 0:
+            continue
+        o = stato_rig(pid, seg, tt, fps, posizioni, alt, _orecchie=False)
+        if o is None or o[0] != vista or o[4] != verso:
+            continue
+        for n in sa:
+            sa[n] += o[1].get(n, ang[n]) * w
+        for n in sc:
+            sc[n] += o[2].get(n, corpo[n]) * w
+        tot += w
+    ang = {n: v / tot for n, v in sa.items()}
+    for n in ("orecchie", "orecchio_a", "orecchio_b"):  # già "in ritardo" per conto loro
+        if n in st[1]:
+            ang[n] = st[1][n]
+    return vista, ang, {n: v / tot for n, v in sc.items()}, esp, verso
+
+
 def vista_rig(pid, seg, t, fps, posizioni, alt):
     st = stato_rig(pid, seg, t, fps, posizioni, alt)
     return None if st is None else st[0]
@@ -989,14 +1133,15 @@ def sprite_oggetto(tipo, alt):
     return oggetto(tipo, alt)
 
 
+_TENUTI_FATTI = set()  # chi ha già l'oggetto disegnato dentro la zampa (rig)
 _MANI = {}  # punto della zampa (nelle coordinate dell'immagine) per tenere gli oggetti
 
 
-def immagine_personaggio(pid, seg, t, fps, posizioni, alt, tinta, forza=None):
+def immagine_personaggio(pid, seg, t, fps, posizioni, alt, tinta, forza=None, tenuti=None):
     """Immagine RGBA del personaggio, punto dei piedi, spostamento verticale extra e verso."""
     p = _P["pg"][pid]
     rigs = rig_per(pid)
-    st = stato_rig(pid, seg, t, fps, posizioni, alt) if rigs else None
+    st = stato_rig_morbido(pid, seg, t, fps, posizioni, alt) if rigs else None
     if st is not None:
         vista, ang, corpo, esp, verso = st
         if forza:
@@ -1012,7 +1157,9 @@ def immagine_personaggio(pid, seg, t, fps, posizioni, alt, tinta, forza=None):
             im, (fx, fy) = R.immagine("tre_quarti", None, {"coda": ang.get("coda", 0)}, alt, v3)
             mani = {}
         else:
-            im, (fx, fy), mani = rigs[vista].immagine(ang, esp, alt, verso, corpo)
+            im, (fx, fy), mani = rigs[vista].immagine(ang, esp, alt, verso, corpo, tenuti=tenuti)
+            if tenuti:
+                _TENUTI_FATTI.add(pid)
             if abs(corpo.get("rot", 0)) > 45:  # sdraiato: appoggia il corpo a terra
                 bb = im.getbbox()
                 if bb:
@@ -1100,7 +1247,7 @@ def raggiera(t, c1, c2, centro=(W / 2, H / 2), n=16):
 
 
 def sfondo_immagine(p, neve=False, pavimento=0.92):
-    k = (p, neve, pavimento)
+    k = (p, neve, pavimento, W)
     if k not in _cache_img:
         _cache_img[k] = SfondoImmagine(p, W, H, pavimento, neve)
     return _cache_img[k]
@@ -1312,15 +1459,49 @@ def scenario_di(seg):
                         mk = Image.open(poly).convert("L").resize((W, H))
                         m.paste(255, (0, 0), mk)
                     else:
-                        dm.polygon([tuple(p) for p in poly], fill=255)
+                        dm.polygon([(p[0] * W / OUT_W, p[1] * H / OUT_H) for p in poly], fill=255)
                 davanti = sc.cielo.convert("RGBA")
                 davanti.putalpha(m)
             sc = copy.copy(sc)  # lo sfondo è condiviso tra scene: l'ambiente è della scena
-            sc.vivo = Ambiente(seg.get("ambiente", []), sc.cielo, W, H, seg["seme"])
+            sc.vivo = Ambiente(seg.get("ambiente", []), sc.cielo, W, H, seg["seme"], scala=W / OUT_W)
             _cache_scenari[key] = (sc, davanti)
         else:
             _cache_scenari[key] = (Scenario(seg["scenario"], seg["ora"], W, H, seg["decori"], seg["seme"]), None)
     return _cache_scenari[key]
+
+
+def mosso(img, vx, vy, lung):
+    """Sfocatura di movimento lungo (vx, vy) di `lung` pixel."""
+    n = max(3, int(lung))
+    k = np.zeros((n, n), np.float32)
+    a = math.atan2(vy, vx) if (vx or vy) else 0.0
+    c, s_ = math.cos(a), math.sin(a)
+    for i in range(n):
+        d = i - (n - 1) / 2
+        k[int(round((n - 1) / 2 + d * s_)), int(round((n - 1) / 2 + d * c))] = 1
+    k /= k.sum()
+    arr = cv2.filter2D(np.asarray(img), -1, k, borderType=cv2.BORDER_REFLECT)
+    return Image.fromarray(arr)
+
+
+def scia(im, verso, lung):
+    """Scia di movimento (smear) dietro a chi corre veloce: copie sfumate verso il lato da cui arriva."""
+    a = np.asarray(im, np.float32) / 255.0
+    pre = np.dstack([a[..., :3] * a[..., 3:4], a[..., 3:4]])
+    n = 5
+    acc = pre.copy()
+    for i in range(1, n + 1):
+        d = int(round(verso * lung * i / n))
+        sh = np.roll(pre, d, axis=1)
+        if d > 0:
+            sh[:, :d] = 0
+        elif d < 0:
+            sh[:, d:] = 0
+        w = 0.45 * (1 - i / (n + 1))
+        acc = acc + sh * w * (1 - acc[..., 3:4])
+    al = np.clip(acc[..., 3:4], 1e-4, 1)
+    out = np.dstack([acc[..., :3] / al, acc[..., 3:4]])
+    return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "RGBA")
 
 
 def illumina(im, luce, cx, cy, t):
@@ -1347,6 +1528,18 @@ def illumina(im, luce, cx, cy, t):
 
 
 def fotogramma_scena(seg, t, forza=None):
+    """Disegna la scena a SCALA_SCENA volte la risoluzione d'uscita, poi la camera ritaglia e riporta a 1920x1080."""
+    global W, H
+    W0, H0 = W, H
+    sc_k = _P.get("scala_scena", SCALA_SCENA) if seg.get("sfondo") else 1
+    W, H = int(OUT_W * sc_k), int(OUT_H * sc_k)
+    try:
+        return _fotogramma_scena(seg, t, forza, W0, H0)
+    finally:
+        W, H = W0, H0
+
+
+def _fotogramma_scena(seg, t, forza, W_out, H_out):
     sc, davanti = scenario_di(seg)
     fps = _P["fps"]
     img = sc.cielo.copy()
@@ -1373,14 +1566,52 @@ def fotogramma_scena(seg, t, forza=None):
             posizioni[pid] = stato_x(tr, t)
     disegni = {}
     mani_img = {}
+    _TENUTI_FATTI.clear()
+
+    def tenuti_di(pid):
+        out = []
+        for p in seg["props"]:
+            if not p["t0"] <= t < p["t1"]:
+                continue
+            k = None
+            for c in p["chiavi"]:
+                if c[0] <= t:
+                    k = c
+            if not k or k[3] != pid:
+                continue
+            s_ = 1.0
+            if t - p["t0"] < 0.35:
+                u = (t - p["t0"]) / 0.35
+                s_ = ease(u) * (1 + 0.25 * math.sin(u * math.pi))
+            if p["t1"] - t < 0.3:
+                s_ = max(0.01, (p["t1"] - t) / 0.3)
+            tipo = ultimo(p.get("cambi", []), t, p["tipo"])
+            im_ = sprite_oggetto(tipo, int(150 * p["scala"] * H / 1080))
+            if abs(s_ - 1) > 0.01:
+                im_ = im_.resize((max(1, int(im_.width * s_)), max(1, int(im_.height * s_))), Image.BICUBIC)
+            out.append((im_, float(p.get("presa", 0.72))))
+        return out or None
+
     for pid, x in posizioni.items():
         p = _P["pg"][pid]
         alt = alt_base * p["altezza"]
-        im, (fx, fy), dy, verso = immagine_personaggio(pid, seg, t, fps, posizioni, alt, tinta, forza)
+        if seg.get("prospettiva"):  # più in alto sullo schermo = più lontano = più piccolo
+            pr = seg["prospettiva"]
+            yl = stato_y(seg["tracce"][pid], t)
+            u = min(1.0, max(0.0, yl / max(1.0, piedi_y * 1080 / H - float(pr["y_lontano"]))))
+            alt *= 1 + (float(pr.get("scala_lontano", 0.5)) - 1) * u
+            alt = round(alt / 4) * 4  # pochi formati diversi: la cache dei pezzi resta piccola
+        im, (fx, fy), dy, verso = immagine_personaggio(pid, seg, t, fps, posizioni, alt, tinta, forza, tenuti_di(pid))
         mani_img[pid] = _MANI.get(pid)
         y_liv = stato_y(seg["tracce"][pid], t) * H / 1080
         if seg.get("luce_pg"):
-            im = illumina(im, seg["luce_pg"], x * W, piedi_y - y_liv - alt * 0.5, t)
+            kk = W / OUT_W
+            lp = dict(seg["luce_pg"], x=seg["luce_pg"].get("x", OUT_W) * kk, y=seg["luce_pg"].get("y", OUT_H / 2) * kk,
+                      raggio=seg["luce_pg"].get("raggio", 2200) * kk)
+            im = illumina(im, lp, x * W, piedi_y - y_liv - alt * 0.5, t)
+        dirz, _, stile_m, _ = in_cammino(seg["tracce"][pid], t)
+        if dirz and stile_m == "corre":
+            im = scia(im, -dirz, alt * 0.05)
         disegni[pid] = (im, fx, fy, dy, verso, alt, x * W, piedi_y - y_liv, y_liv)
 
     def mano(pid):
@@ -1408,7 +1639,7 @@ def fotogramma_scena(seg, t, forza=None):
         if p["t1"] - t < 0.3:
             s = max(0.01, (p["t1"] - t) / 0.3)
         tipo = ultimo(p.get("cambi", []), t, p["tipo"])
-        im = sprite_oggetto(tipo, int(150 * p["scala"]))
+        im = sprite_oggetto(tipo, int(150 * p["scala"] * H / 1080))
         if s < 0.99 or s > 1.01:
             im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BICUBIC)
         if k[3] is not None:
@@ -1428,7 +1659,8 @@ def fotogramma_scena(seg, t, forza=None):
         if p.get("id"):
             pos_oggetti[p["id"]] = (r[1][0] + r[0].width / 2, r[1][1], r[0].height)
         if r[2]:
-            in_mano.setdefault(r[2], []).append(r)
+            if r[2] not in _TENUTI_FATTI:  # personaggi senza rig: l'oggetto va disegnato sopra
+                in_mano.setdefault(r[2], []).append(r)
         elif p.get("davanti"):
             davanti_props.append(r)
         else:
@@ -1484,21 +1716,30 @@ def fotogramma_scena(seg, t, forza=None):
 
     # camera
     i = min(int(t * fps), len(seg["cam"]) - 1)
-    z, cx, cy = seg["cam"][i] if not forza else (1.0, W / 2, H / 2)
-    if z > 1.001:
-        w, h = W / z, H / z
-        x0 = min(max(0, cx - w / 2), W - w)
-        y0 = min(max(0, cy - h / 2), H - h)
-        img = img.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
+    k_s = W / W_out
+    z, cx, cy = seg["cam"][i] if not forza else (1.0, W_out / 2, H_out / 2)
+    cx, cy = cx * k_s, cy * k_s
+    w, h = W / z, H / z
+    x0 = min(max(0, cx - w / 2), W - w)
+    y0 = min(max(0, cy - h / 2), H - h)
+    img = img.resize((W_out, H_out), Image.LANCZOS if z < 1.9 else Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
+    # panoramiche veloci: sfocatura di movimento nella direzione della camera (come le "frustate" dei cartoni)
+    if not forza and 0 < i < len(seg["cam"]):
+        z0, cx0, cy0 = seg["cam"][i - 1]
+        vx, vy = (cx - cx0 * k_s) * z / k_s, (cy - cy0 * k_s) * z / k_s
+        vz = (z - z0) * W_out * 0.5
+        v = math.hypot(vx, vy) + abs(vz)
+        if v > 38:  # solo le panoramiche davvero veloci (frustate), non il normale accompagnare
+            img = mosso(img, vx, vy, min(70, (v - 38) * 0.7 + 3))
 
     dur = seg["t1"] - seg["t0"]
     if t < IRIDE and seg.get("apertura", "cerchio") != "taglio":
         img = iride(img, t / IRIDE) if seg.get("apertura", "cerchio") == "cerchio" else \
-            Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, t / IRIDE)
+            Image.blend(Image.new("RGB", (W_out, H_out), (0, 0, 0)), img, t / IRIDE)
     elif t > dur - IRIDE and seg.get("chiusura", "cerchio") != "taglio":
         u = (dur - t) / IRIDE
         img = iride(img, u) if seg.get("chiusura", "cerchio") == "cerchio" else \
-            Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, max(0, u))
+            Image.blend(Image.new("RGB", (W_out, H_out), (0, 0, 0)), img, max(0, u))
     return img
 
 
@@ -1680,6 +1921,7 @@ def main():
     piano["musica"] = ep.get("musica", "allegra")
     piano["volume_musica"] = ep.get("volume_musica", 0.26)
     piano["seme_musica"] = ep.get("seme_musica", sum(map(ord, nome)) % 1000)
+    piano["scala_scena"] = 1 if a.anteprima else ep.get("scala_scena", SCALA_SCENA)
     _P = piano
     n_fot = int(piano["durata"] * fps)
     print(f"  durata {piano['durata']:.1f} s · {n_fot} fotogrammi · {len(piano['sottotitoli'])} battute")
