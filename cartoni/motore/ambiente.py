@@ -3,7 +3,8 @@
 Ogni scena può avere una lista `ambiente` di voci. Tipi:
   finestra  {"zona":[x0,y0,x1,y1], "fiocchi":140}   neve che cade solo sui vetri (cielo, neve, alberi lontani)
   fuoco     {"zona":[x0,y0,x1,y1], "forza":1}       le fiamme disegnate "leccano" verso l'alto e pulsano
-  ondeggia  {"zona":[...], "perno":"alto"|"basso", "ampiezza":4, "vel":1}   piante, tende, erba mosse dall'aria
+  ondeggia  {"zona":[...], "perno":"alto"|"basso", "ampiezza":4, "vel":1, "fermo":false}   piante, tende, erba
+            mosse dall'aria; con "fermo": true (strofinacci, tovaglie al chiuso) si muovono solo quando qualcuno passa
   acqua     {"zona":[...], "ampiezza":3}            increspature orizzontali con riflessi che scorrono
   nuvole    {"zona":[...], "vel":8}                 la zona di cielo scorre lentamente in orizzontale (in loop)
   luce      {"x","y","r","forza":0.25,"colore":[255,190,110],"sopra":false}   alone che tremola (lanterne, camino);
@@ -15,6 +16,10 @@ Ogni scena può avere una lista `ambiente` di voci. Tipi:
             l'anta disegnata si apre verso l'interno (prospettiva), dentro c'è la casa illuminata e la luce
             esce sui gradini. Si apre/chiude con le azioni "apre"/"chiude" o da sola con "appare"/"sparisce"
   scuote    {"zona":[...], "eventi":[t,...]}        oggetti sopra un mobile che sobbalzano (qualcuno ci salta sopra)
+  cuscino   {"zona":[...], "ampiezza":10}           cuscini/divano/letto che si schiacciano sotto chi ci sale sopra
+            e rimbalzano quando qualcuno ci atterra
+Reazioni automatiche ai personaggi (ambiente interattivo): chi passa vicino a tende e piante ("ondeggia")
+le sposta nella direzione in cui cammina; il vapore si piega quando qualcuno passa accanto alla tazza.
 Le coordinate sono in pixel del fotogramma 1920x1080.
 """
 import math
@@ -54,6 +59,7 @@ class Ambiente:
     def __init__(self, voci, sfondo, W, H, seme=1, scala=1.0):
         self.W, self.H = W, H
         self.voci = []
+        self.attori = []  # personaggi in scena (x, y dei piedi, vx, su, alt, urto): li imposta crea.py a ogni fotogramma
         # le coordinate delle voci sono in pixel 1920x1080: le porto alla risoluzione di lavoro
         voci = [self._scala(dict(v), scala) for v in (voci or [])] if scala != 1 else voci
         base = np.asarray(sfondo.convert("RGB"), np.float32)
@@ -170,6 +176,7 @@ class Ambiente:
         ya, yb, xa, xb = max(0, cy - r), min(self.H, cy + r + 1), max(0, cx - r), min(self.W, cx + r + 1)
         if yb > ya and xb > xa:
             pz = sp[ya - (cy - r):yb - (cy - r), xa - (cx - r):xb - (cx - r)]
+            yb, xb = ya + pz.shape[0], xa + pz.shape[1]  # l'alone può essere 1 px più piccolo di 2r+1
             pz = pz * (np.arange(ya, yb) >= y1 - h * 0.08)[:, None, None]  # solo davanti alla porta, non sul muro
             arr[ya:yb, xa:xb] = np.clip(arr[ya:yb, xa:xb].astype(np.float32) + pz * 255, 0, 255).astype(np.uint8)
 
@@ -214,6 +221,11 @@ class Ambiente:
                     arr = np.asarray(img.convert("RGB")).copy()
                 self._deforma(arr, v, t)
         for v in self.voci:
+            if v.get("tipo") == "cuscino":
+                if arr is None:
+                    arr = np.asarray(img.convert("RGB")).copy()
+                self._cuscino(arr, v, t)
+        for v in self.voci:
             if v.get("tipo") == "scuote":
                 if arr is None:
                     arr = np.asarray(img.convert("RGB")).copy()
@@ -234,6 +246,46 @@ class Ambiente:
             img = self._luci(img, luci, t)
         return img
 
+    def _spinta(self, v):
+        """-1..1: quanto i personaggi che passano accanto alla zona la spingono (segno = direzione del passo)."""
+        x0, y0, x1, y1 = v["zona"]
+        cx, w = (x0 + x1) / 2, (x1 - x0)
+        s = 0.0
+        for a in self.attori:
+            if a["y"] < y0 - a["alt"] * 0.2 or a["y"] - a["alt"] > y1 + a["alt"] * 0.2:
+                continue  # non è all'altezza della zona
+            d = (a["x"] - cx) / (w * 0.5 + a["alt"] * 0.35)
+            vic = math.exp(-d * d * 1.5)
+            s += max(-1.0, min(1.0, a["vx"] / (a["alt"] * 1.6))) * vic
+        return max(-1.0, min(1.0, s))
+
+    def _cuscino(self, arr, v, t):
+        """Il cuscino si affossa sotto i piedi di chi ci sta sopra e rimbalza quando qualcuno ci atterra."""
+        x0, y0, x1, y1 = v["zona"]
+        h, w = y1 - y0, x1 - x0
+        xx, yy, bordo = v["_xx"], v["_yy"], v["_bordo"]
+        A = float(v.get("ampiezza", 10)) * self.H / 1080
+        dy = np.zeros_like(yy)
+        for a in self.attori:
+            if not (x0 - a["alt"] * 0.2 <= a["x"] <= x1 + a["alt"] * 0.2):
+                continue
+            peso = 0.0
+            if a["su"] > 5 and abs(a["y"] - (y0 + h * 0.25)) < h * 0.6:
+                peso = 1.0
+            if a.get("urto") is not None:
+                u = a["urto"]
+                peso += 1.4 * math.exp(-u * 6) * math.cos(u * 24)
+            if abs(peso) < 0.01:
+                continue
+            g = np.exp(-(((xx + x0 - a["x"]) / (a["alt"] * 0.45)) ** 2))
+            dy += A * peso * g * np.clip(1 - yy / max(1, h), 0, 1) ** 0.7
+        if not dy.any():
+            return
+        dy *= bordo
+        pezzo = arr[y0:y1, x0:x1].copy()
+        arr[y0:y1, x0:x1] = cv2.remap(pezzo, xx, (yy - dy).astype(np.float32), cv2.INTER_LINEAR,
+                                      borderMode=cv2.BORDER_REFLECT)
+
     def _deforma(self, arr, v, t):
         x0, y0, x1, y1 = v["zona"]
         h, w = y1 - y0, x1 - x0
@@ -251,8 +303,14 @@ class Ambiente:
             leva = leva ** 1.3
             onda = (np.sin(t * 1.6 * vel + k + yy * 0.012) * 0.7
                     + np.sin(t * 2.9 * vel + k * 1.3 + xx * 0.02) * 0.3)
+            if v.get("fermo"):  # al chiuso senza vento: si muove solo quando qualcuno la sfiora
+                onda = onda * 0.06
             dx = A * leva * onda * bordo
-            dy = 0.35 * A * leva * np.sin(t * 2.2 * vel + k + xx * 0.03) * bordo
+            dy = (0.02 if v.get("fermo") else 0.35) * A * leva * np.sin(t * 2.2 * vel + k + xx * 0.03) * bordo
+            # qualcuno passa vicino: la tenda/pianta viene spinta nella direzione del passo e poi torna
+            spinta = self._spinta(v)
+            if abs(spinta) > 0.01:
+                dx = dx - 6 * A * spinta * leva * bordo
         elif tipo == "fuoco":
             su = 1 - yy / max(1, h)  # le punte delle fiamme si muovono di più
             dx = A * (0.4 + su) * np.sin(yy * 0.09 + t * 9.0 * vel + k) * bordo
@@ -339,7 +397,12 @@ class Ambiente:
                     continue
                 if v.get("a") is not None and t > v["a"]:
                     continue
-                self._vapore(img, v, t, x, y, scala)
+                # chi passa accanto alla tazza smuove l'aria: il vapore si piega dietro di lui
+                vento = 0.0
+                for a in self.attori:
+                    d = (a["x"] - x) / (a["alt"] * 0.7)
+                    vento += max(-1.0, min(1.0, a["vx"] / (a["alt"] * 1.6))) * math.exp(-d * d)
+                self._vapore(img, v, t, x, y, scala, max(-1.0, min(1.0, vento)))
             elif tipo == "polvere":
                 d = ImageDraw.Draw(img, "RGBA")
                 x0, y0, x1, y1 = v["zona"]
@@ -353,8 +416,8 @@ class Ambiente:
             img = self._luci(img, luci, t)
         return img
 
-    def _vapore(self, img, v, t, x, y, scala):
-        w, h = int(140 * scala) + 8, int(260 * scala) + 8
+    def _vapore(self, img, v, t, x, y, scala, vento=0.0):
+        w, h = int((140 + 160 * abs(vento)) * scala) + 8, int(260 * scala) + 8
         strato = Image.new("L", (w, h), 0)
         d = ImageDraw.Draw(strato)
         for i, (ph, lato) in enumerate(v["_fili"]):
@@ -362,7 +425,8 @@ class Ambiente:
                 # ogni sbuffo nasce in basso, sale, si allarga e svanisce: ciclo continuo e sfasato
                 u = ((t * 0.45 + ph + j / 9.0) % 1.0)
                 yy = h - 6 - u * (h - 20)
-                xx = w / 2 + lato * 12 * scala + math.sin(u * 5.0 + t * 1.3 + i * 2) * 16 * scala * u
+                xx = w / 2 + lato * 12 * scala + math.sin(u * 5.0 + t * 1.3 + i * 2) * 16 * scala * u * (1 - 0.6 * abs(vento))
+                xx += vento * 75 * scala * u ** 1.5  # piegato dal passaggio
                 r = (8 + 22 * u) * scala
                 a = int(200 * math.sin(math.pi * min(1, u * 1.15)) * (1 - u) ** 0.5)
                 d.ellipse([xx - r, yy - r * 1.2, xx + r, yy + r * 1.2], fill=max(0, a))

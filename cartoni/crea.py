@@ -957,6 +957,9 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
             A, passo, rimb, incl = 28, 0.15 * alt, 0.03, 3
         ph = _ciclo(dist, passo)
         sn, cs = math.sin(ph), math.cos(ph)
+        # il passo cresce alla partenza e si chiude all'arrivo: le zampe non restano mai a metà passo
+        amp = ease(min(1.0, tw / 0.18)) * ease(min(1.0, manca / 0.22))
+        A, rimb = A * amp, rimb * amp
         ang["gamba_v"] = A * sn
         ang["gamba_l"] = -A * sn
         ang["braccio_v"] = -A * 0.9 * sn if not ha else 72 + 5 * sn
@@ -975,6 +978,23 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
                 ang["braccio_v"] = 70 + 8 * sn
                 ang["braccio_l"] = 60 - 8 * sn
             ang["testa"] = 4 + 3 * math.sin(2 * ph)
+        if pgc.get("andatura") == "salti":  # conigli & co.: niente passi a forbice, saltelli a zampe unite
+            hp = ph / 2  # un salto per ogni passo doppio
+            s_ = abs(math.sin(hp))  # 0 = a terra, 1 = in cima al salto
+            alto_ = (0.05 if stile == "piedi" else (0.13 if stile == "corre" else 0.09)) * amp
+            corpo["dy"] = -alto_ * s_
+            spinta = math.cos(hp) * (1 if math.sin(hp) >= 0 else -1)  # >0 salendo, <0 scendendo
+            g_ = (-28 * s_ + 10 * max(0.0, -spinta) * s_) * amp  # in aria le zampe si allungano dietro
+            ang["gamba_v"], ang["gamba_l"] = g_, g_ * 0.9
+            if not ha:
+                ang["braccio_v"], ang["braccio_l"] = (25 + 15 * s_) * amp, (20 + 15 * s_) * amp
+            terra = (1 - s_) ** 6  # schiacciata quando tocca terra, allungata in volo
+            corpo["sy"] = 1 - 0.09 * terra * amp + 0.05 * s_ * amp
+            corpo["sx"] = 1 + 0.07 * terra * amp - 0.03 * s_ * amp
+            corpo["rot"] = -(incl + 7 * spinta * s_) * amp
+            ang["orecchie"] = ang.get("orecchie", 0) + 18 * spinta * s_
+            ang["coda"] = -12 * s_
+            ang["testa"] = 3 * spinta * s_
         # partenza e frenata: un piccolo slancio
         if tw < 0.12:
             corpo["rot"] *= tw / 0.12
@@ -1008,7 +1028,7 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
             vista = "fronte"
             v = math.sin(da * 9)
             if nome == "evviva":
-                ang["braccio_a"], ang["braccio_b"] = (150 + 10 * v) * f, (-150 - 10 * v) * f
+                ang["braccio_a"], ang["braccio_b"] = (115 + 12 * v) * f, (-115 - 12 * v) * f
             else:
                 ang["braccio_a"], ang["braccio_b"] = (40 + 30 * v) * f, (-40 + 30 * v) * f
                 corpo["rot"] = 6 * math.sin(da * 4.5) * f
@@ -1032,10 +1052,13 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
             ang["testa"] = (-7 + 3 * math.sin(da * 13)) * f
             corpo["sy"] *= 1 + 0.03 * f
             corpo["dy"] = -0.01 * f
-        elif nome == "pensa":
+        elif nome == "pensa":  # testa piegata, zampa che picchietta sul fianco, peso spostato: pensa davvero
             vista = "fronte"
-            ang["braccio_b"] = -95 * f
-            ang["testa"] = 9 * f
+            ang["braccio_b"] = (-16 + 5 * math.sin(da * 9)) * f
+            ang["braccio_a"] = 6 * f
+            ang["testa"] = (11 + 2 * math.sin(da * 2.2)) * f
+            corpo["rot"] = 3 * f
+            ang["coda"] = ang.get("coda", 0) + 12 * math.sin(da * 3) * f
         elif nome == "spallucce":
             vista = "fronte"
             ang["braccio_a"], ang["braccio_b"] = 35 * f, -35 * f
@@ -1071,29 +1094,55 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
             ang["gamba_v"], ang["gamba_l"] = 25 - 40 * v, -20 + 30 * v
             ang["gamba_a"], ang["gamba_b"] = 15, -15
             ang["coda"] = -25 * math.cos(math.pi * v)
-    # ---------------- cadute: scivola, vola all'indietro, rimbalza e resta giù; poi si rialza
+    # ---------------- cadute (da cartone): scivola, le braccia volano su, PUM sul sedere con schiacciamento,
+    # dondola stordita con le stelline, poi si rialza con una scrollata. Vista di fronte: il disegno resta leggibile
     for (a, b) in tr["cadute"]:
         if a <= t < b:
-            vista = "lato"
+            vista = "fronte" if "fronte" in rigs else vista
             d, dur = t - a, b - a
-            esp = "sorpreso"
-            if d < 0.35:  # scivolata: le gambe partono in avanti, le braccia in alto
-                k = ease(d / 0.35)
-                corpo["rot"] = 85 * k
-                ang["gamba_v"], ang["gamba_l"] = 70 * k, 50 * k
-                ang["braccio_v"], ang["braccio_l"] = 150 * k, 120 * k
-                corpo["dy"] = -0.12 * math.sin(math.pi * d / 0.35)
-            elif d < dur - 0.5:  # a terra con un rimbalzo
-                e = d - 0.35
-                corpo["rot"] = 85 + 6 * math.exp(-e * 6) * math.sin(e * 25)
-                ang["gamba_v"], ang["gamba_l"] = 40 + 15 * math.sin(e * 3), 25 + 15 * math.sin(e * 3 + 1)
-                ang["braccio_v"], ang["braccio_l"] = 100, 90
-                ang["coda"] = 25 * math.sin(e * 6) * math.exp(-e * 1.5)
-            else:  # si rialza con uno scatto
-                k = 1 - ease((d - (dur - 0.5)) / 0.5)
-                corpo["rot"] = 85 * k
-                ang["gamba_v"], ang["gamba_l"] = 40 * k, 25 * k
-                ang["braccio_v"], ang["braccio_l"] = 100 * k, 90 * k
+            br_a, br_b = ("braccio_a", "braccio_b") if "braccio_a" in ang or vista == "fronte" else ("braccio_v", "braccio_l")
+            ang.pop("braccio_v", None), ang.pop("braccio_l", None), ang.pop("gamba_v", None), ang.pop("gamba_l", None)
+            corpo["dx"] = 0.0
+            if d < 0.2:  # scivolone: un saltino, braccia che volano in alto, gambe che si aprono
+                k = ease(d / 0.2)
+                esp = "sorpreso"
+                corpo["dy"] = -0.09 * math.sin(math.pi * 0.5 * k)
+                corpo["rot"] = 8 * k * (verso or 1)
+                ang[br_a], ang[br_b] = 62 * k, -62 * k
+                ang["gamba_a"], ang["gamba_b"] = 14 * k, -14 * k
+                ang["coda"] = -18 * k
+                corpo["sy"], corpo["sx"] = 1 + 0.06 * k, 1 - 0.04 * k
+            elif d < 0.34:  # giù!
+                k = ease((d - 0.2) / 0.14)
+                esp = "sorpreso"
+                corpo["dy"] = -0.09 * (1 - k)
+                corpo["rot"] = 8 * (1 - k) * (verso or 1)
+                ang[br_a], ang[br_b] = 62 - 20 * k, -62 + 20 * k
+                ang["gamba_a"], ang["gamba_b"] = 14 + 6 * k, -14 - 6 * k
+                corpo["sy"], corpo["sx"] = 1.06 - 0.06 * k, 0.96 + 0.04 * k
+            elif d < dur - 0.55:  # a terra: schiacciata dall'urto, poi molla e dondola stordita
+                e = d - 0.34
+                molla = math.exp(-e * 7) * math.cos(e * 26)
+                corpo["sy"] = 0.9 - 0.12 * molla
+                corpo["sx"] = 1.07 + 0.09 * molla
+                corpo["dy"] = 0.0
+                corpo["rot"] = 7 * math.sin(e * 4.2) * (0.5 + 0.5 * math.exp(-e * 1.2))
+                ab = 42 * math.exp(-e * 5) + 22
+                ang[br_a], ang[br_b] = ab + 4 * math.sin(e * 4.2), -ab + 4 * math.sin(e * 4.2)
+                ang["gamba_a"], ang["gamba_b"] = 20, -20
+                ang["testa"] = 6 * math.sin(e * 4.2 + 0.6)
+                ang["coda"] = 22 * math.sin(e * 5) * math.exp(-e * 1.5)
+                esp = "sorpreso" if e < 0.35 else ("arrabbiato" if emo == "arrabbiato" else "assonnato")
+            else:  # si rialza: si allunga e si scrolla di dosso la botta
+                u = (d - (dur - 0.55)) / 0.55
+                k = 1 - ease(u)
+                corpo["sy"] = 0.9 + 0.1 * (1 - k) + 0.05 * math.sin(math.pi * u)
+                corpo["sx"] = 1.07 - 0.07 * (1 - k)
+                corpo["rot"] = 5 * math.sin(u * 18) * k
+                ang[br_a], ang[br_b] = 22 * k, -22 * k
+                ang["gamba_a"], ang["gamba_b"] = 20 * k, -20 * k
+                ang["testa"] = 8 * math.sin(u * 20) * k
+                esp = "assonnato" if u < 0.5 else esp
     # ---------------- espressioni animate
     if emo == "ride":
         ang["testa"] = ang.get("testa", 0) + 5 * math.sin(t * 15)
@@ -1466,9 +1515,9 @@ def particelle(img, eff, t, cx, cy, alt):
     if tipo == "stordito":  # stelline che girano sopra la testa
         for k in range(5):
             a = t * 5 + k * 2 * math.pi / 5
-            x = cx + math.cos(a) * alt * 0.28
-            y = cy - alt * 0.15 + math.sin(a) * alt * 0.07
-            s = alt * 0.035
+            x = cx + math.cos(a) * alt * 0.24
+            y = cy - alt * 0.08 + math.sin(a) * alt * 0.06
+            s = alt * 0.045 * (0.8 + 0.25 * (math.sin(a) + 1))  # davanti (giù) più grandi: girano in tondo
             alpha = int(255 * min(1, (1 - u) * 4))
             pts = [(x + math.cos(-math.pi / 2 + i * math.pi / 5) * (s if i % 2 == 0 else s * 0.45),
                     y + math.sin(-math.pi / 2 + i * math.pi / 5) * (s if i % 2 == 0 else s * 0.45)) for i in range(10)]
@@ -1613,8 +1662,6 @@ def _fotogramma_scena(seg, t, forza, W_out, H_out):
     sc.anima_cielo(img, t)
     img.paste(sc.terra, (0, 0), sc.terra)
     vivo = getattr(sc, "vivo", None)
-    if vivo is not None:
-        img = vivo.sotto(img, t)
     immagine = sc.nome == "immagine"
     interno = sc.nome in ("cameretta", "casa")
     if immagine:
@@ -1625,6 +1672,25 @@ def _fotogramma_scena(seg, t, forza, W_out, H_out):
     if sc.nome == "spazio":
         tinta = (0.92, 0.92, 1.0)
     alt_base = H * seg.get("altezza_pg", 0.42)
+    if vivo is not None:
+        # chi è in scena, dove e quanto veloce: l'ambiente reagisce (tende, piante, vapore, cuscini)
+        attori = []
+        for pid, tr in seg["tracce"].items():
+            if not (visibile(tr, t) or in_cammino(tr, t)[0]):
+                continue
+            dt_ = 0.06
+            vx = (stato_x(tr, t + dt_) - stato_x(tr, t - dt_)) / (2 * dt_) * W
+            su = stato_y(tr, t) * H / 1080
+            atterra = [b for (a_, b, h_, y0_, y1_) in tr["salti"] if y1_ > 1 and 0 <= t - b < 0.6]
+            attori.append(dict(x=stato_x(tr, t) * W, y=piedi_y - su, vx=vx, su=su,
+                               alt=alt_base * _P["pg"][pid]["altezza"], urto=(t - atterra[-1]) if atterra else None))
+        vivo.attori = attori
+        img = vivo.sotto(img, t)
+    if davanti is not None and vivo is not None:
+        # i mobili davanti ai personaggi sono presi dallo sfondo di QUESTO fotogramma (cuscini schiacciati, ecc.)
+        d_ = img.convert("RGBA")
+        d_.putalpha(davanti.getchannel("A"))
+        davanti = d_
 
     # personaggi: prima calcolo posizioni e immagini
     posizioni = {}
@@ -1784,7 +1850,9 @@ def _fotogramma_scena(seg, t, forza, W_out, H_out):
             ey = py + dy - alt * 0.75
             if eff["tipo"] == "stordito":
                 rot = any(a <= t < b for (a, b) in seg["tracce"][eff["chi"]]["cadute"])
-                if rot:
+                if _P["pg"][eff["chi"]]["tipo"] == "ritagli":  # i personaggi a pezzi cadono seduti: stelline sopra la testa
+                    ey = py + dy - alt * 0.86
+                elif rot:
                     ex, ey = cx - (verso or 1) * alt * 0.55, py - alt * 0.25
             particelle(img, eff, t, ex, ey, alt)
         else:

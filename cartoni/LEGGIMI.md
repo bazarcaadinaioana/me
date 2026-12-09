@@ -250,6 +250,13 @@ Ogni momento è `{"fa": …, "chi": …}`, con:
     (o ci entra), poi la porta si richiude con il suo rumore;
   - a mano: azioni `{"apre": true}` / `{"chiude": true}`.
 - `{"tipo": "scuote", "zona": [...]}`: gli oggetti sopra un mobile sobbalzano quando qualcuno ci atterra sopra.
+- `{"tipo": "cuscino", "zona": [...], "ampiezza": 10}`: divano, cuscini o letto si affossano sotto chi ci sta
+  sopra e rimbalzano quando qualcuno ci atterra.
+- Tende, piante, strofinacci e tovaglie (`ondeggia`) si spostano quando un personaggio passa vicino, nella direzione
+  del passo. Con `"fermo": true` (al chiuso, senza vento) si muovono **solo** quando qualcuno li sfiora.
+- Il vapore delle tazze si piega quando qualcuno ci passa accanto.
+- I mobili davanti ai personaggi (maschera `davanti`) sono presi dallo sfondo animato del fotogramma, quindi anche
+  loro reagiscono.
 - `posa_oggetto` accetta `"scala"`: es. il marshmallow posato nella tazza è più piccolo di quello in mano.
 
 ## Rig senza difetti (come le marionette dei cartoni professionali)
@@ -260,3 +267,16 @@ Ogni momento è `{"fa": …, "chi": …}`, con:
 - **Coda e orecchie** restano morbide: si piegano.
 - **Girarsi:** chi cambia direzione passa un attimo dalla posa di fronte, invece di ribaltarsi di colpo.
 - **Effetti (cuori, stelline):** nascono intorno alla testa e non coprono mai la faccia.
+- **Contorni rifatti identici al disegno:** spessore e colore delle linee vengono misurati sul disegno di ogni
+  personaggio (niente linee più grosse o più chiare dove l'arto si stacca). Si possono forzare con
+  `"linea_px"` e `"colore_linea"` nel `rig.json`.
+- **Niente fantasmi:** appena un pezzo si muove (anche meno di 1°) il disegno originale sotto sparisce, quindi non
+  restano doppie orecchie o doppi contorni.
+- **Oggetti in mano:** la zampa li stringe con un bordo netto, non diventano mai trasparenti.
+- **Andatura a salti** (`"andatura": "salti"` nel personaggio, es. i conigli): saltelli a zampe unite, schiacciata
+  all'atterraggio e allungata in volo, invece dei passi a forbice.
+- **Camminata:** il passo cresce alla partenza e si chiude all'arrivo (le zampe non si fermano a metà passo).
+- **Caduta da cartone:** scivolone con saltino, botta sul sedere con schiacciamento e rimbalzo, dondola stordita
+  con le stelline che girano sopra la testa, poi si rialza scrollandosi.
+- **Gesti calibrati per il disegno:** `pensa` (testa piegata, zampa che picchietta), `evviva` (braccia in alto
+  ai lati della testa), senza pose che spezzano il personaggio.

@@ -110,6 +110,18 @@ def _maschera(poli, W, H, sfuma=1.2, liscia=False):
     return m
 
 
+def _linea_del_disegno(rgb, a):
+    """Spessore (px) e colore delle linee di contorno del disegno: i contorni rifatti devono essere identici."""
+    lum = rgb.mean(2)
+    scuro = ((lum < 0.2) & (a > 0.9)).astype(np.uint8)
+    if scuro.sum() < 50:
+        return 4.0, np.array([0.08, 0.03, 0.01], np.float32)
+    d = cv2.distanceTransform(scuro, cv2.DIST_L2, 5)
+    creste = (d == cv2.dilate(d, np.ones((3, 3), np.uint8))) & (d > 0.9)
+    w = float(2 * np.median(d[creste])) if creste.any() else 4.0
+    return w, np.median(rgb[scuro > 0], axis=0).astype(np.float32)
+
+
 def _riempi_sotto(rgb, alpha, buco, dentro):
     """Ricostruisce il corpo sotto i pezzi tolti: colore del pelo vicino, senza contorni scuri."""
     rgb8 = (np.clip(rgb, 0, 1) * 255).astype(np.uint8)
@@ -153,6 +165,9 @@ class Rig:
         H, W = src.shape[:2]
         rgb, a = src[..., :3].copy(), src[..., 3].copy()
         dentro = _maschera(self.cfg["corpo"], W, H, 0.8, liscia=True)
+        linea_px, linea_col = _linea_del_disegno(rgb, a)
+        linea_col = np.array(self.cfg.get("colore_linea", linea_col), np.float32)
+        linea_r = max(2, int(round(float(self.cfg.get("linea_px", linea_px)))))
         pezzi = {}
         buco = np.zeros((H, W), np.float32)
         buchi = {}  # per ogni pezzo, il buco che lascia nel corpo quando si muove
@@ -193,12 +208,12 @@ class Rig:
                 # arto netto, con il contorno disegnato tutto intorno (anche la spalla tonda):
                 # compare solo quando l'arto si muove, a riposo resta il disegno originale
                 m = np.clip(mp * a, 0, 1)
-                spl = max(2, int(H * float(self.cfg.get("spessore_contorno", 0.012)) * 0.6))
+                spl = linea_r  # stesso spessore delle linee del disegno
                 piena = (m > 0.5).astype(np.uint8)
                 anello = (piena - cv2.erode(piena, np.ones((spl * 2 + 1,) * 2, np.uint8))).astype(np.float32)
                 anello *= (rgb.mean(2) > 0.33)  # dove il disegno ha già la sua linea scura, non la ripasso
                 anello = cv2.GaussianBlur(anello, (0, 0), 0.7)
-                colc = np.array(self.cfg.get("colore_contorno", [0.25, 0.1, 0.04]), np.float32)
+                colc = linea_col
                 rgb_l = rgb * (1 - anello[..., None]) + colc * anello[..., None]
             else:
                 m = (sf * dn + mp * (1 - dn)) * a
@@ -244,14 +259,14 @@ class Rig:
         corpo_a = np.where(buco > 0.5, np.maximum(corpo_a, dentro * a), corpo_a)
         # dove un pezzo copriva il bordo del corpo, il contorno nuovo segue la sagoma vera (tonda) del corpo:
         # solo lungo il bordo scoperto, mai sotto la testa
-        spess = max(2, int(H * self.cfg.get("spessore_contorno", 0.007) * 0.8))
+        spess = linea_r
         pieno = (corpo_a > 0.5).astype(np.uint8)
         anello = pieno - cv2.erode(pieno, np.ones((spess * 2 + 1, spess * 2 + 1), np.uint8))
         zona = cv2.dilate((buco > 0.3).astype(np.uint8), np.ones((spess * 2 + 1,) * 2, np.uint8))
         for n in [n for n in buchi if n.startswith("testa")]:
             zona &= 1 - cv2.dilate(buchi[n].astype(np.uint8), np.ones((spess * 4 + 1,) * 2, np.uint8))
         bordo = cv2.GaussianBlur((anello * zona).astype(np.float32), (0, 0), 0.8)
-        col = np.array(self.cfg.get("colore_contorno", [0.25, 0.1, 0.04]), np.float32)
+        col = linea_col
         corpo_rgb = corpo_rgb * (1 - bordo[..., None]) + col * bordo[..., None]
         # il corpo ha due strati: il disegno originale (quando i pezzi sono a riposo è IDENTICO al disegno,
         # senza nessuna giuntura) e quello ricostruito, che compare solo sotto i pezzi che si muovono
@@ -371,8 +386,10 @@ class Rig:
                 # dita: la parte della zampa vicina al punto di presa resta davanti all'oggetto
                 gy, gx = np.mgrid[ya:yb, xa:xb].astype(np.float32)
                 r = max(ww, hh) * 0.36  # solo la punta della zampa (le dita), non tutto il braccio
-                vicino = np.clip(1.15 - np.hypot(gx - q[0], gy - (q[1] + hh * 0.18)) / r, 0, 1)
-                dita = braccio_a[ya:yb, xa:xb] * vicino
+                # bordo netto (1-2 px): niente sfumatura, altrimenti l'oggetto sembra trasparente sotto la zampa
+                d_ = np.hypot(gx - q[0], gy - (q[1] + hh * 0.18))
+                vicino = np.clip((r - d_) / 1.5, 0, 1)
+                dita = np.clip((braccio_a[ya:yb, xa:xb] - 0.5) * 4, 0, 1) * vicino
                 st *= (1 - dita)[..., None]
                 reg = tela[ya:yb, xa:xb]
                 tela[ya:yb, xa:xb] = st + reg * (1 - st[..., 3:4])
@@ -384,7 +401,9 @@ class Rig:
                 # corpo: disegno originale dove i pezzi sono fermi, ricostruito sotto quelli che si spostano
                 B = p["fisso"].copy()
                 for n, m in p["buchi"].items():
-                    b = min(1.0, abs(angoli.get(n, 0.0)) / 5.0)
+                    # appena il pezzo si muove il disegno originale sotto deve sparire subito, altrimenti
+                    # resta un "fantasma" (doppie orecchie, doppio contorno) ai bordi del pezzo spostato
+                    b = min(1.0, abs(angoli.get(n, 0.0)) / 0.8)
                     if b > 0:
                         B = np.maximum(B, m * b)
                 B = B[..., None]
