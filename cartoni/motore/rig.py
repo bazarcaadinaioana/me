@@ -147,7 +147,7 @@ class Rig:
         self.verso = self.pose_cfg.get("verso", 0)
 
     # ------------------------------------------------------------------ smontaggio (alla risoluzione originale)
-    @lru_cache(maxsize=16)
+    @lru_cache(maxsize=6)
     def _pezzi(self, espressione):
         src = self.P._immagine_posa(self.posa, espressione).astype(np.float32)  # RGBA 0..1, non premoltiplicato
         H, W = src.shape[:2]
@@ -208,7 +208,7 @@ class Rig:
             if not p.get("sopra", False):  # "sopra": il pezzo resta disegnato anche nel corpo
                 mb = cv2.dilate((mp * a > 0.25).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
                 buco = np.maximum(buco, mb)
-                buchi[nome] = mb
+                buchi[nome] = mb.astype(np.float16)
         # "stacca": la parte del padre che appartiene solo al figlio (es. le orecchie sopra la testa);
         # il resto del poligono del figlio resta anche nel padre, così all'attacco non si apre nessun buco
         for nome, p in self.cfg["pezzi"].items():
@@ -276,7 +276,7 @@ class Rig:
         return pezzi, W, H
 
     # ------------------------------------------------------------------ pezzi alla misura richiesta (ritagliati)
-    @lru_cache(maxsize=12)
+    @lru_cache(maxsize=8)
     def _scala(self, espressione, altezza_px):
         pezzi, W, H = self._pezzi(espressione)
         k = altezza_px / self.P.h_rif * self.pose_cfg.get("scala", 1.0)
@@ -302,7 +302,7 @@ class Rig:
                 extra["img0"] = cv2.resize(np.dstack([p["rgb0"][y0:y1, x0:x1] * a0[..., None], a0]), (w, h),
                                            interpolation=cv2.INTER_AREA)
                 rid = lambda m: cv2.resize(m[y0:y1, x0:x1].astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)  # noqa: E731
-                extra["buchi"] = {n: rid(m) for n, m in p["buchi"].items()}
+                extra["buchi"] = {n: rid(m) for n, m in p["buchi"].items() if m[y0:y1, x0:x1].any()}
                 extra["fisso"] = rid(p["fisso"])
             out[nome] = dict(img=pre, **extra, ox=x0 * k, oy=y0 * k, perno=(p["perno"][0] * W * k, p["perno"][1] * H * k),
                              z=p["z"], padre=p["padre"], morbido=_morbido(nome, p.get("morbido")),
