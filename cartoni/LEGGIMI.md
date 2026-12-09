@@ -241,3 +241,22 @@ Ogni momento è `{"fa": …, "chi": …}`, con:
 - chi resta in una stanza ci resta, anche nascosto;
 - gli oggetti restano dove sono stati posati, o in mano a chi li ha presi;
 - chi esce rientra dalla porta che porta alla stanza da cui viene.
+
+## Ambiente interattivo (porte, mobili)
+- `{"tipo": "porta", "zona": [x0,y0,x1,y1], "arco": true, "cardine": "sinistra"}` nella lista `ambiente`:
+  - l'anta disegnata si apre verso l'interno, in prospettiva;
+  - dentro si vede la casa illuminata, e la luce esce sui gradini;
+  - con `appare` o `sparisce` vicino alla porta tutto è automatico: la porta si apre, il personaggio esce dal buio
+    (o ci entra), poi la porta si richiude con il suo rumore;
+  - a mano: azioni `{"apre": true}` / `{"chiude": true}`.
+- `{"tipo": "scuote", "zona": [...]}`: gli oggetti sopra un mobile sobbalzano quando qualcuno ci atterra sopra.
+- `posa_oggetto` accetta `"scala"`: es. il marshmallow posato nella tazza è più piccolo di quello in mano.
+
+## Rig senza difetti (come le marionette dei cartoni professionali)
+- **A riposo** il personaggio è identico al disegno originale: nessuna linea di taglio.
+- **Braccia, gambe e testa** ruotano rigide attorno all'articolazione, senza piegarsi come gomma.
+  Hanno una spalla (o anca) tonda e un contorno completo, che compare solo quando si muovono.
+- **Il corpo sotto un arto spostato** viene ricostruito con la sagoma arrotondata e il suo contorno.
+- **Coda e orecchie** restano morbide: si piegano.
+- **Girarsi:** chi cambia direzione passa un attimo dalla posa di fronte, invece di ribaltarsi di colpo.
+- **Effetti (cuori, stelline):** nascono intorno alla testa e non coprono mai la faccia.

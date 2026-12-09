@@ -11,6 +11,10 @@ Ogni scena può avere una lista `ambiente` di voci. Tipi:
   lucine    {"punti":[[x,y],...], "r":22}           lucine che brillano una alla volta
   vapore    {"x","y"} oppure {"oggetto":"<id>", "alto":0.1}   fili di vapore che salgono (tazze, bollitori)
   polvere   {"zona":[...], "n":40}                  pulviscolo che fluttua nella luce
+  porta     {"zona":[x0,y0,x1,y1], "arco":true, "cardine":"sinistra", "luce":[255,185,100]}
+            l'anta disegnata si apre verso l'interno (prospettiva), dentro c'è la casa illuminata e la luce
+            esce sui gradini. Si apre/chiude con le azioni "apre"/"chiude" o da sola con "appare"/"sparisce"
+  scuote    {"zona":[...], "eventi":[t,...]}        oggetti sopra un mobile che sobbalzano (qualcuno ci salta sopra)
 Le coordinate sono in pixel del fotogramma 1920x1080.
 """
 import math
@@ -94,9 +98,96 @@ class Ambiente:
                 x0, y0, x1, y1 = v["zona"]
                 v["_granelli"] = [(rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(0, 6.28), rnd.uniform(0.6, 1.6))
                                   for _ in range(int(v.get("n", 40)))]
+            elif tipo == "porta":
+                x0, y0, x1, y1 = v["zona"]
+                h, w = y1 - y0, x1 - x0
+                forma = np.zeros((h, w), np.uint8)
+                if v.get("arco", True):
+                    ra = min(w / 2, h * 0.45)
+                    cv2.rectangle(forma, (0, int(ra)), (w - 1, h - 1), 255, -1)
+                    cv2.ellipse(forma, (w // 2, int(ra)), (w // 2, int(ra)), 0, 180, 360, 255, -1, cv2.LINE_AA)
+                else:
+                    forma[:] = 255
+                forma = cv2.GaussianBlur(forma, (0, 0), 0.8).astype(np.float32) / 255
+                v["_forma"] = forma
+                v["_anta"] = np.dstack([base[y0:y1, x0:x1] / 255.0, forma]).astype(np.float32)
+                # interno: penombra calda, più chiara in basso (il pavimento illuminato) e una lama di luce
+                col = np.array(v.get("luce", [255, 185, 100]), np.float32) / 255
+                gy = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+                gx = np.linspace(-1, 1, w, dtype=np.float32)[None, :, None]
+                buio = np.array([0.16, 0.09, 0.05], np.float32)
+                dentro = buio * (1 - 0.6 * gy) + col * (0.18 + 0.55 * gy ** 2.2) * (1 - 0.35 * gx ** 2)
+                v["_dentro"] = np.clip(dentro, 0, 1)
+                v["_spill"] = _alone(w * 1.1, v.get("luce", [255, 185, 100]))
+            elif tipo == "scuote":
+                x0, y0, x1, y1 = v["zona"]
+                v["_pezzo"] = base[y0:y1, x0:x1].copy()
             elif tipo == "vapore":
                 v["_fili"] = [(rnd.uniform(0, 1), rnd.uniform(-1, 1)) for _ in range(int(v.get("fili", 3)))]
             self.voci.append(v)
+
+    @staticmethod
+    def apertura(v, t):
+        a = 0.0
+        for t0, t1, a0, a1 in sorted(v.get("eventi", [])):
+            if t >= t1:
+                a = a1
+            elif t >= t0:
+                u = (t - t0) / max(1e-3, t1 - t0)
+                u = u * u * (3 - 2 * u)
+                a = a0 + (a1 - a0) * u
+        return a
+
+    def _porta(self, arr, v, t):
+        a = self.apertura(v, t)
+        if a <= 0.002:
+            return
+        x0, y0, x1, y1 = v["zona"]
+        h, w = y1 - y0, x1 - x0
+        forma = v["_forma"][..., None]
+        reg = arr[y0:y1, x0:x1].astype(np.float32) / 255
+        reg = reg * (1 - forma) + v["_dentro"] * forma
+        # l'anta ruota sul cardine verso l'interno: si stringe e il lato libero si allontana (più piccolo)
+        th = math.radians(85 * a)
+        wl = max(2.0, w * math.cos(th))
+        d = h * 0.07 * math.sin(th)
+        sx = v.get("cardine", "sinistra") == "sinistra"
+        src = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
+        if sx:
+            dst = np.float32([[0, 0], [wl, d], [wl, h - d * 0.4], [0, h]])
+        else:
+            dst = np.float32([[w - wl, d], [w, 0], [w, h], [w - wl, h - d * 0.4]])
+        M = cv2.getPerspectiveTransform(src, dst)
+        anta = cv2.warpPerspective(v["_anta"], M, (w, h), flags=cv2.INTER_LINEAR, borderValue=0)
+        al = anta[..., 3:4] * forma
+        ombra = 1 - 0.45 * math.sin(th)  # girandosi l'anta va in ombra
+        reg = reg * (1 - al) + anta[..., :3] * ombra * al
+        arr[y0:y1, x0:x1] = np.clip(reg * 255, 0, 255).astype(np.uint8)
+        # la luce di casa esce sui gradini
+        sp = v["_spill"] * (0.55 * a)
+        r = sp.shape[0] // 2
+        cx, cy = (x0 + x1) // 2, y1
+        ya, yb, xa, xb = max(0, cy - r), min(self.H, cy + r + 1), max(0, cx - r), min(self.W, cx + r + 1)
+        if yb > ya and xb > xa:
+            pz = sp[ya - (cy - r):yb - (cy - r), xa - (cx - r):xb - (cx - r)]
+            pz = pz * (np.arange(ya, yb) >= y1 - h * 0.08)[:, None, None]  # solo davanti alla porta, non sul muro
+            arr[ya:yb, xa:xb] = np.clip(arr[ya:yb, xa:xb].astype(np.float32) + pz * 255, 0, 255).astype(np.uint8)
+
+    def _scuoti(self, arr, v, t):
+        """Gli oggetti su un mobile sobbalzano quando qualcuno ci atterra sopra."""
+        dy = 0.0
+        for te in v.get("eventi", []):
+            u = t - te
+            if 0 <= u < 0.6:
+                dy += -math.exp(-u * 7) * math.sin(u * 30) * v.get("ampiezza", 6)
+        if abs(dy) < 0.3:
+            return
+        x0, y0, x1, y1 = v["zona"]
+        pz = v["_pezzo"]
+        M = np.float32([[1, 0, 0], [0, 1, dy]])
+        sp = cv2.warpAffine(pz, M, (pz.shape[1], pz.shape[0]), borderMode=cv2.BORDER_REPLICATE)
+        wb = v["_bordo"][..., None]
+        arr[y0:y1, x0:x1] = np.clip(pz * (1 - wb) + sp * wb, 0, 255).astype(np.uint8)
 
     @staticmethod
     def _scala(v, k):
@@ -122,6 +213,16 @@ class Ambiente:
                 if arr is None:
                     arr = np.asarray(img.convert("RGB")).copy()
                 self._deforma(arr, v, t)
+        for v in self.voci:
+            if v.get("tipo") == "scuote":
+                if arr is None:
+                    arr = np.asarray(img.convert("RGB")).copy()
+                self._scuoti(arr, v, t)
+        for v in self.voci:
+            if v.get("tipo") == "porta":
+                if arr is None:
+                    arr = np.asarray(img.convert("RGB")).copy()
+                self._porta(arr, v, t)
         if arr is not None:
             img = Image.fromarray(arr)
         for v in self.voci:

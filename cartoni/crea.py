@@ -140,7 +140,29 @@ def costruisci_piano(ep, fps):
     for si, sc in enumerate(scene):
         stato = {}
         tracce = {pid: dict(mov=[], vis=[], salti=[], gesti=[], emo=[], parla=[], guarda=[], pose=[], cadute=[],
-                            _x0=0.5, _y0=0.0) for pid in pg}
+                            buio=[], _x0=0.5, _y0=0.0) for pid in pg}
+        porte = [v for v in sc.get("ambiente", []) if v.get("tipo") == "porta"]
+        for v in porte:
+            v["eventi"] = []
+        scosse = [v for v in sc.get("ambiente", []) if v.get("tipo") == "scuote"]
+        for v in scosse:
+            v["eventi"] = []
+
+        def porta_a(x):
+            for v in porte:
+                z = v["zona"]
+                if z[0] - 40 <= x * OUT_W <= z[2] + 40:
+                    return v
+            return None
+
+        def muovi_porta(v, t0, t1, a1):
+            if a1 > 0:  # se qualcuno la riapre, la chiusura già prevista lì vicino non serve più
+                v["eventi"] = [e for e in v["eventi"] if not (e[3] == 0 and e[0] >= t0 - 0.3)]
+            ev = v["eventi"]
+            a0 = ev[-1][3] if ev else 0.0
+            ev.append([t0, t1, a0, a1])
+            if os.environ.get("DEBUG_PORTA"):
+                print("porta", si, [round(x, 2) for x in (t0, t1, a0, a1)])
         for pid, pos in sc.get("in_scena", {}).items():
             if pid not in pg:
                 raise SystemExit(f"Scena {si + 1}: personaggio '{pid}' non definito")
@@ -194,8 +216,21 @@ def costruisci_piano(ep, fps):
                 tracce[chi]["guarda"].append((inizio, a["guarda"]))
             if "posa" in a and chi:
                 tracce[chi]["pose"].append((inizio, a["posa"]))
+            if (a.get("apre") or a.get("chiude")) and porte:  # porta aperta/chiusa a mano
+                pv = porta_a(float(a["x"])) if "x" in a else porte[0]
+                if pv is not None:
+                    muovi_porta(pv, inizio, inizio + 0.7, 1.0 if a.get("apre") else 0.0)
+                    suoni.append((inizio + (0 if a.get("apre") else 0.6), "swish" if a.get("apre") else "tonfo"))
+                    dur = max(dur, 0.7)
             if a.get("appare") and chi:  # compare sul posto (es. dalla porta di casa)
                 stato[chi]["x"] = float(a.get("x", stato[chi]["x"]))
+                pv = porta_a(stato[chi]["x"])
+                if pv is not None:
+                    # la porta si apre, il personaggio esce dal buio di casa, poi la porta si richiude
+                    muovi_porta(pv, inizio - 0.7, inizio - 0.05, 1.0)
+                    muovi_porta(pv, inizio + 1.9, inizio + 2.6, 0.0)
+                    tracce[chi]["buio"].append((inizio, inizio + 0.6, 1.0, 0.0))
+                    suoni.append((inizio - 0.7, "swish"))
                 tracce[chi]["vis"].append((inizio, True))
                 tracce[chi]["mov"].append((inizio, inizio + 0.01, stato[chi]["x"], stato[chi]["x"], "cammina"))
                 if "y" in a:
@@ -203,6 +238,17 @@ def costruisci_piano(ep, fps):
                     tracce[chi]["salti"].append((inizio - 0.01, inizio, 0, a["y"], a["y"]))
                 stato[chi]["vis"] = True
             if a.get("sparisce") and chi:
+                pv = porta_a(stato[chi]["x"])
+                if pv is not None:
+                    # entra in casa: la porta si apre mentre arriva, sparisce nel buio, poi si chiude
+                    t_arr = tracce[chi]["mov"][-1][1] if tracce[chi]["mov"] else inizio
+                    ap = min(inizio, t_arr) - 0.9
+                    muovi_porta(pv, ap, ap + 0.6, 1.0)
+                    tracce[chi]["buio"].append((inizio - 0.05, inizio + 0.5, 0.0, 1.0))
+                    muovi_porta(pv, inizio + 0.6, inizio + 1.3, 0.0)
+                    suoni.append((inizio + 1.2, "tonfo"))
+                    inizio += 0.5
+                    dur = max(dur, 1.4)
                 tracce[chi]["vis"].append((inizio, False))
                 stato[chi]["vis"] = False
             if "entra" in a and chi:
@@ -247,6 +293,10 @@ def costruisci_piano(ep, fps):
                     ya, yb = (y0, y1) if k == n - 1 else (y0, y0)
                     tracce[chi]["salti"].append((inizio + k * dj, inizio + k * dj + dj - 0.05, a.get("altezza_salto", 170), ya, yb))
                     suoni.append((inizio + k * dj, "boing"))
+                    if yb > 1:  # atterra sopra un mobile: quello che c'è sopra sobbalza
+                        for v in scosse:
+                            if v["zona"][0] <= stato[chi]["x"] * OUT_W <= v["zona"][2]:
+                                v["eventi"].append(inizio + k * dj + dj - 0.05)
                 stato[chi]["y"] = y1
                 dur = max(dur, n * dj)
             if "cade" in a and chi:
@@ -293,7 +343,7 @@ def costruisci_piano(ep, fps):
                 dur = max(dur, 0.5)
             if "posa_oggetto" in a:
                 po = a["posa_oggetto"]
-                prop(po["id"])["chiavi"].append((inizio + 0.2, po.get("x", 0.5), po.get("y", 0), None))
+                prop(po["id"])["chiavi"].append((inizio + 0.2, po.get("x", 0.5), po.get("y", 0), None, po.get("scala")))
                 if chi:
                     tracce[chi]["gesti"].append((inizio, inizio + 0.4, "prende"))
                 dur = max(dur, 0.5)
@@ -930,6 +980,21 @@ def stato_rig(pid, seg, t, fps, posizioni, alt, _orecchie=True):
             corpo["rot"] *= tw / 0.12
         if manca < 0.15:
             corpo["rot"] += incl * 1.5 * (1 - manca / 0.15)
+    # ---------------- girarsi: chi cambia verso passa un attimo dalla posa di fronte (niente ribaltoni di colpo)
+    if vista == "lato" and verso and "fronte" in rigs:
+        def _verso_lato(t2):
+            d2 = in_cammino(tr, t2)[0]
+            if d2:
+                return d2
+            v2, e2 = verso_auto(pid, seg, t2, fps, posizioni)
+            return v2 if (e2 and v2) else None
+        for dt_ in (0.05, 0.1, 0.15):
+            pv = _verso_lato(t - dt_)
+            if pv and pv != verso:
+                vista = "fronte"
+                corpo["sx"] *= 0.94
+                corpo["sy"] *= 1.03
+                break
     # ---------------- gesti
     g = gesto_ora(tr, t)
     if g and not direzione:
@@ -1422,9 +1487,11 @@ def particelle(img, eff, t, cx, cy, alt):
     for k in range(16):
         ang = rnd.uniform(0, 2 * math.pi)
         v = rnd.uniform(160, 330) * alt / 450
-        x = cx + math.cos(ang) * v * u
-        y = cy + math.sin(ang) * v * u * 0.7 - 120 * u
-        a = int(255 * (1 - u))
+        # nascono intorno alla testa (mai appiccicate sulla faccia) e volano via verso l'alto
+        r0 = alt * 0.34
+        x = cx + math.cos(ang) * (r0 + v * u)
+        y = cy + math.sin(ang) * (r0 + v * u) * 0.7 - 120 * u * alt / 450
+        a = int(255 * min(1.0, u / 0.12) * (1 - u))
         s = rnd.uniform(14, 26) * (1 - 0.4 * u) * max(0.6, alt / 450)
         if tipo == "cuori":
             col = (240, 70, 110, a)
@@ -1609,6 +1676,18 @@ def _fotogramma_scena(seg, t, forza, W_out, H_out):
             lp = dict(seg["luce_pg"], x=seg["luce_pg"].get("x", OUT_W) * kk, y=seg["luce_pg"].get("y", OUT_H / 2) * kk,
                       raggio=seg["luce_pg"].get("raggio", 2200) * kk)
             im = illumina(im, lp, x * W, piedi_y - y_liv - alt * 0.5, t)
+        bu = 0.0
+        for (b0, b1, v0, v1) in seg["tracce"][pid].get("buio", []):
+            if t >= b1:
+                bu = v1
+            elif t >= b0:
+                u_ = (t - b0) / max(1e-3, b1 - b0)
+                bu = v0 + (v1 - v0) * u_ * u_ * (3 - 2 * u_)
+        if bu > 0.01:  # nel buio di casa (sulla soglia): scuro e poi sparisce/compare
+            arr_ = np.asarray(im, np.float32)
+            arr_[..., :3] *= 1 - 0.75 * bu
+            arr_[..., 3] *= min(1.0, (1 - bu) * 2.5)
+            im = Image.fromarray(arr_.astype(np.uint8), "RGBA")
         dirz, _, stile_m, _ = in_cammino(seg["tracce"][pid], t)
         if dirz and stile_m == "corre":
             im = scia(im, -dirz, alt * 0.05)
@@ -1639,7 +1718,8 @@ def _fotogramma_scena(seg, t, forza, W_out, H_out):
         if p["t1"] - t < 0.3:
             s = max(0.01, (p["t1"] - t) / 0.3)
         tipo = ultimo(p.get("cambi", []), t, p["tipo"])
-        im = sprite_oggetto(tipo, int(150 * p["scala"] * H / 1080))
+        scala_k = k[4] if len(k) > 4 and k[4] else p["scala"]  # posato può avere un'altra misura (es. dentro la tazza)
+        im = sprite_oggetto(tipo, int(150 * scala_k * H / 1080))
         if s < 0.99 or s > 1.01:
             im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BICUBIC)
         if k[3] is not None:

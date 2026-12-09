@@ -40,7 +40,9 @@ def _morbido(nome, val):
     """Quanto si piega il pezzo vicino all'articolazione (frazione della sua lunghezza). 0 = rigido."""
     if val is not None:
         return float(val)
-    for pref, v in (("gamba", 0.45), ("braccio", 0.45), ("coda", 0.6), ("orecch", 0.55), ("testa", 0.22)):
+    # braccia, gambe e testa ruotano RIGIDE attorno all'articolazione (come nei cartoni a pezzi veri):
+    # si piegano solo coda e orecchie, che sono morbide davvero
+    for pref, v in (("coda", 0.6), ("orecch", 0.55)):
         if nome.startswith(pref):
             return v
     return 0.0
@@ -87,8 +89,19 @@ def _piega(img, M_padre, perno, ang, morbido, CW, CH):
     return out, x0, y0
 
 
-def _maschera(poli, W, H, sfuma=1.2):
+def _liscia(poli, giri=3):
+    """Arrotonda un poligono (Chaikin): niente spigoli nella sagoma del corpo."""
+    p = np.asarray(poli, np.float64)
+    for _ in range(giri):
+        q = np.roll(p, -1, axis=0)
+        p = np.stack([0.75 * p + 0.25 * q, 0.25 * p + 0.75 * q], 1).reshape(-1, 2)
+    return p
+
+
+def _maschera(poli, W, H, sfuma=1.2, liscia=False):
     m = np.zeros((H, W), np.uint8)
+    if liscia:
+        poli = _liscia(poli)
     pts = np.array([[x * W, y * H] for x, y in poli], np.float32)
     cv2.fillPoly(m, [np.round(pts * 4).astype(np.int32)], 255, cv2.LINE_AA, shift=2)
     m = m.astype(np.float32) / 255
@@ -139,24 +152,63 @@ class Rig:
         src = self.P._immagine_posa(self.posa, espressione).astype(np.float32)  # RGBA 0..1, non premoltiplicato
         H, W = src.shape[:2]
         rgb, a = src[..., :3].copy(), src[..., 3].copy()
-        dentro = _maschera(self.cfg["corpo"], W, H, 0.8)
+        dentro = _maschera(self.cfg["corpo"], W, H, 0.8, liscia=True)
         pezzi = {}
         buco = np.zeros((H, W), np.float32)
+        buchi = {}  # per ogni pezzo, il buco che lascia nel corpo quando si muove
         for nome, p in self.cfg["pezzi"].items():
             if "copia" in p:
                 continue
-            mp = _maschera(p["poligono"], W, H)
-            # dentro il corpo il taglio del pezzo è sfumato: il bordo si fonde col pelo ricostruito sotto
-            sg = H * float(self.cfg.get("sfuma_tagli", 0.004))
+            arto = nome.startswith(("braccio", "gamba"))
+            mp = _maschera(p["poligono"], W, H, liscia=arto)
+            if arto:
+                # forma da cartone a pezzi: l'arto finisce con una spalla/anca TONDA centrata sul perno,
+                # larga quanto l'arto; così ruotando non scopre mai spigoli o tagli dritti
+                cx_, cy_ = p["perno"][0] * W, p["perno"][1] * H
+                if p.get("mano"):
+                    dx_, dy_ = p["mano"][0] * W - cx_, p["mano"][1] * H - cy_
+                else:
+                    dx_, dy_ = 0.0, 1.0
+                nn = math.hypot(dx_, dy_) or 1.0
+                dx_, dy_ = dx_ / nn, dy_ / nn
+                gy_, gx_ = np.mgrid[0:H, 0:W].astype(np.float32)
+                proj = (gx_ - cx_) * dx_ + (gy_ - cy_) * dy_
+                perp = -(gx_ - cx_) * dy_ + (gy_ - cy_) * dx_
+                fetta = (np.abs(proj) < 2) & (mp > 0.5)
+                larg = (perp[fetta].max() - perp[fetta].min()) if fetta.sum() > 4 else H * 0.09
+                r = float(p.get("spalla", 0)) * H or larg * 0.5
+                mp = mp * np.clip(proj / 1.5 + 0.5, 0, 1)
+                disco = np.zeros((H, W), np.uint8)
+                cv2.circle(disco, (int(cx_), int(cy_)), int(r), 255, -1, cv2.LINE_AA)
+                mp = np.maximum(mp, cv2.GaussianBlur(disco.astype(np.float32) / 255, (0, 0), 1.0))
+            # il taglio del pezzo dentro il corpo è sfumato verso l'interno: si fonde col pelo sotto.
+            # Negli arti solo all'attaccatura (spalla, anca): il resto del braccio resta netto come nel disegno
+            sg = H * float(self.cfg.get("sfuma_tagli", 0.009 if arto else 0.004))
             k = int(sg * 2) * 2 + 1
-            sf = cv2.GaussianBlur(cv2.erode(mp, np.ones((k, k), np.uint8)), (0, 0), sg)  # sfuma solo verso l'interno
+            sf = cv2.GaussianBlur(cv2.erode(mp, np.ones((k, k), np.uint8)), (0, 0), sg)
             dn = np.clip((dentro - 0.5) * 4, 0, 1)
-            m = (sf * dn + mp * (1 - dn)) * a
-            pezzi[nome] = dict(rgb=rgb.copy(), a=m, perno=p["perno"], z=p.get("z", 1),
+            if arto:
+                dn = dn * np.clip(1 - (np.hypot(gx_ - cx_, gy_ - cy_) - 1.3 * r) / r, 0, 1)
+            if arto:
+                # arto netto, con il contorno disegnato tutto intorno (anche la spalla tonda):
+                # compare solo quando l'arto si muove, a riposo resta il disegno originale
+                m = np.clip(mp * a, 0, 1)
+                spl = max(2, int(H * float(self.cfg.get("spessore_contorno", 0.012)) * 0.6))
+                piena = (m > 0.5).astype(np.uint8)
+                anello = (piena - cv2.erode(piena, np.ones((spl * 2 + 1,) * 2, np.uint8))).astype(np.float32)
+                anello *= (rgb.mean(2) > 0.33)  # dove il disegno ha già la sua linea scura, non la ripasso
+                anello = cv2.GaussianBlur(anello, (0, 0), 0.7)
+                colc = np.array(self.cfg.get("colore_contorno", [0.25, 0.1, 0.04]), np.float32)
+                rgb_l = rgb * (1 - anello[..., None]) + colc * anello[..., None]
+            else:
+                m = (sf * dn + mp * (1 - dn)) * a
+                rgb_l = None
+            pezzi[nome] = dict(rgb=rgb.copy(), a=m, perno=p["perno"], z=p.get("z", 1), rgb_l=rgb_l,
                                padre=p.get("padre", "corpo"), mano=p.get("mano"), morbido=p.get("morbido"))
             if not p.get("sopra", False):  # "sopra": il pezzo resta disegnato anche nel corpo
                 mb = cv2.dilate((mp * a > 0.25).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
                 buco = np.maximum(buco, mb)
+                buchi[nome] = mb
         # "stacca": la parte del padre che appartiene solo al figlio (es. le orecchie sopra la testa);
         # il resto del poligono del figlio resta anche nel padre, così all'attacco non si apre nessun buco
         for nome, p in self.cfg["pezzi"].items():
@@ -179,24 +231,32 @@ class Rig:
                     if agg.any():
                         pezzi[n]["a"] = np.maximum(pezzi[n]["a"], a * agg)
                         buco = np.maximum(buco, agg.astype(np.float32))
+                        if n in buchi:
+                            buchi[n] = np.maximum(buchi[n], cv2.dilate(agg.astype(np.uint8), np.ones((5, 5), np.uint8)))
+        fisso = np.zeros((H, W), np.float32)  # buchi sempre aperti (parti rifatte come copia)
         for poli in self.cfg.get("togli", []):  # parti del disegno da eliminare (es. la gamba lontana, rifatta come copia)
-            buco = np.maximum(buco, (_maschera(poli, W, H) > 0.25).astype(np.float32))
+            fisso = np.maximum(fisso, (_maschera(poli, W, H) > 0.25).astype(np.float32))
+        buco = np.maximum(buco, fisso)
         # corpo: tolgo i pezzi; dentro la sagoma ricostruisco il pelo, fuori diventa trasparente
         corpo_rgb = _riempi_sotto(rgb, a, buco * dentro, dentro)
         corpo_rgb = np.where((a < 0.95)[..., None] & (buco * dentro < 0.02)[..., None], rgb, corpo_rgb)
-        # dove ho tolto un pezzo che copriva il bordo del corpo, ridisegno il contorno
-        bordo = np.zeros((H, W), np.uint8)
-        pts = np.array([[x * W, y * H] for x, y in self.cfg["corpo"]], np.int32)
-        spess = max(2, int(H * self.cfg.get("spessore_contorno", 0.007)))
-        cv2.polylines(bordo, [pts], True, 255, spess, cv2.LINE_AA)
-        vicino = cv2.dilate((buco > 0.3).astype(np.uint8), np.ones((spess * 2 + 1, spess * 2 + 1), np.uint8))
-        bordo = bordo.astype(np.float32) / 255 * vicino
-        col = np.array(self.cfg.get("colore_contorno", [0.25, 0.1, 0.04]), np.float32)
-        corpo_rgb = corpo_rgb * (1 - bordo[..., None]) + col * bordo[..., None]
         corpo_a = a * (1 - buco * (1 - dentro))
         corpo_a = np.where(buco > 0.5, np.maximum(corpo_a, dentro * a), corpo_a)
+        # dove un pezzo copriva il bordo del corpo, il contorno nuovo segue la sagoma vera (tonda) del corpo:
+        # solo lungo il bordo scoperto, mai sotto la testa
+        spess = max(2, int(H * self.cfg.get("spessore_contorno", 0.007) * 0.8))
+        pieno = (corpo_a > 0.5).astype(np.uint8)
+        anello = pieno - cv2.erode(pieno, np.ones((spess * 2 + 1, spess * 2 + 1), np.uint8))
+        zona = cv2.dilate((buco > 0.3).astype(np.uint8), np.ones((spess * 2 + 1,) * 2, np.uint8))
+        for n in [n for n in buchi if n.startswith("testa")]:
+            zona &= 1 - cv2.dilate(buchi[n].astype(np.uint8), np.ones((spess * 4 + 1,) * 2, np.uint8))
+        bordo = cv2.GaussianBlur((anello * zona).astype(np.float32), (0, 0), 0.8)
+        col = np.array(self.cfg.get("colore_contorno", [0.25, 0.1, 0.04]), np.float32)
+        corpo_rgb = corpo_rgb * (1 - bordo[..., None]) + col * bordo[..., None]
+        # il corpo ha due strati: il disegno originale (quando i pezzi sono a riposo è IDENTICO al disegno,
+        # senza nessuna giuntura) e quello ricostruito, che compare solo sotto i pezzi che si muovono
         pezzi["corpo"] = dict(rgb=corpo_rgb, a=np.clip(corpo_a, 0, 1), perno=self.cfg.get("perno_corpo", [0.5, 0.9]),
-                              z=0, padre=None, mano=None)
+                              z=0, padre=None, mano=None, rgb0=rgb, a0=a, buchi=buchi, fisso=fisso)
         # pezzi copiati (es. la gamba lontana = la gamba vicina un po' spostata e più scura)
         for nome, p in self.cfg["pezzi"].items():
             if "copia" not in p:
@@ -204,7 +264,8 @@ class Rig:
             o = pezzi[p["copia"]]
             dx, dy = p.get("sposta", [0, 0])
             M = np.float32([[1, 0, dx * W], [0, 1, dy * H]])
-            rgb2 = cv2.warpAffine(o["rgb"], M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            fonte = o["rgb_l"] if o.get("rgb_l") is not None else o["rgb"]  # la copia ha sempre il contorno intero
+            rgb2 = cv2.warpAffine(fonte, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             a2 = cv2.warpAffine(o["a"], M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
             rgb2 = rgb2 * p.get("scurisci", 0.8)
             px, py = o["perno"]
@@ -226,10 +287,24 @@ class Rig:
             if len(xs) == 0:
                 continue
             x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+            if "a0" in p:  # il corpo: l'ingombro comprende anche il disegno originale
+                ys, xs = np.nonzero((a > 0.003) | (p["a0"] > 0.003))
+                x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
             pre = np.dstack([p["rgb"][y0:y1, x0:x1] * a[y0:y1, x0:x1, None], a[y0:y1, x0:x1]])
             w, h = max(1, int((x1 - x0) * k)), max(1, int((y1 - y0) * k))
             pre = cv2.resize(pre, (w, h), interpolation=cv2.INTER_AREA)
-            out[nome] = dict(img=pre, ox=x0 * k, oy=y0 * k, perno=(p["perno"][0] * W * k, p["perno"][1] * H * k),
+            extra = {}
+            if p.get("rgb_l") is not None:
+                extra["img_l"] = cv2.resize(np.dstack([p["rgb_l"][y0:y1, x0:x1] * a[y0:y1, x0:x1, None],
+                                                       a[y0:y1, x0:x1]]), (w, h), interpolation=cv2.INTER_AREA)
+            if "a0" in p:
+                a0 = p["a0"][y0:y1, x0:x1]
+                extra["img0"] = cv2.resize(np.dstack([p["rgb0"][y0:y1, x0:x1] * a0[..., None], a0]), (w, h),
+                                           interpolation=cv2.INTER_AREA)
+                rid = lambda m: cv2.resize(m[y0:y1, x0:x1].astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)  # noqa: E731
+                extra["buchi"] = {n: rid(m) for n, m in p["buchi"].items()}
+                extra["fisso"] = rid(p["fisso"])
+            out[nome] = dict(img=pre, **extra, ox=x0 * k, oy=y0 * k, perno=(p["perno"][0] * W * k, p["perno"][1] * H * k),
                              z=p["z"], padre=p["padre"], morbido=_morbido(nome, p.get("morbido")),
                              mano=(p["mano"][0] * W * k, p["mano"][1] * H * k) if p.get("mano") else None)
         piedi = self.pose_cfg.get("piedi", [0.5, 0.98])
@@ -305,6 +380,19 @@ class Rig:
         for nome in sorted(pezzi, key=lambda n: pezzi[n]["z"]):
             p = pezzi[nome]
             ang = angoli.get(nome, 0.0)
+            if "img0" in p:
+                # corpo: disegno originale dove i pezzi sono fermi, ricostruito sotto quelli che si spostano
+                B = p["fisso"].copy()
+                for n, m in p["buchi"].items():
+                    b = min(1.0, abs(angoli.get(n, 0.0)) / 5.0)
+                    if b > 0:
+                        B = np.maximum(B, m * b)
+                B = B[..., None]
+                p = dict(p, img=p["img0"] * (1 - B) + p["img"] * B)
+            elif "img_l" in p:
+                b = min(1.0, abs(ang) / 5.0)
+                if b > 0:
+                    p = dict(p, img=p["img"] * (1 - b) + p["img_l"] * b)
             if p.get("morbido") and abs(ang) > 0.5 and nome != "corpo":
                 padre = matrice(p["padre"]) if p["padre"] in pezzi else Mc
                 Mp = padre @ T(p["ox"], p["oy"])
