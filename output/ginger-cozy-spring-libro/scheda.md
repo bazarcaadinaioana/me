@@ -18,16 +18,17 @@ Stessi campi e stesse scelte del libro 1 (prezzo, carta, bleed, glossy: verifica
 ```
 Hop into spring with Ginger, the sweetest little red panda!
 
-Ginger's Cozy Spring is a bold and easy coloring book with 50 relaxing spring scenes: a sunny café terrace,
-a cozy bakery, a greenhouse, rainy-day walks, a lemonade stand, baby lambs and chicks in the barn, picnics, kites
-and butterflies, plus a few sweet Easter moments like painting eggs and an Easter brunch.
+Ginger's Cozy Spring is a bold and easy coloring book with 50 relaxing spring scenes: a little train station,
+a spring fair with a carousel, a sunny café terrace, a cozy bakery, a farmyard and a barn full of baby animals,
+rainy-day walks, a lemonade stand, picnics, kites and butterflies, plus a few sweet Easter moments like painting
+eggs and an Easter brunch. His best friend Snowy the bunny joins him on some of the adventures!
 
 WHY YOU'LL LOVE IT
 • 50 original illustrations featuring Ginger, the same lovable character from Ginger's Cozy Winter,
   in many different poses and expressions
 • Every design is framed with a clean rounded border
 • Bold, thick lines and large spaces – relaxing and easy to color
-• A mix of simple pages and cozy detailed scenes
+• Simple pages and cozy detailed scenes alternate, so every page feels new
 • Single-sided pages: no bleed-through, and you can frame your favorites
 • Large 8.5 x 11 inch format
 • Color test page included
