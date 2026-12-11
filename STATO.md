@@ -9,3 +9,4 @@
 - Aggiungere Ginger's Cozy Winter alla collana «Ginger the Red Panda».
 - Decidere il prossimo libro (proposta: Ginger's Cozy Valentine, online entro metà gennaio).
 - 18/12: controllo Amazon Ads.
+- Prezzi di Ginger's Cozy Winter fuori dagli USA: portarli a 9,99 € / 7,99 £ (royalty 60%).
