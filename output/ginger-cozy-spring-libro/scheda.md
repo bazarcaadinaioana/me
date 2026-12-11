@@ -8,7 +8,7 @@ Stessi campi e stesse scelte del libro 1 (prezzo, carta, bleed, glossy: verifica
 |---|---|
 | Lingua | English |
 | Titolo | **Ginger's Cozy Spring** |
-| Sottotitolo | **Spring and Easter Coloring Book for Adults and Kids – Bold and Easy Cozy Red Panda Designs with Flowers, Gardens, Cafés and Cute Animals** |
+| Sottotitolo | **Spring and Easter Coloring Book for Adults and Kids – Bold and Easy Cozy Red Panda Designs with Gardens, Cafés, Farm Animals and Cute Friends** |
 | Serie | Ginger the Red Panda (libro 2) |
 | Autore | Cozy Ginger Studio (nome: Cozy Ginger · cognome: Studio) |
 | Contenuti AI | **Sì**: immagini generate con l'AI (interno e copertina) |
