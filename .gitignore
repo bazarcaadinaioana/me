@@ -1,1 +1,8 @@
 .venv-voce/
+# clip grezze di Ginger: pesanti, restano su Drive (i video finiti in output/ invece si salvano)
+ginger/clip/**/*.mp4
+ginger/clip/**/*.MP4
+ginger/clip/**/*.mov
+ginger/clip/**/*.MOV
+ginger/clip/**/*.m4v
+__pycache__/

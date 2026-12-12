@@ -46,6 +46,11 @@ Ogni video nasce da un trend verificato da Tia e passa il controllo qualità di 
   `output/AAAA-MM-GG-report-settimanale/` (numeri, max 5 consigli, contenuti a supporto). Se `dati/` non ha dati
   nuovi, dillo e fai solo la parte su tendenze e social.
 
+## Progetto Ginger (libro da colorare)
+Video "coloriamo insieme" (ASMR e rilassanti) dalle clip in cui la titolare colora: vedi `ginger/LEGGIMI.md`.
+Quando manda un link o delle clip: `studio/scarica.py` → `studio/colora.py` → controllo dei fotogrammi → README con didascalie.
+Ginger non è Pakima: niente logo né riferimenti al negozio in questi video.
+
 ## Limiti e regole
 - **Foto e video del generatore interno** (`studio/genera.py`): liberi, anche nei giri automatici.
 - **Video AI:** generare un video con Canva richiede l'approvazione esplicita della titolare in chat.
