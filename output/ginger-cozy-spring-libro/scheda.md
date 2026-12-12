@@ -59,3 +59,7 @@ Bianco e nero, carta bianca · 8.5 × 11 in · Bleed: sì · Copertina: Glossy �
 
 ## Quando caricarlo
 Subito dopo il libro 1: Pasqua è il 28/3/2027 e la revisione può durare 3–4 settimane (vedi ricerca).
+
+## Stato
+- **PUBBLICATO** su Amazon.com il 12/12/2026 · cartaceo 9,99 $ · **ASIN B0HVPVC9CY** · collana «Ginger the Red Panda».
+- Prezzi UE/UK da portare a 9,99 € / 7,99 £ (royalty 60%): da fare il 12/12.

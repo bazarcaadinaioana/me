@@ -7,7 +7,7 @@ Stesse regole del libro 1 (verificate sulle pagine KDP il 5/12, vedi `libri/ging
 - JPG sotto 2 MB.
 
 Dove: KDP → Marketing → A+ Content → Amazon.com → Start creating A+ content.
-Nome: `Ginger Cozy Spring A+` · Lingua: English · **Apply ASINs: l'ASIN del libro di primavera** (lo dà KDP dopo la pubblicazione).
+Nome: `Ginger Cozy Spring A+` · Lingua: English · **Apply ASINs: B0HVPVC9CY**.
 
 ## Modulo 1 — Standard Image Header With Text
 Immagine: `1-intestazione-970x600.jpg`
@@ -32,7 +32,7 @@ Titolo del modulo: `Color, Relax and Display Your Art`
 | `3-pagina-3-600x600.jpg` | `A Calm Moment Every Day` | `Color one page with your morning coffee or unwind with Ginger before bed.` | `Coloring page of Ginger blowing dandelion seeds` |
 
 ## Modulo 4 (facoltativo) — Comparison Chart, da mettere su ENTRAMBI i libri
-Consentito perché sono libri dello stesso account. Colonne: Ginger's Cozy Winter (B0HTZX6W83) · Ginger's Cozy Spring (ASIN da aggiungere).
+Consentito perché sono libri dello stesso account. Colonne: Ginger's Cozy Winter (B0HTZX6W83) · Ginger's Cozy Spring (B0HVPVC9CY).
 | Riga | Winter | Spring |
 |---|---|---|
 | Season | Winter | Spring |
