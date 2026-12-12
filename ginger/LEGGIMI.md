@@ -1,12 +1,17 @@
 # Ginger — video "coloriamo insieme"
 
-Progetto per il libro da colorare di Ginger: dalle clip in cui la titolare colora nascono
+**Ginger** è la panda rossa protagonista dei libri da colorare *Cozy Ginger Studio* su amazon.com
+(progetto `bazarcaadinaioana/kdp-libri-da-colorare`): *Ginger's Cozy Winter* (ASIN B0HTZX6W83) e
+*Ginger's Cozy Spring* (ASIN B0HVPVC9CY), 9,99 $. Il suo amico è Snowy il coniglietto.
+Mercato USA → **testi dei video in inglese**. Mai scrivere "disegnato a mano" (le illustrazioni sono fatte con l'AI).
+
+Dalle clip in cui la titolare colora nascono
 video pronti da pubblicare (9:16, 1080x1920), in due versioni:
 
 | Video | Com'è |
 |---|---|
 | `ginger-asmr.mp4` | tempo reale, **suono vero delle matite** ripulito dal fruscio, i momenti più belli scelti lungo tutta la colorazione, finale sul disegno finito con il titolo (~45 s) |
-| `ginger-rilassante.mp4` | **time-lapse**: si apre col disegno finito ("Da bianco a così"), poi dal foglio bianco al risultato (~30 s). Audio: musica se c'è, altrimenti il fruscio vero delle matite |
+| `ginger-rilassante.mp4` | **time-lapse**: si apre col disegno finito ("From blank to cozy"), poi dal foglio bianco al risultato (~30 s). Audio: musica se c'è, altrimenti il fruscio vero delle matite |
 | `copertina.jpg` | il disegno finito con il titolo, per la copertina del reel |
 
 Il montatore fa da solo: toglie pause, mani lontane e scossoni; **sistema luce e bianco** usando il
@@ -31,11 +36,11 @@ Poi guarda i fotogrammi, sistema la `scheda.json` se serve, rifà il montaggio e
 ## scheda.json (facoltativa, nella cartella delle clip)
 ```json
 {
-  "titolo": "Ginger",
-  "sottotitolo": "dal mio libro da colorare",
-  "gancio_asmr": "Coloriamo insieme",
-  "gancio_rilassante": "Da bianco a così",
-  "finale": "",
+  "titolo": "Ginger's Cozy Spring",
+  "sottotitolo": "a red panda coloring book",
+  "gancio_asmr": "Color with me",
+  "gancio_rilassante": "From blank to cozy",
+  "finale": "Cozy Ginger Studio",
   "durata_asmr": 45,
   "durata_rilassante": 30,
   "inquadratura": "auto",

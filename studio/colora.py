@@ -33,11 +33,12 @@ W, H, FPS = 1080, 1920, 30
 ESTENSIONI = {".mp4", ".mov", ".m4v", ".avi", ".mkv", ".webm"}
 
 PREDEFINITI = {
-    "titolo": "Ginger",                     # titolo grande sul finale e sulla copertina
-    "sottotitolo": "dal mio libro da colorare",
-    "gancio_asmr": "Coloriamo insieme",      # testo dei primi secondi (versione ASMR)
-    "gancio_rilassante": "Da bianco a così",  # testo sopra il disegno finito all'inizio del time-lapse
-    "finale": "",                            # riga in più sul finale, es. "Il libro esce a gennaio"
+    # testi in inglese: i libri di Ginger (panda rossa, Cozy Ginger Studio) sono per amazon.com
+    "titolo": "Ginger's Cozy Winter",       # titolo grande sul finale e sulla copertina
+    "sottotitolo": "a red panda coloring book",
+    "gancio_asmr": "Color with me",          # testo dei primi secondi (versione ASMR)
+    "gancio_rilassante": "From blank to cozy",  # sopra il disegno finito all'inizio del time-lapse
+    "finale": "Cozy Ginger Studio",          # riga piccola sul finale
     "durata_asmr": 45,                       # secondi
     "durata_rilassante": 30,
     "segmento_asmr": 5.5,                    # lunghezza di ogni momento nella versione ASMR
