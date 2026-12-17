@@ -1,53 +1,39 @@
-# ASMR "Ginger" — colorare il panda rosso (17/12/2026)
+# ASMR "Ginger": colorare il panda rosso (17/12/2026)
 
-Richiesta della titolare: video ASMR dai video della cartella Drive **"ginger video"** (20 clip, circa 12 minuti di girato),
-con pagina bianca e luminosa, suono del pennarello ben definito e **senza respiro**, tagli fatti bene, video rilassante.
+Video ASMR dai video della cartella Drive **"ginger video"** (IMG_0360–0380). Prova approvata dalla titolare in chat il 17/12.
 
 ## I video
-| File | Durata | Contenuto | Uso consigliato |
-|---|---|---|---|
-| `ASMR-ginger-completo.mp4` | ~76 s | gancio con l'arancione in primo piano → lampada → barattoli → marshmallow → cacao → cuore → panda → pagina finita | Reel / TikTok principale |
-| `ASMR-ginger-lampada.mp4` | ~16 s | la lampada gialla e verde | Reel breve / storia |
-| `ASMR-ginger-cacao.mp4` | ~24 s | il barattolo e la tazza di cacao | Reel breve |
-| `ASMR-ginger-panda.mp4` | ~23 s | il panda che prende colore + pagina finita | Reel breve, da pubblicare per ultimo |
+| File (`social/`) | Durata | Contenuto |
+|---|---|---|
+| `ASMR-ginger-completo.mp4` | 91 s | tutta la pagina che si colora: lampada → barattoli → marshmallow → cacao → cuore → giallo → panda |
+| `ASMR-ginger-lampada.mp4` | 18 s | la lampada gialla e verde |
+| `ASMR-ginger-cacao.mp4` | 22 s | la tazza e il barattolo di cacao |
+| `ASMR-ginger-panda.mp4` | 20 s | il panda in arancione, da lontano e in primo piano |
 
-Formato: verticale 1080×1920, 30 fps, H.264 (~4 Mbit/s), audio AAC stereo 256 kbps, volume -17 LUFS (giusto per Instagram e TikTok).
+- **`social/`**: per Instagram Reels, TikTok e YouTube Shorts. Formato 1080×1920, 30 fps, H.264 a 8 Mbit/s, audio AAC 256 kbps a 48 kHz.
+- **`master/`**: alta qualità (H.264 CRF 14, AAC 320 kbps), per archivio o per rimontare. I file non sono nel repository
+  perché troppo pesanti (il completo pesa 198 MB): sono stati inviati in chat, vanno scaricati e salvati su Drive.
+- Il completo dura 91 s: va bene per i Reels (fino a 3 minuti), TikTok e YouTube (i Shorts arrivano fino a 3 minuti).
 
-## Cosa è stato fatto
-**Luce (Stella):** bilanciamento del bianco misurato sulla carta di ogni clip, così ogni scena ha lo stesso bianco.
-Alte luci schiarite, carta portata quasi al bianco pieno, linee nere intatte, dominante lilla delle ombre corretta,
-colori dei pennarelli +15% e leggera nitidezza. Le 4 clip girate in orizzontale (0361, 0362, 0363, 0368) sono ruotate dritte.
+## Lavorazione
+- **Luce:** quella originale, senza correzioni di colore. Solo una leggera nitidezza sulle linee.
+- **Stabilizzazione:** "a treppiede" (vid.stab): ogni ripresa è bloccata sulla pagina, con il minimo ritaglio necessario
+  per non avere bordi neri.
+- **Audio, solo il pennarello:**
+  1. tolti i rimbombi e ridotto il rumore di fondo, con il profilo preso dai momenti silenziosi della stessa clip;
+  2. respiro tolto: resta solo la parte "a impulsi" (i tratti), il soffio continuo viene eliminato, e tra un tratto e
+     l'altro c'è silenzio;
+  3. leggera brillantezza sopra i 5 kHz, compressione dolce, volume uniforme (circa -16/-19 LUFS).
 
-**Audio (Stella):**
-1. tolti i rimbombi e le frequenze basse (sotto i 250 Hz);
-2. tolti il ronzio costante (1,1–1,4 kHz) e il fruscio del microfono;
-3. **respiro:** l'audio è separato in "colpetti" brevi e brillanti (i tratti del pennarello), che restano, e "soffi"
-   lenti sulle frequenze medio-basse (il respiro), che vengono abbassati di circa 18 dB con dissolvenze morbide;
-4. eliminati i colpi della mano o del pennarello sul tavolo;
-5. un po' di brillantezza sui 4–9 kHz, dove sta il "graffio" del pennarello; ogni scena allo stesso volume.
+  Nessuna musica, nessun suono aggiunto: si sentono solo i tratti veri.
+- **Montaggio:** riprese continue a velocità reale. I tagli cadono quando il pennarello si alza dal foglio, con
+  dissolvenze di 0,25 s. Nessuna scritta, nessun logo.
 
-**Montaggio (Stella):** scelte automaticamente le finestre dove il pennarello si sente di più e senza urti, poi
-controllate fotogramma per fotogramma. Dissolvenze morbide di 0,45 s tra le scene, in ordine cronologico (la pagina
-si colora davvero), apertura e chiusura in dissolvenza, fermo immagine finale sulla pagina finita.
-Nessuna musica: solo il suono vero. Nel video completo compare per 3 secondi la scritta discreta «alza il volume».
+Script nello studio: `studio/asmr_audio_v2.py`, `studio/asmr_audio_v3.py`, `studio/asmr_finale.py`.
+Prove: `prove/` (quella approvata è `prova-ASMR-10s-v2-senza-respiro.mp4`).
 
-## Didascalie (Benji)
-**Completo:**
-> Un tratto alla volta 🧡 Mettiti le cuffie, e respira.
-> #asmr #coloring #asmrcoloring #relaxing
-
-**Lampada:** «Il giallo è il mio colore preferito per accendere una pagina 💡 #asmr #coloring #asmrcoloring»
-**Cacao:** «Cioccolata calda, ma da colorare ☕ #asmr #coloring #cozy»
-**Panda:** «Lui è finito. E tu, quale pagina coloreresti? 🐾 #asmr #coloring #redpanda»
-
-## Controllo qualità (Luna) — 8/10
-- ✅ Carta bianca e luminosa in tutte le scene, colori vivi, nessuna scena "grigia".
-- ✅ Spettrogramma pulito: ronzio e fruscio spariti, tratti del pennarello nitidi.
-- ⚠️ **Da ascoltare in cuffia prima di pubblicare:** il respiro viene riconosciuto in automatico. Quando cade nello
-  stesso istante di un tratto non si può togliere del tutto senza rovinare il suono del pennarello. Se in un punto si
-  sente ancora, segnalate il secondo e lo sistemiamo.
-- Note: in 2–3 scene il bordo sinistro è molto chiaro (luce forte della finestra). È voluto, per avere la pagina bianca.
-
-## Sorgenti
-Sorgenti: Drive › "ginger video" (IMG_0360–0380). La clip 0366 è stata scartata (la mano
-quasi non si vede), la 0360 (sfoglio delle pagine) anche, perché mostra un'altra pagina, e la 0376 dura meno di 1 s.
+## Limiti
+- Per togliere del tutto il respiro si perde un po' del corpo grave del tratto: il suono è più "asciutto". La titolare
+  ha approvato questa scelta.
+- Non è stato usato un software di restauro audio con l'AI (tipo iZotope RX): non è disponibile qui.
+- Clip scartate: 0360 (sfoglio, mostra un'altra pagina), 0366 (la mano quasi non si vede), 0376 (meno di 1 s).
