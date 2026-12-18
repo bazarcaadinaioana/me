@@ -26,3 +26,29 @@ Le teniamo solo come riferimento interno: sono copertine di altri autori e non v
 
 Il titolo della proposta 3 è stato disegnato dall'AI insieme all'illustrazione; è stato controllato lettera per lettera ed è corretto.
 Le altre usano font gratuiti con licenza OFL (Cinzel Decorative, Great Vibes, Almendra, Cinzel), utilizzabili anche per la vendita.
+
+---
+
+# Quale delle proposte 8, 9 e 10 funziona meglio (Tia e Bianca, 18 dicembre)
+
+## Come abbiamo fatto il test
+- **Test 1, tra i bestseller:** ogni proposta è stata messa tra le 11 copertine cozy fantasy "da lettrici" più vendute (Rachel Morgan, Lindsay Buroker, Emma St. Clair, K.M. Shea, D.K. Bolton, Jen Lassalle). Le copertine sono alla grandezza in cui si vedono nella ricerca di Amazon. Il risultato è in `test-miniature-tra-i-bestseller.jpg`.
+- **Test 2, miniatura piccola e bianco e nero:** abbiamo guardato le tre copertine piccolissime, come sul telefono, e in bianco e nero per misurare il contrasto. Il risultato è in `test-miniatura-e-bianco-nero.jpg`.
+
+## Cosa fanno i bestseller del genere
+- Il titolo è **enorme e al centro**: occupa dal 40 al 60% della copertina. Il disegno gli fa da cornice.
+- I fondi sono pieni e saturi: viola, blu, teal, bordeaux. Molti si somigliano, soprattutto i teal e i blu.
+- Ci sono pochi personaggi o nessuno, e una cornice di oggetti-simbolo della storia.
+- Tendenze 2025–2026: cottagecore, motivi botanici, titoli disegnati a mano. Anche *The Spellshop*, il grande successo cozy del 2024–25, ha un cottage illustrato in copertina.
+
+## Risultati
+| | 8 Acquerello | 9 Carruggio | 10 Ornamentale |
+|---|---|---|---|
+| Titolo leggibile in miniatura | ★★★ (il più grande) | ★ (piccolo, in basso, sulla scena) | ★★ (in alto, più piccolo dei concorrenti) |
+| Si nota tra i bestseller | ★★★ (unico fondo chiaro: spicca) | ★★ (è una scena, diversa dalle altre) | ★ (si mimetizza tra i teal di Buroker) |
+| Dice subito "cozy fantasy" | ★★ | ★★ | ★★★ |
+| Dice "Italia / mare / limoni" (cioè cosa ci rende diversi) | ★★★ | ★★★ | ★★ |
+| Contrasto in bianco e nero | ★★ | ★ | ★★ |
+
+**Vince la 8.** È l'unica con il titolo grande e centrale come i bestseller, si stacca dal "muro" di copertine scure e mostra subito l'Italia, che è il nostro punto di forza.
+Il suo unico limite è che è meno "magica" delle altre. Si risolve aggiungendo il filo d'oro e i brillantini intorno al titolo.
