@@ -36,7 +36,7 @@ Ci sono anche **Mattia, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 - Paese ligure a picco sul mare, tra le Cinque Terre e Portofino, ma più piccolo e sconosciuto.
 - Case color pesca, salvia e ocra; vicoli chiamati **"carruggi"**; scalinate; un porticciolo; un treno che passa in galleria sopra la spiaggia.
 - Terrazze di limoni e ulivi; la focacceria di **Angela**; il bar della piazza; la chiesa di San Lorenzo.
-- Usiamo dettagli veri della Liguria (focaccia, pesto al mortaio, farinata, i muretti a secco, il vento di tramontana, la processione del santo patrono) perché le lettrici americane amano l'autenticità.
+- Usiamo dettagli veri della Liguria (focaccia, pesto al mortaio, farinata, i muretti a secco, il vento di libeccio, la processione del santo patrono) perché le lettrici americane amano l'autenticità.
 
 ### Le regole della magia (semplici e coerenti)
 1. Il **rocchetto d'argento** di nonna Assunta ha un filo che non finisce mai. Funziona solo nelle mani di chi ripara **con attenzione e senza fretta**.
@@ -50,18 +50,18 @@ Ci sono anche **Mattia, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 |---|---|
 | **Rosa Benedetti** (48) | Protagonista. Italo-americana di Boston, sarta bravissima che nessuno ha mai notato. Ironica, sottovaluta se stessa, cucina male, parla un italiano "da nonna" pieno di parole antiche. Il suo arco: da invisibile a necessaria. |
 | **Il Lare** | Spirito domestico alto come una bottiglia di vino, con una toga sbiadita e una barba di lana. Brontolone, teatrale, parla come un senatore romano, adora le olive taggiasche. Ha 1.900 anni e lo dice spesso. |
-| **Mattia Ferrando** (52) | Coltivatore di limoni, vedovo da 4 anni. Burbero, gentile con gli animali, porta sempre la giacca di lino strappata della moglie. Amore lento e adulto. |
+| **Mattia Ferrando** (52) | Coltivatore di limoni, vedovo da 4 anni. Burbero, gentile con gli animali, non si separa dalla sua giacca del matrimonio, cucita da Assunta e strappata. Amore lento e adulto. |
 | **Angela Parodi** (74) | Fornaia, migliore amica della nonna, sa tutto di tutti. Diventa la migliore amica di Rosa. Comica e saggia. |
 | **Don Aurelio** (75) | Il parroco, appassionato di gialli e di briscola. Sa della magia e non lo dice. |
 | **Chiara** (16) | Nipote di Angela; vuole fare la stilista, diventa l'apprendista di Rosa. |
-| **Leonardo Sacchi** (40) | Il costruttore milanese che vuole fare l'hotel. Elegante, non cattivo, solo cieco a ciò che non ha prezzo. Nel finale si "ricuce" anche lui. |
+| **Leonardo Sacchi** (41) | Il costruttore milanese che vuole fare l'hotel. Elegante, non cattivo, solo cieco a ciò che non ha prezzo. Nel finale si "ricuce" anche lui. |
 | **Nonna Assunta** | Morta a 94 anni. Presente con lettere nascoste nelle tasche dei vestiti. |
 
 ### Le 7 riparazioni del libro 1 (ogni capo = una storia)
 1. Lo scialle di Angela → ricuce un'amicizia rotta da 30 anni con la sorella.
 2. La giacca da comunione di un bambino timido → il coraggio.
 3. Il grembiule del pescatore Beppe → un ricordo perduto (la ricetta della moglie).
-4. L'abito da sposa mai usato di Ornella, 70 anni → il permesso di essere felice.
+4. L'abito da sposa mai usato di Ornella, 72 anni → il permesso di essere felice.
 5. Il vestito di Chiara → la fiducia nel proprio talento.
 6. La giacca di Leonardo → si ricorda perché amava le case vecchie.
 7. La giacca di lino di Mattia → il permesso di andare avanti (finale).
@@ -80,7 +80,7 @@ Ci sono anche **Mattia, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 9. **Il grembiule di Beppe.** La ricetta perduta della moglie del pescatore: la cena di paese con i "pansoti" ritrovati.
 10. **Il segreto della nonna.** Seconda lettera: perché la nonna non è mai andata in America, e un amore perduto.
 11. **Il Monaciello.** Un folletto dispettoso disfa le cuciture di notte. Comico; il Lare e il Monaciello si odiano da secoli.
-12. **L'abito di Ornella.** Settant'anni e un matrimonio mai fatto. Il paese organizza una festa a sorpresa.
+12. **L'abito di Ornella.** Settantadue anni e un matrimonio mai fatto. Il paese organizza una festa a sorpresa.
 13. **Temporale.** Una mareggiata allaga la bottega; Mattia arriva ad aiutare; notte a salvare stoffe; quasi bacio.
 14. **Il dubbio.** I danni costano troppo; Leonardo rilancia; Rosa firma quasi. Il Lare è quasi sparito.
 15. **Il vestito di Chiara.** Rosa insegna a Chiara; capisce che la magia non è nel filo ma nella cura. Il Lare torna un po' più visibile.
@@ -166,7 +166,7 @@ Rilettura completa in inglese, capitolo per capitolo, con attenzione a date, et�
 - **Mattia:** porta i limoni alla bottega ogni martedì anche dopo la morte della nonna; la nonna gli chiedeva di ricucire la manica prima sul muretto e poi in bottega, quando le gambe non reggevano più le scale.
 - **Il segreto di Pina** (cap. 9): ora è chiaro che la nonna l'aveva scoperto guardando Pina a una festa, e il ricordo "va" a Beppe.
 - **La nonna non poteva sapere di Mimmo** (è arrivato dopo la sua morte): nella 3ª lettera ora parla di "qualche piccolo folletto, che in questa casa prima o poi arriva sempre".
-- **Il matrimonio di Ornella e Silvio** era un sabato ma il testo diceva "era una domenica": corretto. "51 anni esatti" → "quasi esatti".
+- **Il matrimonio di Ornella e Silvio** era un sabato ma il testo diceva "era una domenica": corretto. Ora il matrimonio è a dicembre, nell'epilogo (decisione della titolare).
 - Piccole cose: l'eredità della casa di Angela e Luisa (la focacceria nasce nel 1971), il fuso orario di Denver, i 12 bambini della Comunione (non 30 in un paese così piccolo), il mercato del sabato, Mirko e il debito con Franco.
 - Controllo ortografico automatico su tutto il testo: nessun errore.
 
@@ -178,7 +178,7 @@ Rilettura completa in inglese, capitolo per capitolo, con attenzione a date, et�
 
 ## Cosa è cambiato rispetto alla scaletta (scrivendo)
 - **Mimmo, il Monaciello napoletano** (cap. 11) è diventato un personaggio fisso: un folletto solitario arrivato in una valigia, che nasconde le forbici e alla fine aiuta. Insieme al Lare fanno la coppia comica.
-- **Le tre lettere della nonna** sono la spina dorsale del libro: la 1ª in aereo; la 2ª nella giacca sul manichino (nel 1971 la nonna vendette davvero la bottega e poi strappò il contratto, salvata da un giovane Don Aurelio); la 3ª dietro lo specchio (la giacca color miele è per Rosa, con le misure prese di nascosto dalla figlia Giulia).
+- **Le tre lettere della nonna** sono la spina dorsale del libro: la 1ª in aereo; la 2ª nella giacca sul manichino (nel 1971 la nonna vendette davvero la bottega e poi sciolse il preliminare restituendo la caparra doppia, salvata da un giovane Don Aurelio); la 3ª dietro lo specchio (la giacca color miele è per Rosa, con le misure prese di nascosto dalla figlia Giulia).
 - **Chiara non cuce un vestito, ma scopre che il filo funziona anche nelle sue mani** (cap. 15): la magia non sta nel sangue, sta nella cura. È il messaggio del libro.
 - **Leonardo non è un cattivo:** quando Rosa gli ricuce il polsino ricorda la bottega della nonna a Milano, demolita dal padre. Nel finale non compra: propone una collaborazione (laboratori per i suoi ospiti e una borsa di studio).
 - **Il finale di Mattia:** non vuole la giacca nuova lasciata dalla nonna, vuole la vecchia **ricucita**. La nonna l'aveva previsto: *"Se rifiuta quella nuova, è pronto. Dagliela lo stesso. Per la domenica."*
