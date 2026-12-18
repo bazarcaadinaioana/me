@@ -155,7 +155,7 @@ Regole di Amazon: nel sottotitolo **niente** "bestseller", "gratis" o nomi di al
 ---
 
 ## Cosa è cambiato rispetto alla scaletta (scrivendo)
-- **Ciruzzo, il Monaciello napoletano** (cap. 11) è diventato un personaggio fisso: un folletto solitario arrivato in una valigia, che nasconde le forbici e alla fine aiuta. Insieme al Lare fanno la coppia comica.
+- **Mimmo, il Monaciello napoletano** (cap. 11) è diventato un personaggio fisso: un folletto solitario arrivato in una valigia, che nasconde le forbici e alla fine aiuta. Insieme al Lare fanno la coppia comica.
 - **Le tre lettere della nonna** sono la spina dorsale del libro: la 1ª in aereo; la 2ª nella giacca sul manichino (nel 1971 la nonna vendette davvero la bottega e poi strappò il contratto, salvata da un giovane Don Aurelio); la 3ª dietro lo specchio (la giacca color miele è per Rosa, con le misure prese di nascosto dalla figlia Giulia).
 - **Chiara non cuce un vestito, ma scopre che il filo funziona anche nelle sue mani** (cap. 15): la magia non sta nel sangue, sta nella cura. È il messaggio del libro.
 - **Leonardo non è un cattivo:** quando Rosa gli ricuce il polsino ricorda la bottega della nonna a Milano, demolita dal padre. Nel finale non compra: propone una collaborazione (laboratori per i suoi ospiti e una borsa di studio).
@@ -170,7 +170,7 @@ Regole di Amazon: nel sottotitolo **niente** "bestseller", "gratis" o nomi di al
 8. **Le terrazze dei limoni.** Rosa sale da Mattia e dal suo cane Bruno. Lui le insegna l'innesto e le racconta della giacca strappata al funerale della moglie. Le regala un limone.
 9. **Il grembiule di Pina.** Beppe ha dimenticato la salsa di noci della moglie. Rosa ricuce il grembiule senza fretta, e Beppe ritrova il ricordo. Pranzo per tutto il paese.
 10. **La seconda lettera.** Nel 1971 la nonna vendette la bottega e il Lare sparì. Il giovane seminarista Aurelio portò in bottega tutto il paese con i vestiti da rammendare. "Scegli con tutto il cuore, non per paura."
-11. **Qualcosa nella notte.** Qualcuno scuce i lavori: è Ciruzzo, un monaciello di Napoli che si sente invisibile. Rissa con il Lare, poi pace. Rosa gli ricuce il berretto rosso.
+11. **Qualcosa nella notte.** Qualcuno scuce i lavori: è Mimmo, un monaciello di Napoli che si sente invisibile. Rissa con il Lare, poi pace. Rosa gli ricuce il berretto rosso.
 12. **L'abito di Ornella.** L'abito da sposa mai indossato del 1975: Silvio non si presentò all'altare. Ornella attraversa la piazza con l'abito e i capelli tornati argento, e dopo 50 anni Silvio parla: "Ero terrorizzato."
 13. **La tempesta.** Il libeccio allaga la bottega. Mattia arriva nella notte e salvano insieme tutte le stoffe. All'alba arriva il quasi-bacio, interrotto da tutto il paese con i mocci. Rosa trova la giacca nuova che la nonna aveva cucito per Mattia.
 14. **La penna.** I danni costano 18.400 €. Leonardo alza l'offerta e il Lare è quasi sparito. Dal notaio Rosa appoggia la penna sul foglio, ma il rocchetto nella borsa si scalda e lei non firma. Chiede tempo fino alla mezzanotte di San Lorenzo.
