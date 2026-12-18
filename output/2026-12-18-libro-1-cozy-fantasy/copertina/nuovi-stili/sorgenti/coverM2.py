@@ -9,9 +9,25 @@ bg=np.array(C0,np.float32)*(1-t)+np.array(C1,np.float32)*t
 g=np.array(Image.fromarray((rng.normal(0,1,(H,W))*20+128).clip(0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7)),np.float32)-128
 bg=bg+g[...,None]*0.3
 cv=Image.fromarray(bg.clip(0,255).astype(np.uint8)).convert('RGBA')
-SC=float(sys.argv[4]) if len(sys.argv)>4 else 0.88
-a0=Image.open('M1_s.png').convert('RGBA'); r=a0.resize((int(W*SC),int(H*SC)),Image.LANCZOS)
-art=Image.new('RGBA',(W,H),(0,0,0,0)); OY=2735-int(2990*SC); art.alpha_composite(r,((W-r.size[0])//2,OY))
+SC=float(sys.argv[4]) if len(sys.argv)>4 else 0.85
+CS=float(sys.argv[7]) if len(sys.argv)>7 else 0.70
+SPLIT=1860
+a0=Image.open('M1_s.png').convert('RGBA')
+A=np.asarray(a0).astype(np.float32)
+# top frame: rows above SPLIT, fade out over 90px
+top=A.copy(); f=np.clip((1815-np.arange(H))/35,0,1); top[...,3]*=f[:,None]
+bot=A.copy(); g=np.clip((np.arange(H)-(SPLIT-120))/90,0,1); bot[...,3]*=g[:,None]
+xx=np.arange(W); cen=np.clip(1-np.maximum(0,np.abs(xx-1024)-330)/60,0,1)   # keep center columns
+og=np.clip((np.arange(H)-1935)/60,0,1)   # outer parts only from row 1990
+bot[...,3]*=np.maximum(cen[None,:],og[:,None])
+T=Image.fromarray(top.astype(np.uint8),'RGBA'); B=Image.fromarray(bot.astype(np.uint8),'RGBA')
+art=Image.new('RGBA',(W,H),(0,0,0,0))
+OY=int(sys.argv[8]) if len(sys.argv)>8 else 70
+VS=float(sys.argv[9]) if len(sys.argv)>9 else 1.0
+t=T.resize((int(W*SC),int(H*SC*VS)),Image.LANCZOS); art.alpha_composite(t,((W-t.size[0])//2,OY))
+b=B.crop((0,SPLIT-120,W,3010)).resize((int(W*CS),int((3010-SPLIT+120)*CS)),Image.LANCZOS)
+BY=2735-b.size[1]; art.alpha_composite(b,((W-b.size[0])//2,BY))
+SPOOLTOP=BY+int((1829-(SPLIT-120))*CS)
 # warm glow behind ornaments for magic
 gl=art.split()[3].filter(ImageFilter.GaussianBlur(30)); c=Image.new('RGBA',(W,H),(255,206,120,0)); c.putalpha(gl.point(lambda v:int(v*0.35))); cv.alpha_composite(c)
 sh=art.split()[3].filter(ImageFilter.GaussianBlur(10)); s=Image.new('RGBA',(W,H),(0,0,10,0)); s.putalpha(sh.point(lambda v:int(v*0.55))); cv.alpha_composite(s,(8,14))
@@ -60,6 +76,6 @@ y=fancy(fitmask('LOOSE',TITLE,500,1280,8),y)-130
 y=fancy(fitmask('THREADS',TITLE,500,1460,8),y)-10
 y=y+30
 m_=text_mask('THE MENDING SHOP OF CASTELLARE  ·  BOOK ONE',font('CinzelVar.ttf',26,650),tracking=3); y=place(cv,m_,W/2,y,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))
-print(name,'series bottom',y,'spool top',OY+int(1829*SC))
+print(name,'series bottom',y,'spool top',SPOOLTOP,'frame bottom',OY+int(SPLIT*SC*VS),'BY',BY)
 m_=text_mask('DIANA MORETTI',font('CormorantSC-SemiBold.ttf',138),tracking=28); yb=place(cv,m_,W/2,2770,foil(m_),shadow=(0,0,12,210),sblur=6,soff=(0,5),glow=((255,200,110),18,0.35)); print('author bottom',yb)
 cv.convert('RGB').save(name,quality=95)
