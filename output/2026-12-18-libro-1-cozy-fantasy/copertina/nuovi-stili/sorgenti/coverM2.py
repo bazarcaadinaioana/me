@@ -57,7 +57,7 @@ y=fancy(fitmask('LEMONS',TITLE,540,1420,10),y)-130
 y=fancy(text_mask('&',font(TITLE,270)),y)-118
 y=fancy(fitmask('LOOSE',TITLE,500,1280,8),y)-130
 y=fancy(fitmask('THREADS',TITLE,500,1460,8),y)-10
-m_=text_mask('A COZY MIDLIFE FANTASY',font('CinzelVar.ttf',42,600),tracking=12); y=place(cv,m_,W/2,y+115,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))-40
-m_=text_mask('THE MENDING SHOP OF CASTELLARE  ·  BOOK ONE',font('CinzelVar.ttf',28,600),tracking=4); y=place(cv,m_,W/2,y,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))
+m_=text_mask('A COZY MIDLIFE FANTASY',font('CinzelVar.ttf',40,600),tracking=10); y=place(cv,m_,W/2,y+115,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))-40
+m_=text_mask('THE MENDING SHOP OF CASTELLARE  ·  BOOK ONE',font('CinzelVar.ttf',26,650),tracking=3); y=place(cv,m_,W/2,y,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))
 print(name,'series bottom',y,'spool top',OY+int(1829*SC))
 cv.convert('RGB').save(name,quality=95)
