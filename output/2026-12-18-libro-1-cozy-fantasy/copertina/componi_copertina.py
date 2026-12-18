@@ -5,10 +5,7 @@ src=Image.open(sys.argv[1]).convert("RGB"); w,h=src.size
 src=src.crop((32,0,w-32,h)); W,H=1600,2560
 img=src.resize((W,H),Image.LANCZOS).convert("RGBA")
 ov=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
-for y in range(H-330,H):
-    t=(y-(H-330))/330; d.line([(0,y),(W,y)],fill=(12,18,48,int(225*t**1.2)))
-for y in range(0,260):
-    t=1-y/260; d.line([(0,y),(W,y)],fill=(8,12,40,int(90*t)))
+pass
 img=Image.alpha_composite(img,ov)
 def F(n,s,var=None):
     f=ImageFont.truetype(FD+n,s)
@@ -42,27 +39,22 @@ def text(y,txt,f,style="gold",glow=(255,210,90),tracking=0,shadow=True):
     img.alpha_composite(layer)
 cream=(255,247,228,255)
 v=sys.argv[3]
-if v=="1":
-    text(70,"THE MENDING SHOP OF CASTELLARE · BOOK ONE",F("Cinzel.ttf",40,[700]),cream,glow=None,tracking=3)
-    text(150,"LEMONS",F("CinzelDecorative-Bold.ttf",230))
-    text(390,"& Loose Threads",F("GreatVibes-Regular.ttf",200))
-    text(640,"A Cozy Midlife Fantasy in an Italian Seaside Village",F("Almendra-Bold.ttf",43),cream,glow=None)
-    text(H-175,"DIANA MORETTI",F("Cinzel.ttf",110,[700]),glow=(255,220,140),tracking=6)
-elif v=="2":
-    text(70,"The Mending Shop of Castellare · Book One",F("Almendra-Bold.ttf",46),cream,glow=None)
-    text(150,"Lemons",F("BerkshireSwash-Regular.ttf",250))
-    text(420,"& Loose Threads",F("BerkshireSwash-Regular.ttf",170))
-    text(650,"A Cozy Midlife Fantasy in an Italian Seaside Village",F("Almendra-Bold.ttf",43),cream,glow=None)
-    text(H-180,"Diana Moretti",F("BerkshireSwash-Regular.ttf",130),glow=(255,220,140))
+if v=="7":
+    text(470,"THE MENDING SHOP OF CASTELLARE",F("Cinzel.ttf",40,[700]),cream,glow=None,tracking=4)
+    text(530,"BOOK ONE",F("Cinzel.ttf",40,[700]),cream,glow=None,tracking=8)
+    text(640,"LEMONS",F("CinzelDecorative-Bold.ttf",215))
+    text(870,"& Loose Threads",F("GreatVibes-Regular.ttf",175))
+    text(1130,"A Cozy Midlife Fantasy",F("Almendra-Bold.ttf",52),cream,glow=None)
+    text(1195,"in an Italian Seaside Village",F("Almendra-Bold.ttf",52),cream,glow=None)
+    text(1560,"DIANA MORETTI",F("Cinzel.ttf",92,[700]),glow=(255,220,140),tracking=6)
+elif v=="8":
+    dg=(38,66,48,255); gl=(250,245,220)
+    text(430,"THE MENDING SHOP OF CASTELLARE · BOOK ONE",F("Cinzel.ttf",36,[700]),dg,glow=None,tracking=3,shadow=False)
+    text(490,"LEMONS",F("CinzelDecorative-Bold.ttf",215),dg,glow=gl,shadow=False)
+    text(715,"& Loose Threads",F("GreatVibes-Regular.ttf",175),(150,100,20,255),glow=gl,shadow=False)
+    text(960,"A Cozy Midlife Fantasy in an Italian Seaside Village",F("Almendra-Bold.ttf",42),dg,glow=None,shadow=False)
+    text(1240,"DIANA MORETTI",F("Cinzel.ttf",88,[700]),dg,glow=gl,tracking=6,shadow=False)
 else:
-    text(70,"The Mending Shop of Castellare · Book One",F("Macondo-Regular.ttf",48),cream,glow=None)
-    text(140,"Lemons",F("Macondo-Regular.ttf",270))
-    text(420,"& Loose Threads",F("Macondo-Regular.ttf",170))
-    text(650,"A Cozy Midlife Fantasy in an Italian Seaside Village",F("Macondo-Regular.ttf",45),cream,glow=None)
-    text(H-180,"Diana Moretti",F("Macondo-Regular.ttf",130),glow=(255,220,140))
-sf={"1":F("Cinzel.ttf",64,[700]),"2":F("Almendra-Bold.ttf",70),"3":F("Macondo-Regular.ttf",72)}[v]
-sd=ImageDraw.Draw(img); t="SARTORIA"; tr=10
-tw=sum(sd.textlength(c,font=sf) for c in t)+tr*7; cx=(663+1197)/2-tw/2
-bb=sd.textbbox((0,0),"S",font=sf); y=1546-(bb[1]+bb[3])/2
-for c in t: sd.text((cx,y),c,font=sf,fill=(64,92,66,255)); cx+=sd.textlength(c,font=sf)+tr
+    text(40,"THE MENDING SHOP OF CASTELLARE · BOOK ONE",F("Cinzel.ttf",40,[700]),(240,205,120,255),glow=None,tracking=4,shadow=False)
+    text(2350,"DIANA MORETTI",F("Cinzel.ttf",110,[700]),glow=(255,220,140),tracking=8)
 img.convert("RGB").save(sys.argv[2],quality=95)

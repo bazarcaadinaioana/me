@@ -11,7 +11,7 @@
 | **Romanzo completo: 20 capitoli + epilogo, ~57.000 parole** | ✅ in `capitoli/` |
 | **Manoscritto unico + file per KDP** | ✅ in `kdp/`: `manoscritto.md`, `Lemons-and-Loose-Threads.epub` (ebook), `Lemons-and-Loose-Threads.docx` (Word, per il cartaceo o la revisione) |
 | Descrizione per Amazon | ✅ bozza qui sotto (da far rifinire a Benji) |
-| Copertina (Bianca) | 🟡 illustrazione scelta (la bottega tra i limoni, con Rosa, Mattia, il Lare e Mimmo); **3 versioni del titolo con font fantasy** in `copertina/` (`copertina-font-1-Cinzel.jpg`, `-2-Berkshire.jpg`, `-3-Macondo.jpg`, confronto in `confronto-font.jpg`). Manca la scelta finale. Font con licenza libera (OFL), utilizzabili anche per la vendita, in `copertina/font/`. |
+| Copertina (Bianca) | 🟡 3 nuove proposte **senza personaggi**, nello stile ornamentale dei bestseller (vedi `copertina/ricerca/RICERCA-COPERTINE.md`): `proposta-1-cornice-blu.jpg`, `proposta-2-arco-salvia.jpg`, `proposta-3-titolo-disegnato.jpg`. Manca la scelta della titolare. Le versioni scartate sono in `copertina/scartate/` e `copertina/vecchia/` |
 | Revisione completa (Luna) | ✅ fatta il 18/12: tutti i 20 capitoli riletti e corretti (vedi "Revisione del 18 dicembre") |
 | Rilettura di un lettore madrelingua | ⏳ consigliata prima di pubblicare |
 | Pubblicazione su KDP | ⏳ la fa la titolare |
@@ -169,6 +169,12 @@ Rilettura completa in inglese, capitolo per capitolo, con attenzione a date, et�
 - **Il matrimonio di Ornella e Silvio** era un sabato ma il testo diceva "era una domenica": corretto. "51 anni esatti" → "quasi esatti".
 - Piccole cose: l'eredità della casa di Angela e Luisa (la focacceria nasce nel 1971), il fuso orario di Denver, i 12 bambini della Comunione (non 30 in un paese così piccolo), il mercato del sabato, Mirko e il debito con Franco.
 - Controllo ortografico automatico su tutto il testo: nessun errore.
+
+## Seconda revisione (stile)
+- Tolte le ripetizioni più frequenti: "for a long moment / for a long time" (da 45 a 24), "said quietly" (da 16 a 4), "didn't say anything", "very still", "very carefully", "nodded slowly", "said slowly", e il ritornello "nineteen years" in due punti.
+- Più varietà nei dialoghi: meno "disse piano" e più azioni o pause al loro posto.
+- Controllo della punteggiatura (spazi doppi, punti sospesi, virgole staccate): nessun problema.
+- EPUB e DOCX ricostruiti (~57.100 parole).
 
 ## Cosa è cambiato rispetto alla scaletta (scrivendo)
 - **Mimmo, il Monaciello napoletano** (cap. 11) è diventato un personaggio fisso: un folletto solitario arrivato in una valigia, che nasconde le forbici e alla fine aiuta. Insieme al Lare fanno la coppia comica.
