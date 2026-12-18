@@ -42,7 +42,7 @@ Ci sono anche **Mattia, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 1. Il **rocchetto d'argento** di nonna Assunta ha un filo che non finisce mai. Funziona solo nelle mani di chi ripara **con attenzione e senza fretta**.
 2. Un capo riparato con quel filo ricuce ciò che si è "strappato" nella persona che lo indossa, **ma solo se la persona lo vuole**. La magia non obbliga nessuno.
 3. Ogni riparazione costa un po' di fatica a chi cuce: niente magia "gratis".
-4. Il **Lare** è legato alla casa. Si nutre di cura: pane, olio e soprattutto riparazioni fatte con amore. Senza di esse svanisce.
+4. Il **Lare** è legato alla casa: può uscirne solo se portato da qualcuno che appartiene alla casa (ora Rosa). Si nutre di cura: pane, olio e soprattutto riparazioni fatte con amore. Senza di esse svanisce.
 5. Altre creature del folklore italiano, da usare nei libri successivi: il **Monaciello** (folletto dispettoso), le **Fate** del bosco, la **Befana** (perfetta per il libro natalizio).
 
 ### Personaggi
