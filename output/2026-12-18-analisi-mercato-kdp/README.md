@@ -85,7 +85,7 @@ Su Amazon.com, apri la classifica **Kindle Store → Science Fiction & Fantasy �
 - **Numero di recensioni:** se tra il 10° e il 20° ci sono libri con meno di 300 recensioni, si può entrare.
 - **Quanti sono ambientati in Italia:** se 0–1, il nostro angolo è libero.
 
-Se mi dai l'ok a leggere le pagine di Amazon.com, faccio io questo controllo.
+Questo controllo si può fare a mano, oppure possono farlo le agenti se la lettura di Amazon.com viene autorizzata.
 
 ## 5. Cose da sapere
 - **Lingua:** il libro va scritto o revisionato in **inglese da madrelingua**. Una traduzione piatta si nota subito e affonda il libro.
