@@ -85,7 +85,7 @@ Su Amazon.com, apri la classifica **Kindle Store → Science Fiction & Fantasy �
 - **Numero di recensioni:** se tra il 10° e il 20° ci sono libri con meno di 300 recensioni, si può entrare.
 - **Quanti sono ambientati in Italia:** se 0–1, il nostro angolo è libero.
 
-Questo controllo si può fare a mano, oppure possono farlo le agenti se la lettura di Amazon.com viene autorizzata.
+✅ **Controllo fatto il 18/12/2026: vedi la sezione 6.**
 
 ## 5. Cose da sapere
 - **Lingua:** il libro va scritto o revisionato in **inglese da madrelingua**. Una traduzione piatta si nota subito e affonda il libro.
@@ -112,3 +112,41 @@ Questo controllo si può fare a mano, oppure possono farlo le agenti se la lettu
 - [Kirkus – Camilla Trinchieri, gialli toscani](https://www.kirkusreviews.com/book-reviews/camilla-trinchieri/murder-returns-to-gravigna/)
 - [Penguin Random House – Tuscan Cooking School Mystery](https://www.penguinrandomhouse.com/series/YTC/a-tuscan-cooking-school-mystery/)
 - [Payhip – Murder Italian Style: Fashion Mystery #16](https://payhip.com/b/5T7hp)
+
+---
+
+## 6. Controllo sulle classifiche Amazon.com (fatto il 18 dicembre 2026)
+Ho letto le classifiche Kindle di Amazon.com: **Cozy Fantasy** (60 libri), **Cozy Mystery** (primi 30) e **Cozy Culinary Mystery** (60 libri).
+Le schede dei singoli libri, con il BSR esatto, sono protette da un controllo anti-robot: ne è passata solo una e non l'ho aggirato. Il confronto si basa quindi su posizione, recensioni, prezzo e titolo.
+
+| Indicatore | Cozy Fantasy | Cozy Mystery |
+|---|---|---|
+| Recensioni mediane dei primi 20 | **~770** | ~1.630 |
+| Primi 20 con meno di 500 recensioni | 7 su 20 | 6 su 20 |
+| Libri a prezzo da autrice indipendente (≤ 7,99 $) | **52 su 60** | 26 su 30 |
+| Libri in serie | 41 su 60 | 19 su 30 |
+| Uscite recenti (ultimi mesi) | **31 su 60** | 17 su 30 |
+| Grandi nomi in testa | pochi (T. Kingfisher) | molti: Richard Osman, Ally Carter, Jenny Colgan, Rhys Bowen |
+| Ambientati in Italia (dal titolo) | **nessuno** | 1: T A Williams al **5° posto**, sulle Alpi italiane |
+| Protagonista adulta / "midlife" | **7 titoli**, alcuni con 2.700–6.600 recensioni | nessuno nel titolo |
+
+**Cosa si vede:**
+1. **Nel cozy fantasy si entra.** Libri usciti negli ultimi mesi, di autori quasi sconosciuti, sono nei primi 20 con 50–300 recensioni. Esempi: *Mr Gorzug*, *Reborn as an S-Rank Blacksmith*, *The Retired Swordsman*. Comandano le autrici indipendenti, non le grandi case editrici.
+2. **La protagonista adulta funziona già.** "Cozy Midlife Fantasy" è un'etichetta in uso: *Witchful Shrinking*, *Magical Midlife Witch Academy*, *Midlife Recorder*. C'è domanda, e i libri sono ancora pochi.
+3. **L'Italia nel cozy fantasy è assente.** Nei gialli invece l'Italia c'è e vende, visto che un giallo sulle Alpi italiane è 5° in classifica. È la prova che alle lettrici americane l'Italia piace.
+4. **Le serie lanciate di colpo vincono.** Mara Perry ha 5 libri della stessa serie nei primi 30 dei gialli, tutti usciti a poche settimane di distanza. Lo stesso succede con *Tales from the Dragon Diner* nel cozy fantasy.
+5. **Ad attenzione:** circa 12 dei 60 cozy fantasy sono "cozy LitRPG", un pubblico maschile. La parte femminile della nicchia (streghe, botteghe, tè, romanticismo lento) resta comunque la più grande.
+6. **Il periodo pesa:** a dicembre 11 gialli su 30 sono natalizi. Un libro di Natale pubblicato a novembre è una leva in più.
+
+## 7. Verdetto finale
+**L'ingresso migliore è una serie COZY FANTASY con protagonista di mezza età, ambientata in un paese italiano** (la "Cozy Midlife Fantasy" in Italia).
+- È la nicchia dove gli esordienti entrano davvero in classifica: meno recensioni da battere, pochi grandi editori.
+- Unisce due cose che vendono già: la protagonista adulta e il fascino dell'Italia. Nessun libro nelle classifiche le mette insieme.
+- **Piano:** scrivere 3 libri prima di uscire, poi pubblicarli a 3–4 settimane l'uno dall'altro (come Mara Perry). Ebook a 0,99 $ per il primo al lancio, poi 4,99 $. In Kindle Unlimited. Un quarto libro natalizio per novembre.
+
+Il giallo leggero in Italia resta la seconda scelta: si vende, ma si compete con grandi nomi, e c'è già chi ha l'Italia.
+
+Fonti di questa sezione:
+- [Classifica Kindle Cozy Fantasy](https://www.amazon.com/gp/bestsellers/digital-text/214873986011)
+- [Classifica Kindle Cozy Mystery](https://www.amazon.com/gp/bestsellers/digital-text/6190476011)
+- [Classifica Kindle Cozy Culinary Mystery](https://www.amazon.com/gp/bestsellers/digital-text/7130631011)
