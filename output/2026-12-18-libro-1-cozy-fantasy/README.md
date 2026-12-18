@@ -7,11 +7,13 @@
 | Parte | Stato |
 |---|---|
 | Bibbia della serie (personaggi, luogo, regole della magia) | ✅ qui sotto |
-| Scaletta dei 20 capitoli | ✅ qui sotto |
-| Capitoli 1–3 | ✅ in `capitoli/` — **da approvare (voce, nomi, tono)** |
-| Capitoli 4–20 | ⏳ dopo l'approvazione |
-| Copertina (Bianca), descrizione Amazon e parole chiave (Benji) | ⏳ |
-| Revisione finale e file per KDP | ⏳ |
+| Scaletta | ✅ (aggiornata: vedi "Cosa è cambiato rispetto alla scaletta") |
+| **Romanzo completo: 20 capitoli + epilogo, ~57.000 parole** | ✅ in `capitoli/` |
+| **Manoscritto unico + file per KDP** | ✅ in `kdp/`: `manoscritto.md`, `Lemons-and-Loose-Threads.epub` (ebook), `Lemons-and-Loose-Threads.docx` (Word, per il cartaceo o la revisione) |
+| Descrizione per Amazon | ✅ bozza qui sotto (da far rifinire a Benji) |
+| Copertina (Bianca) | ⏳ |
+| Rilettura in inglese madrelingua | ⏳ consigliata prima di pubblicare |
+| Pubblicazione su KDP | ⏳ la fa la titolare |
 
 ---
 
@@ -148,3 +150,55 @@ Il titolo da solo (*Lemons & Loose Threads*) è bello e riconoscibile, ma **non 
 - Fantasy › Myths & Legends
 
 Regole di Amazon: nel sottotitolo **niente** "bestseller", "gratis" o nomi di altri autori. Solo parole che descrivono davvero il libro, ed è il nostro caso.
+
+
+---
+
+## Cosa è cambiato rispetto alla scaletta (scrivendo)
+- **Ciruzzo, il Monaciello napoletano** (cap. 11) è diventato un personaggio fisso: un folletto solitario arrivato in una valigia, che nasconde le forbici e alla fine aiuta. Insieme al Lare fanno la coppia comica.
+- **Le tre lettere della nonna** sono la spina dorsale del libro: la 1ª in aereo; la 2ª nella giacca sul manichino (nel 1971 la nonna vendette davvero la bottega e poi strappò il contratto, salvata da un giovane Don Aurelio); la 3ª dietro lo specchio (la giacca color miele è per Rosa, con le misure prese di nascosto dalla figlia Giulia).
+- **Chiara non cuce un vestito, ma scopre che il filo funziona anche nelle sue mani** (cap. 15): la magia non sta nel sangue, sta nella cura. È il messaggio del libro.
+- **Leonardo non è un cattivo:** quando Rosa gli ricuce il polsino ricorda la bottega della nonna a Milano, demolita dal padre. Nel finale non compra: propone una collaborazione (laboratori per i suoi ospiti e una borsa di studio).
+- **Il finale di Mattia:** non vuole la giacca nuova lasciata dalla nonna, vuole la vecchia **ricucita**. La nonna l'aveva previsto: *"Se rifiuta quella nuova, è pronto. Dagliela lo stesso. Per la domenica."*
+- **Epilogo a dicembre:** arriva una vecchina vestita di nero con la scopa e lo scialle strappato. È la **Befana**, che deve volare la notte del 5 gennaio. È l'aggancio per il **Libro 2: *Needles & New Year's Wishes*** (natalizio, da far uscire a novembre).
+
+## Riassunto in italiano dei capitoli 4–20
+4. **Lo scialle di Angela.** Il primo rammendo vero: lo scialle che Angela e la sorella Luisa si contendevano da bambine. Il giorno dopo le due sorelle, che non si parlavano da 31 anni, dividono una focaccia in piazza.
+5. **L'uomo di Milano.** Leonardo Sacchi offre una cifra enorme. Scadenza: l'11 agosto. Il Lare spiega che la notte di San Lorenzo ogni focolare si rinnova, ma solo se in casa si rammenda ancora. Rosa resta fino a San Lorenzo.
+6. **La giacca della comunione.** Nicolò, 9 anni, balbetta. Rosa gli ricuce la fodera tutta in una notte e sviene: niente magia gratis. Alla comunione Nicolò legge la preghiera senza un'incertezza, e Don Aurelio le fa l'occhiolino.
+7. **Giorno di mercato.** Il paese comincia a "vederla". Chiara, 16 anni, chiede di diventare sua apprendista. Prima cena in piazza con Beppe, Franco e Silvio ("Disastro").
+8. **Le terrazze dei limoni.** Rosa sale da Mattia e dal suo cane Bruno. Lui le insegna l'innesto e le racconta della giacca strappata al funerale della moglie. Le regala un limone.
+9. **Il grembiule di Pina.** Beppe ha dimenticato la salsa di noci della moglie. Rosa ricuce il grembiule senza fretta, e Beppe ritrova il ricordo. Pranzo per tutto il paese.
+10. **La seconda lettera.** Nel 1971 la nonna vendette la bottega e il Lare sparì. Il giovane seminarista Aurelio portò in bottega tutto il paese con i vestiti da rammendare. "Scegli con tutto il cuore, non per paura."
+11. **Qualcosa nella notte.** Qualcuno scuce i lavori: è Ciruzzo, un monaciello di Napoli che si sente invisibile. Rissa con il Lare, poi pace. Rosa gli ricuce il berretto rosso.
+12. **L'abito di Ornella.** L'abito da sposa mai indossato del 1975: Silvio non si presentò all'altare. Ornella attraversa la piazza con l'abito e i capelli tornati argento, e dopo 50 anni Silvio parla: "Ero terrorizzato."
+13. **La tempesta.** Il libeccio allaga la bottega. Mattia arriva nella notte e salvano insieme tutte le stoffe. All'alba arriva il quasi-bacio, interrotto da tutto il paese con i mocci. Rosa trova la giacca nuova che la nonna aveva cucito per Mattia.
+14. **La penna.** I danni costano 18.400 €. Leonardo alza l'offerta e il Lare è quasi sparito. Dal notaio Rosa appoggia la penna sul foglio, ma il rocchetto nella borsa si scalda e lei non firma. Chiede tempo fino alla mezzanotte di San Lorenzo.
+15. **La fila in Via dei Sarti.** Come nel 1971, il paese porta i vestiti da rammendare, e il muratore e l'elettricista lavorano gratis. Chiara prova il filo: funziona anche per lei, e il Lare torna solido.
+16. **Un quarto di pollice.** Rosa ricuce il polsino di Leonardo, che ricorda la nonna sarta e la casa demolita. "Sotto vetro è solo un parcheggio più bello."
+17. **Ciò che resta rotto.** Mattia crede che lei abbia firmato. Litigano, e Rosa gli dice la verità nel modo più duro. Sul molo, Don Aurelio le rivela che c'è una terza lettera.
+18. **La terza lettera.** È dietro lo specchio: la giacca color miele è per Rosa. "Ricuci prima te stessa." Rosa la finisce, la indossa, si guarda allo specchio e dice "Eccomi". Decide di restare e cancella il volo.
+19. **La notte in cui il cielo si ricuce.** Il paese finisce i lavori. Rosa dice di no a Leonardo, che propone la collaborazione. A mezzanotte cadono le stelle, il focolare divampa e il Lare torna con la toga bianca. In fondo al vicolo c'è Mattia, con la giacca in braccio.
+20. **Limoni e fili sciolti.** Mattia ha tolto il chiodo del cimitero. Rosa ricuce la giacca vecchia, lui non vuole quella nuova, e la nonna l'aveva previsto. Il primo bacio. **Epilogo:** a dicembre arriva la Befana.
+
+---
+
+## Descrizione per Amazon (bozza, in inglese)
+> **She spent nineteen years as "the lady in the back." One summer in Italy, the whole town learns her name.**
+>
+> At forty-eight, newly divorced seamstress Rosa Benedetti is very good at being invisible. Then a call from Italy changes everything: her grandmother has left her a tiny tailor's shop in Castellare, a sun-washed village of lemon terraces and painted houses on the Ligurian coast.
+>
+> Rosa plans to sign the papers, sell to the charming developer from Milan, and fly home in two weeks. But the shop has other ideas.
+>
+> There's a silver spool whose thread never runs out—and whatever it mends in a garment, it can mend in the person who wears it. There's a grumpy, olive-obsessed household spirit who has guarded the hearth since Roman times and is fading fast. There's a baker who knows everything, a priest who can't keep a secret, a lonely sprite who hides the scissors, and a widowed lemon grower who refuses to let anyone touch his torn jacket.
+>
+> And there's a deadline: if the shop isn't mending again by the Night of the Falling Stars, the little Lar will be gone forever.
+>
+> **Perfect for readers who love:**
+> ✂️ a heroine over 40 finding herself again
+> 🍋 an authentic Italian seaside setting, food and folklore
+> 🏺 a grumpy magical companion with a heart of gold
+> 💛 found family, small-town warmth and a slow-burn, second-chance romance
+> 🌟 low stakes, no violence, all heart
+>
+> *Lemons & Loose Threads* is the first book in **The Mending Shop of Castellare**, a cozy fantasy series. Grab a cup of coffee (it's behind the buttons) and come in.
