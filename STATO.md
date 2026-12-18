@@ -8,3 +8,4 @@
 | 2026-12-18 | Libro 1 cozy fantasy "Lemons & Loose Threads" (Diana Moretti): romanzo completo 57.000 parole + EPUB/DOCX | output/2026-12-18-libro-1-cozy-fantasy/ |
 | 2026-12-18 | Libro 1: revisione completa del romanzo (date, età, coerenza; Ciruzzo → Mimmo), EPUB/DOCX ricostruiti; copertina rifatta con i personaggi + 3 font fantasy da scegliere | output/2026-12-18-libro-1-cozy-fantasy/ |
 | 2026-12-18 | Libro 1: terza e quarta revisione (90 + 63 correzioni), decisioni della titolare applicate, EPUB/DOCX rigenerati, copertina definitiva (proposta 8 rifinita) | output/2026-12-18-libro-1-cozy-fantasy/ |
+| 2026-12-18 | Libro 1: copertina definitiva scelta dalla titolare (stile "metallo" blu, proporzioni da bestseller); cartella con tutte le immagini generate e ricerca di mercato sugli stili | output/2026-12-18-libro-1-cozy-fantasy/copertina/ |
