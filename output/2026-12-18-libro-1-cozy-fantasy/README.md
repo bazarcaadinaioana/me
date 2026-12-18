@@ -11,8 +11,9 @@
 | **Romanzo completo: 20 capitoli + epilogo, ~57.000 parole** | ✅ in `capitoli/` |
 | **Manoscritto unico + file per KDP** | ✅ in `kdp/`: `manoscritto.md`, `Lemons-and-Loose-Threads.epub` (ebook), `Lemons-and-Loose-Threads.docx` (Word, per il cartaceo o la revisione) |
 | Descrizione per Amazon | ✅ bozza qui sotto (da far rifinire a Benji) |
-| Copertina (Bianca) | ⏳ |
-| Rilettura in inglese madrelingua | ⏳ consigliata prima di pubblicare |
+| Copertina (Bianca) | 🟡 illustrazione scelta (la bottega tra i limoni, con Rosa, Mattia, il Lare e Mimmo); **3 versioni del titolo con font fantasy** in `copertina/` (`copertina-font-1-Cinzel.jpg`, `-2-Berkshire.jpg`, `-3-Macondo.jpg`, confronto in `confronto-font.jpg`). Manca la scelta finale. Font con licenza libera (OFL), utilizzabili anche per la vendita, in `copertina/font/`. |
+| Revisione completa (Luna) | ✅ fatta il 18/12: tutti i 20 capitoli riletti e corretti (vedi "Revisione del 18 dicembre") |
+| Rilettura di un lettore madrelingua | ⏳ consigliata prima di pubblicare |
 | Pubblicazione su KDP | ⏳ la fa la titolare |
 
 ---
@@ -50,7 +51,7 @@ Ci sono anche **Mattia, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 | **Rosa Benedetti** (48) | Protagonista. Italo-americana di Boston, sarta bravissima che nessuno ha mai notato. Ironica, sottovaluta se stessa, cucina male, parla un italiano "da nonna" pieno di parole antiche. Il suo arco: da invisibile a necessaria. |
 | **Il Lare** | Spirito domestico alto come una bottiglia di vino, con una toga sbiadita e una barba di lana. Brontolone, teatrale, parla come un senatore romano, adora le olive taggiasche. Ha 1.900 anni e lo dice spesso. |
 | **Mattia Ferrando** (52) | Coltivatore di limoni, vedovo da 4 anni. Burbero, gentile con gli animali, porta sempre la giacca di lino strappata della moglie. Amore lento e adulto. |
-| **Angela Parodi** (60) | Fornaia, migliore amica della nonna, sa tutto di tutti. Diventa la migliore amica di Rosa. Comica e saggia. |
+| **Angela Parodi** (74) | Fornaia, migliore amica della nonna, sa tutto di tutti. Diventa la migliore amica di Rosa. Comica e saggia. |
 | **Don Aurelio** (75) | Il parroco, appassionato di gialli e di briscola. Sa della magia e non lo dice. |
 | **Chiara** (16) | Nipote di Angela; vuole fare la stilista, diventa l'apprendista di Rosa. |
 | **Leonardo Sacchi** (40) | Il costruttore milanese che vuole fare l'hotel. Elegante, non cattivo, solo cieco a ciò che non ha prezzo. Nel finale si "ricuce" anche lui. |
@@ -153,6 +154,21 @@ Regole di Amazon: nel sottotitolo **niente** "bestseller", "gratis" o nomi di al
 
 
 ---
+
+## Revisione del 18 dicembre (Luna)
+Rilettura completa in inglese, capitolo per capitolo, con attenzione a date, età e coerenza. Cosa è stato corretto:
+- **Ciruzzo → Mimmo** ovunque, compreso un "CIRUZZO!" in maiuscolo nel cap. 11 e la nota dell'autrice; una volta che ha un nome, Mimmo è "he" e non più "it".
+- **Il notaio** era chiamato "Avvocato": in Italia è un *notaio*. Ora è "Notaio Rinaldi".
+- **Età di Angela:** 74 anni (non 60), perché è amica della nonna da 60 anni e lo scialle è del 1961.
+- **Calendario:** la prima Comunione è domenica 28 giugno (era scritto 29); la Comunione è "tra tre settimane" quando arriva la giacchina; le date di luglio sono rese coerenti; la tempesta è la notte tra il 29 e il 30 luglio; in agosto le scuole sono chiuse (tolto "dopo la scuola").
+- **Famiglia:** il padre di Rosa è partito da solo per Boston a 19 anni (non "ha portato la famiglia"); la nonna ha nutrito il Lare per 80 anni (non 81); la cantina allagata con i quaderni di Rosa è del 1995 (quando aveva 16-17 anni, non 15).
+- **Don Aurelio** non poteva aver battezzato Mattia (allora era ancora seminarista): ora gli ha dato la prima Comunione, l'ha sposato e ha seppellito la moglie. Nel 1971 aveva 20 anni.
+- **Mattia:** porta i limoni alla bottega ogni martedì anche dopo la morte della nonna; la nonna gli chiedeva di ricucire la manica prima sul muretto e poi in bottega, quando le gambe non reggevano più le scale.
+- **Il segreto di Pina** (cap. 9): ora è chiaro che la nonna l'aveva scoperto guardando Pina a una festa, e il ricordo "va" a Beppe.
+- **La nonna non poteva sapere di Mimmo** (è arrivato dopo la sua morte): nella 3ª lettera ora parla di "qualche piccolo folletto, che in questa casa prima o poi arriva sempre".
+- **Il matrimonio di Ornella e Silvio** era un sabato ma il testo diceva "era una domenica": corretto. "51 anni esatti" → "quasi esatti".
+- Piccole cose: l'eredità della casa di Angela e Luisa (la focacceria nasce nel 1971), il fuso orario di Denver, i 12 bambini della Comunione (non 30 in un paese così piccolo), il mercato del sabato, Mirko e il debito con Franco.
+- Controllo ortografico automatico su tutto il testo: nessun errore.
 
 ## Cosa è cambiato rispetto alla scaletta (scrivendo)
 - **Mimmo, il Monaciello napoletano** (cap. 11) è diventato un personaggio fisso: un folletto solitario arrivato in una valigia, che nasconde le forbici e alla fine aiuta. Insieme al Lare fanno la coppia comica.
