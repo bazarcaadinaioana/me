@@ -11,7 +11,7 @@
 | **Romanzo completo: 20 capitoli + epilogo, ~57.000 parole** | ✅ in `capitoli/` |
 | **Manoscritto unico + file per KDP** | ✅ in `kdp/`: `manoscritto.md`, `Lemons-and-Loose-Threads.epub` (ebook), `Lemons-and-Loose-Threads.docx` (Word, per il cartaceo o la revisione) |
 | Descrizione per Amazon | ✅ bozza qui sotto (da far rifinire a Benji) |
-| Copertina (Bianca) | ✅ **Scelta della titolare: proposta C "emblema verde salvia", corretta.** `copertina/COPERTINA-DEFINITIVA-2048x3072.jpg` (formato 2:3, perfetto anche per il cartaceo 6×9) e `copertina/COPERTINA-KINDLE-1600x2400.jpg` da caricare su KDP. Ricerca in `copertina/ricerca/`; le versioni scartate sono in `copertina/scartate/` |
+| Copertina (Bianca) | ✅ **Nuova copertina rifatta da zero (18/12):** illustrazione dipinta a forma organica con filo d'oro (bottega con sola porta verde e vetrina di rocchetti, niente insegna né manichino), cornice di limoni, rosmarino, olivo e bouganville; titolo grande in Cinzel Decorative con oro in rilievo; autrice in Cormorant SC oro; serie in basso. `copertina/COPERTINA-DEFINITIVA-2048x3072.jpg` e `copertina/COPERTINA-KINDLE-1600x2400.jpg` (da caricare su KDP). Sorgenti in `copertina/nuova-v2/`, versioni scartate in `copertina/scartate/` |
 | Revisione completa (Luna) | ✅ fatta il 18/12: tutti i 20 capitoli riletti e corretti (vedi "Revisione del 18 dicembre") |
 | Rilettura di un lettore madrelingua | ⏳ consigliata prima di pubblicare |
 | Pubblicazione su KDP | ⏳ la fa la titolare |
