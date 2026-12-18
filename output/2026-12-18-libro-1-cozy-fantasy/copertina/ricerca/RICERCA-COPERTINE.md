@@ -52,3 +52,24 @@ Le altre usano font gratuiti con licenza OFL (Cinzel Decorative, Great Vibes, Al
 
 **Vince la 8.** È l'unica con il titolo grande e centrale come i bestseller, si stacca dal "muro" di copertine scure e mostra subito l'Italia, che è il nostro punto di forza.
 Il suo unico limite è che è meno "magica" delle altre. Si risolve aggiungendo il filo d'oro e i brillantini intorno al titolo.
+
+---
+
+# Seconda ricerca e tre proposte finali generate con OpenAI (Tia e Bianca)
+
+## Cosa abbiamo verificato in più
+- **Il genere vuole "80% familiare, 20% unico".** Copertine illustrate a mano, colori pastello caldi, oggetti e luoghi al posto dei personaggi, titolo grande disegnato a mano con grazie decorative, elementi botanici. Fonti: Reedsy e Troubador sulle tendenze 2025–2026. Secondo i test A/B di Reedsy del 2025, le copertine rifatte da professionisti ricevono in media il 53% di clic in più.
+- **Le serie "midlife" più vendute** (Jen Lassalle, *Midlife at the Magnolia*; Linzi Day, *Midlife Recorder*) usano cornici botaniche e titoli dorati, senza personaggi.
+- **Nessun cozy fantasy con ambientazione italiana, limoni e bottega magica domina le classifiche.** L'Italia è il nostro 20% "unico" e deve vedersi bene in copertina.
+- **Cosa la titolare ha chiesto finora:** niente personaggi, niente albero di limoni, niente sfondi e cornici che sembrano finti, un'atmosfera magica, un titolo grande e oro.
+
+## Le tre proposte (`tre-proposte-finali/`)
+| | A – Acquerello Liguria | B – Notte di San Lorenzo | C – Emblema verde salvia |
+|---|---|---|---|
+| Stile | acquerello vero su carta, molto spazio bianco | gouache, cielo blu notte con stelle cadenti "cucite" da fili d'oro | fondo pieno verde salvia, corona botanica, il paese dentro il filo d'oro |
+| Si nota tra i bestseller | ★★★ (l'unica chiara) | ★★ | ★★ |
+| Titolo leggibile in miniatura | ★★ (oro su fondo chiaro: meno contrasto) | ★★★ | ★★★ |
+| Dice subito "cozy fantasy" | ★★ | ★★★ | ★★★ |
+| Racconta la storia (Italia, sartoria, magia) | ★★★ | ★★★ (San Lorenzo è il climax del libro) | ★★★ |
+
+Il test in miniatura, con le nostre tre proposte in mezzo ai bestseller, è in `test-tre-proposte-finali.jpg`.
