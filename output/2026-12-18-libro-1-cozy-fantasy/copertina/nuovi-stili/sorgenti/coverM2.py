@@ -69,13 +69,14 @@ def fancy(mask,y):
     return y+mask.size[1]
 CREAM=(250,238,206)
 TOPGAP=int(sys.argv[6]) if len(sys.argv)>6 else 120
-m_=text_mask('A COZY MIDLIFE FANTASY',font('CinzelVar.ttf',40,600),tracking=12); y=place(cv,m_,W/2,105,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))+TOPGAP
+m_=text_mask('THE MENDING SHOP OF CASTELLARE  ·  BOOK ONE',font('CinzelVar.ttf',30,650),tracking=5); y=place(cv,m_,W/2,62,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))-36
+m_=text_mask('A COZY MIDLIFE FANTASY',font('CinzelVar.ttf',40,600),tracking=12); y=place(cv,m_,W/2,y,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))+TOPGAP
 y=fancy(fitmask('LEMONS',TITLE,540,1420,10),y)-130
 y=fancy(text_mask('&',font(TITLE,270)),y)-118
 y=fancy(fitmask('LOOSE',TITLE,500,1280,8),y)-130
 y=fancy(fitmask('THREADS',TITLE,500,1460,8),y)-10
 y=y+30
-m_=text_mask('THE MENDING SHOP OF CASTELLARE  ·  BOOK ONE',font('CinzelVar.ttf',26,650),tracking=3); y=place(cv,m_,W/2,y,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))
+pass
 print(name,'series bottom',y,'spool top',SPOOLTOP,'frame bottom',OY+int(SPLIT*SC*VS),'BY',BY)
 m_=text_mask('DIANA MORETTI',font('CormorantSC-SemiBold.ttf',138),tracking=28); yb=place(cv,m_,W/2,2770,foil(m_),shadow=(0,0,12,210),sblur=6,soff=(0,5),glow=((255,200,110),18,0.35)); print('author bottom',yb)
 cv.convert('RGB').save(name,quality=95)
