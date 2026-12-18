@@ -3236,7 +3236,7 @@ Rosa didn't move. She didn't breathe.
 
 Rosa opened her mouth. Closed it again.
 
-She hadn't. She hadn't even thought about it. It was still sitting in her email, a confirmation number and a flight time—Genova to Frankfurt to Boston, departing 06:45—like a stone at the bottom of a well.
+She hadn't. She hadn't even thought about it. It was still sitting in her email, a confirmation number and a flight time—Genova to Frankfurt to Boston, departing 6:45 a.m.—like a stone at the bottom of a well.
 
 Mattia saw her face, and nodded, as though she'd confirmed something.
 
@@ -3586,7 +3586,7 @@ On the other end of the line, in Denver, her daughter let out a long, shaky brea
 
 She didn't sleep. There didn't seem much point.
 
-At six o'clock, as the sun came up over the hill and the swallows started screaming over the roofs, she sat down at the cutting table in her honey-colored jacket and opened her laptop and found the email with the confirmation number. Genova to Frankfurt to Boston. Departing 06:45, the fourteenth of August.
+At six o'clock, as the sun came up over the hill and the swallows started screaming over the roofs, she sat down at the cutting table in her honey-colored jacket and opened her laptop and found the email with the confirmation number. Genova to Frankfurt to Boston. Departing 6:45 a.m., the fourteenth of August.
 
 She clicked *Cancel*.
 
