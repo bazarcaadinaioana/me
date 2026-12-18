@@ -73,3 +73,30 @@ Il suo unico limite è che è meno "magica" delle altre. Si risolve aggiungendo 
 | Racconta la storia (Italia, sartoria, magia) | ★★★ | ★★★ (San Lorenzo è il climax del libro) | ★★★ |
 
 Il test in miniatura, con le nostre tre proposte in mezzo ai bestseller, è in `test-tre-proposte-finali.jpg`.
+
+---
+
+# Stile illustrato o stile metallo? (Tia e Bianca, 18 dicembre, sera)
+
+## Cosa abbiamo fatto
+- **Prova tra i bestseller:** le due proposte nuove sono state messe in mezzo alle copertine cozy fantasy più vendute, alla grandezza della ricerca Amazon. Il risultato è in `test-stili-nuovi-tra-i-bestseller.jpg`; la stessa prova a colori e in bianco e nero è in `test-stili-nuovi-colore-e-bn.jpg`.
+- **Prova sul telefono:** le due copertine alla misura di una miniatura su smartphone, in `test-stili-nuovi-miniatura-telefono.jpg`.
+- **Ricerca sulle tendenze 2026:** sui due stili precisi non esistono dati di vendita pubblici. I blog di settore, quasi tutti di studi grafici, quindi da prendere come opinioni, dicono tre cose:
+  - nei generi cozy vince l'illustrazione originale;
+  - il vettoriale piatto sta perdendo terreno a favore di uno stile più dipinto a mano;
+  - l'oro e il metallo restano forti nel fantasy.
+- **Il pubblico "midlife":** lo stile metallo è quello di *Magical Midlife Madness* di K.F. Breene, la serie di riferimento del filone midlife, cioè proprio delle nostre lettrici.
+
+## Risultati
+| | Illustrato (finestra di San Lorenzo) | Metallo (rocchetto d'argento) |
+|---|---|---|
+| Titolo leggibile in miniatura | ★★ (occupa circa il 30% della copertina) | ★★★ (circa il 45%, come i bestseller) |
+| Si nota tra i bestseller | ★★ (è una scena, diversa dalle altre, ma scura come molte) | ★★★ (l'unico fondo chiaro di tutta la pagina) |
+| Dice subito "cozy fantasy" | ★★ | ★★★ (stessa famiglia "ornamentale + titolo enorme" dei più venduti) |
+| Dice "Italia / mare / storia" | ★★★ (paese, mare, San Lorenzo, limoni, sartoria) | ★★ (limoni e sartoria, ma niente mare né paese) |
+| Contrasto in bianco e nero | ★★ | ★★★ |
+| Pubblico "midlife" | ★★ | ★★★ (è il linguaggio visivo della serie midlife più famosa) |
+
+**Vince lo stile metallo** per i clic. Il titolo si legge meglio, è la copertina che si stacca di più dalle altre ed è subito riconoscibile come cozy fantasy dalle lettrici del filone midlife.
+Il suo punto debole è che non mostra l'Italia. Si può correggere aggiungendo un piccolo elemento ligure, per esempio il campanile a righe o un ramo di bouganville in metallo, oppure lasciando che sia il sottotitolo su Amazon a dirlo.
+Lo stile illustrato racconta meglio la storia. È ottimo come immagine per i social e per la pubblicità, ma in miniatura vende meno bene.
