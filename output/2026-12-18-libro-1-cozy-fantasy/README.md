@@ -99,7 +99,7 @@ Ci sono anche **Mattia, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 2. **Rilettura di una persona madrelingua inglese (consigliata).** Una persona che legge cozy fantasy e segnala ciò che suona "finto" vale più di tutto il resto. Anche una sola beta-lettrice va bene.
 3. **Cosa ti serve:**
    - **account KDP** con dati fiscali (modulo W-8BEN per l'Italia, così le tasse USA scendono allo 0%)
-   - **nome d'autrice**: **Diana Marchetti** ✅
+   - **nome d'autrice**: **Diana Moretti** ✅
 4. **Pubblichi tu**, non le agenti: noi prepariamo i file, tu carichi e approvi.
 
 ---
@@ -130,7 +130,7 @@ Il titolo da solo (*Lemons & Loose Threads*) è bello e riconoscibile, ma **non 
 | Titolo | Lemons & Loose Threads |
 | Sottotitolo | A Cozy Midlife Fantasy in an Italian Seaside Village |
 | Serie | The Mending Shop of Castellare — Book 1 |
-| Autrice | Diana Marchetti |
+| Autrice | Diana Moretti |
 
 **Le 7 parole chiave nascoste di KDP** (non ripetono quelle già nel titolo):
 1. slice of life fantasy found family
