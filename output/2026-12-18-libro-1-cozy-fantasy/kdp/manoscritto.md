@@ -9,11 +9,12 @@ rights: "© 2026 Diana Moretti. All rights reserved."
 # Copyright {.unnumbered .unlisted}
 
 *Lemons & Loose Threads*
+
 The Mending Shop of Castellare, Book One
 
 Copyright © 2026 Diana Moretti. All rights reserved.
 
-This is a work of fiction. Names, characters, places and events are products of the author's imagination or are used fictitiously. Castellare is an imaginary village; any resemblance to actual persons, living or dead, is entirely coincidental.
+This is a work of fiction. Names, characters, places, and events are products of the author's imagination or are used fictitiously. Castellare is a fictional village; any resemblance to actual persons, living or dead, is entirely coincidental.
 
 No part of this book may be reproduced in any form without written permission from the author, except for brief quotations in reviews.
 
