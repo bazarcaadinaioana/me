@@ -136,12 +136,12 @@ Il titolo da solo (*Lemons & Loose Threads*) è bello e riconoscibile, ma **non 
 | Autrice | Diana Moretti |
 
 **Le 7 parole chiave nascoste di KDP** (non ripetono quelle già nel titolo):
-1. slice of life fantasy found family
-2. magical shop fantasy book series
+1. slice of life found family magical realism
+2. magic shop book series for women
 3. second chance romance over 40 slow burn
 4. women's fiction Italy Liguria travel
 5. Roman mythology household spirit folklore
-6. small town fantasy no spice low stakes
+6. small town low stakes clean no spice
 7. sewing tailor seamstress heroine
 
 **Categorie da chiedere a KDP:**
@@ -208,19 +208,19 @@ Rilettura completa in inglese, capitolo per capitolo, con attenzione a date, et�
 ## Descrizione per Amazon (bozza, in inglese)
 > **She spent nineteen years as "the lady in the back." One summer in Italy, the whole town learns her name.**
 >
-> At forty-eight, newly divorced seamstress Rosa Benedetti is very good at being invisible. Then a call from Italy changes everything: her grandmother has left her a tiny tailor's shop in Castellare, a sun-washed village of lemon terraces and painted houses on the Ligurian coast.
+> At forty-eight, newly divorced Boston seamstress Rosa Benedetti is very good at being invisible. Then a call from Italy changes everything: her grandmother has left her a tiny tailor's shop in Castellare, a sun-washed village of lemon terraces and painted houses on the Ligurian coast.
 >
 > Rosa plans to sign the papers, sell to the charming developer from Milan, and fly home in two weeks. But the shop has other ideas.
 >
-> There's a silver spool whose thread never runs out—and whatever it mends in a garment, it can mend in the person who wears it. There's a grumpy, olive-obsessed household spirit who has guarded the hearth since Roman times and is fading fast. There's a baker who knows everything, a priest who can't keep a secret, a lonely sprite who hides the scissors, and a widowed lemon grower who refuses to let anyone touch his torn jacket.
+> There's a silver spool whose thread never runs out—and whatever it mends in a garment, it can mend in the person who wears it. There's a grumpy, olive-obsessed household spirit—a Roman Lar—who has guarded the hearth for nineteen centuries and is fading fast. There's a baker who knows everything, a priest who can't keep a secret, a lonely sprite who hides the scissors, and a widowed lemon grower who refuses to let anyone touch his torn jacket.
 >
-> And there's a deadline: if the shop isn't mending again by the Night of the Falling Stars, the little Lar will be gone forever.
+> And there's a deadline: if the shop isn't mending again by the Night of the Falling Stars, the Lar will be gone forever.
 >
 > **Perfect for readers who love:**
 > ✂️ a heroine over 40 finding herself again
-> 🍋 an authentic Italian seaside setting, food and folklore
+> 🍋 an authentic Italian seaside setting, food, and folklore
 > 🏺 a grumpy magical companion with a heart of gold
-> 💛 found family, small-town warmth and a slow-burn, second-chance romance
+> 💛 found family, small-town warmth, and a slow-burn, second-chance romance
 > 🌟 low stakes, no violence, all heart
 >
 > *Lemons & Loose Threads* is the first book in **The Mending Shop of Castellare**, a cozy fantasy series. Grab a cup of coffee (it's behind the buttons) and come in.
