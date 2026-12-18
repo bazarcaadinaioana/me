@@ -11,7 +11,7 @@
 | **Romanzo completo: 20 capitoli + epilogo, ~57.000 parole** | ✅ in `capitoli/` |
 | **Manoscritto unico + file per KDP** | ✅ in `kdp/`: `manoscritto.md`, `Lemons-and-Loose-Threads.epub` (ebook), `Lemons-and-Loose-Threads.docx` (Word, per il cartaceo o la revisione) |
 | Descrizione per Amazon | ✅ bozza qui sotto (da far rifinire a Benji) |
-| Copertina (Bianca) | 🟡 3 nuove proposte **senza personaggi**, nello stile ornamentale dei bestseller (vedi `copertina/ricerca/RICERCA-COPERTINE.md`): `proposta-1-cornice-blu.jpg`, `proposta-2-arco-salvia.jpg`, `proposta-3-titolo-disegnato.jpg`. Manca la scelta della titolare. Le versioni scartate sono in `copertina/scartate/` e `copertina/vecchia/` |
+| Copertina (Bianca) | ✅ **Scelta della titolare: proposta C "emblema verde salvia", corretta.** `copertina/COPERTINA-DEFINITIVA-2048x3072.jpg` (formato 2:3, perfetto anche per il cartaceo 6×9) e `copertina/COPERTINA-KINDLE-1600x2400.jpg` da caricare su KDP. Ricerca in `copertina/ricerca/`; le versioni scartate sono in `copertina/scartate/` |
 | Revisione completa (Luna) | ✅ fatta il 18/12: tutti i 20 capitoli riletti e corretti (vedi "Revisione del 18 dicembre") |
 | Rilettura di un lettore madrelingua | ⏳ consigliata prima di pubblicare |
 | Pubblicazione su KDP | ⏳ la fa la titolare |
