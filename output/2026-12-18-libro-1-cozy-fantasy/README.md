@@ -1,4 +1,4 @@
-# Libro 1 — *Lemons & Loose Threads*
+# Libro 1 — *Lemons & Loose Threads: A Cozy Midlife Fantasy in an Italian Seaside Village*
 **Serie:** *The Mending Shop of Castellare* · **Genere:** Cozy Midlife Fantasy · **Mercato:** Amazon.com (Kindle + cartaceo) · **Lingua del libro:** inglese
 
 > Nasce dall'analisi di mercato in `output/2026-12-18-analisi-mercato-kdp/`: protagonista adulta + Italia vera + magia gentile. Nelle classifiche Cozy Fantasy di Amazon.com nessun libro mette insieme queste cose.
@@ -20,7 +20,7 @@
 Arrivata lì, scopre che la nonna non riparava solo i vestiti. Con il filo del suo vecchio rocchetto, ogni capo rammendato **"ricuce" qualcosa nella vita di chi lo indossa**: il coraggio, un ricordo perduto, un'amicizia rotta.
 Nella bottega vive il **Lare**, un piccolo spirito domestico della tradizione romana. È burbero e ghiotto di olive, e per tutta la vita ha protetto le donne della famiglia. Adesso sta svanendo, perché da troppo tempo nessuno ricuce più niente.
 Rosa ha tempo fino alla **Notte di San Lorenzo** (10 agosto, la notte delle stelle cadenti) per riaprire la bottega e riaccendere la magia. Intanto un costruttore gentile ma insistente vuole comprare l'edificio per farne un hotel.
-Ci sono anche **Matteo, 52 anni**, coltivatore di limoni vedovo e scontroso, che non permette a nessuno di toccargli la giacca strappata, e un paese intero di vicine curiose.
+Ci sono anche **Mattia, 52 anni**, coltivatore di limoni vedovo e scontroso, che non permette a nessuno di toccargli la giacca strappata, e un paese intero di vicine curiose.
 **Niente cattivi epici, niente sangue.** Solo piccole riparazioni, cibo, amicizie e un amore lento.
 
 **Tono:** caldo, ironico, sensoriale, come una vacanza in Liguria con un pizzico di magia.
@@ -32,7 +32,7 @@ Ci sono anche **Matteo, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 ### Il luogo: Castellare (inventato)
 - Paese ligure a picco sul mare, tra le Cinque Terre e Portofino, ma più piccolo e sconosciuto.
 - Case color pesca, salvia e ocra; vicoli chiamati **"carruggi"**; scalinate; un porticciolo; un treno che passa in galleria sopra la spiaggia.
-- Terrazze di limoni e ulivi; la focacceria di **Gianna**; il bar della piazza; la chiesa di San Lorenzo.
+- Terrazze di limoni e ulivi; la focacceria di **Angela**; il bar della piazza; la chiesa di San Lorenzo.
 - Usiamo dettagli veri della Liguria (focaccia, pesto al mortaio, farinata, i muretti a secco, il vento di tramontana, la processione del santo patrono) perché le lettrici americane amano l'autenticità.
 
 ### Le regole della magia (semplici e coerenti)
@@ -47,45 +47,45 @@ Ci sono anche **Matteo, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 |---|---|
 | **Rosa Benedetti** (48) | Protagonista. Italo-americana di Boston, sarta bravissima che nessuno ha mai notato. Ironica, sottovaluta se stessa, cucina male, parla un italiano "da nonna" pieno di parole antiche. Il suo arco: da invisibile a necessaria. |
 | **Il Lare** | Spirito domestico alto come una bottiglia di vino, con una toga sbiadita e una barba di lana. Brontolone, teatrale, parla come un senatore romano, adora le olive taggiasche. Ha 1.900 anni e lo dice spesso. |
-| **Matteo Ferrando** (52) | Coltivatore di limoni, vedovo da 4 anni. Burbero, gentile con gli animali, porta sempre la giacca di lino strappata della moglie. Amore lento e adulto. |
-| **Gianna Parodi** (60) | Fornaia, migliore amica della nonna, sa tutto di tutti. Diventa la migliore amica di Rosa. Comica e saggia. |
+| **Mattia Ferrando** (52) | Coltivatore di limoni, vedovo da 4 anni. Burbero, gentile con gli animali, porta sempre la giacca di lino strappata della moglie. Amore lento e adulto. |
+| **Angela Parodi** (60) | Fornaia, migliore amica della nonna, sa tutto di tutti. Diventa la migliore amica di Rosa. Comica e saggia. |
 | **Don Aurelio** (75) | Il parroco, appassionato di gialli e di briscola. Sa della magia e non lo dice. |
-| **Chiara** (16) | Nipote di Gianna; vuole fare la stilista, diventa l'apprendista di Rosa. |
+| **Chiara** (16) | Nipote di Angela; vuole fare la stilista, diventa l'apprendista di Rosa. |
 | **Leonardo Sacchi** (40) | Il costruttore milanese che vuole fare l'hotel. Elegante, non cattivo, solo cieco a ciò che non ha prezzo. Nel finale si "ricuce" anche lui. |
 | **Nonna Assunta** | Morta a 94 anni. Presente con lettere nascoste nelle tasche dei vestiti. |
 
 ### Le 7 riparazioni del libro 1 (ogni capo = una storia)
-1. Lo scialle di Gianna → ricuce un'amicizia rotta da 30 anni con la sorella.
+1. Lo scialle di Angela → ricuce un'amicizia rotta da 30 anni con la sorella.
 2. La giacca da comunione di un bambino timido → il coraggio.
 3. Il grembiule del pescatore Beppe → un ricordo perduto (la ricetta della moglie).
 4. L'abito da sposa mai usato di Ornella, 70 anni → il permesso di essere felice.
 5. Il vestito di Chiara → la fiducia nel proprio talento.
 6. La giacca di Leonardo → si ricorda perché amava le case vecchie.
-7. La giacca di lino di Matteo → il permesso di andare avanti (finale).
+7. La giacca di lino di Mattia → il permesso di andare avanti (finale).
 
 ---
 
 ## Scaletta — 20 capitoli (~2.700 parole l'uno, ~55.000 parole in tutto)
 1. **Boston.** Rosa nel retro della lavanderia, il divorzio, la lettera del notaio italiano: ha ereditato la "Sartoria Benedetti". Decide di partire.
-2. **Castellare.** Arrivo in treno, la salita, Gianna con la focaccia; la bottega polverosa; il primo incontro con il Lare, che la scambia per una ladra.
-3. **Il rocchetto.** Il Lare spiega (male) la magia; prima lettera della nonna in una tasca; Rosa non ci crede. Incontra Matteo, che le dice di vendere.
-4. **Lo scialle di Gianna.** Prima riparazione per caso; il giorno dopo Gianna e la sorella si riparlano. Rosa inizia a crederci.
+2. **Castellare.** Arrivo in treno, la salita, Angela con la focaccia; la bottega polverosa; il primo incontro con il Lare, che la scambia per una ladra.
+3. **Il rocchetto.** Il Lare spiega (male) la magia; prima lettera della nonna in una tasca; Rosa non ci crede. Incontra Mattia, che le dice di vendere.
+4. **Lo scialle di Angela.** Prima riparazione per caso; il giorno dopo Angela e la sorella si riparlano. Rosa inizia a crederci.
 5. **Leonardo.** Arriva il costruttore con un'offerta enorme. Rosa vacilla: i soldi le farebbero comodo. Il Lare è sempre più trasparente.
 6. **La giacca della comunione.** Il bambino timido; riparare costa fatica; Rosa sviene leggermente. Regola: niente magia gratis.
 7. **Il mercato del sabato.** Chiara chiede di diventare apprendista. Prima cena di Rosa al bar della piazza; il paese inizia ad accettarla.
-8. **Le terrazze dei limoni.** Rosa porta l'orlo di una tenda a Matteo e vede la giacca strappata. Lui si chiude. Prima scintilla.
+8. **Le terrazze dei limoni.** Rosa porta l'orlo di una tenda a Mattia e vede la giacca strappata. Lui si chiude. Prima scintilla.
 9. **Il grembiule di Beppe.** La ricetta perduta della moglie del pescatore: la cena di paese con i "pansoti" ritrovati.
 10. **Il segreto della nonna.** Seconda lettera: perché la nonna non è mai andata in America, e un amore perduto.
 11. **Il Monaciello.** Un folletto dispettoso disfa le cuciture di notte. Comico; il Lare e il Monaciello si odiano da secoli.
 12. **L'abito di Ornella.** Settant'anni e un matrimonio mai fatto. Il paese organizza una festa a sorpresa.
-13. **Temporale.** Una mareggiata allaga la bottega; Matteo arriva ad aiutare; notte a salvare stoffe; quasi bacio.
+13. **Temporale.** Una mareggiata allaga la bottega; Mattia arriva ad aiutare; notte a salvare stoffe; quasi bacio.
 14. **Il dubbio.** I danni costano troppo; Leonardo rilancia; Rosa firma quasi. Il Lare è quasi sparito.
 15. **Il vestito di Chiara.** Rosa insegna a Chiara; capisce che la magia non è nel filo ma nella cura. Il Lare torna un po' più visibile.
 16. **La giacca di Leonardo.** Rosa ripara la sua giacca; lui si ricorda la casa di sua nonna a Milano demolita. Ritira l'offerta… quasi.
-17. **La lite.** Matteo scopre che Rosa pensava di vendere e si sente tradito; Rosa scopre il passato di Matteo con la nonna (era lei che gli aveva cucito la giacca per il matrimonio).
+17. **La lite.** Mattia scopre che Rosa pensava di vendere e si sente tradito; Rosa scopre il passato di Mattia con la nonna (era lei che gli aveva cucito la giacca per il matrimonio).
 18. **La terza lettera.** La nonna aveva previsto tutto: "Ricuci prima te stessa". Rosa ripara il proprio vecchio cappotto di Boston.
 19. **San Lorenzo.** La festa, le stelle cadenti, il paese che aiuta a riaprire la bottega; Leonardo investe nel restauro invece di comprare.
-20. **La giacca di Matteo.** Lui gliela porta da solo. Rosa la ripara. Primo bacio sotto le stelle. Il Lare chiede olive. Gancio per il libro 2 (arriva l'autunno… e un ospite misterioso: la Befana?).
+20. **La giacca di Mattia.** Lui gliela porta da solo. Rosa la ripara. Primo bacio sotto le stelle. Il Lare chiede olive. Gancio per il libro 2 (arriva l'autunno… e un ospite misterioso: la Befana?).
 
 ---
 
@@ -99,7 +99,7 @@ Ci sono anche **Matteo, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 2. **Rilettura di una persona madrelingua inglese (consigliata).** Una persona che legge cozy fantasy e segnala ciò che suona "finto" vale più di tutto il resto. Anche una sola beta-lettrice va bene.
 3. **Cosa ti serve:**
    - **account KDP** con dati fiscali (modulo W-8BEN per l'Italia, così le tasse USA scendono allo 0%)
-   - **nome d'autrice**: propongo *Rosalia Marchetti*, oppure scegline uno tu
+   - **nome d'autrice**: **Diana Marchetti** ✅
 4. **Pubblichi tu**, non le agenti: noi prepariamo i file, tu carichi e approvi.
 
 ---
@@ -109,7 +109,42 @@ Ci sono anche **Matteo, 52 anni**, coltivatore di limoni vedovo e scontroso, che
 
 ## Riassunto in italiano dei capitoli scritti (per decidere se la voce ti piace)
 - **Cap. 1 – "L'orlo delle cose".** Boston, maggio. Rosa nel retro della lavanderia di Mr. Kwan: "la signora del retro" da 19 anni. Telefonata del notaio: ha ereditato la sartoria. La figlia la spinge a partire; Mr. Kwan le rivela che una sposa ha pianto per l'abito perfetto e voleva ringraziarla. In aereo rilegge l'ultima lettera della nonna ("Sii gentile con chi risponde. E porta le forbici buone"). Ultima riga: nella bottega qualcosa di molto antico apre un occhio e dice in latino: *"Finalmente."*
-- **Cap. 2 – "Focaccia e scasso".** Il treno che sbuca sul mare, i carruggi, le vicine alle finestre ("è l'americana!"). Gianna e la focaccia che la fa piangere. La bottega: i cassettini con la scrittura della nonna, il muro di fili colorati, la nicchia con olive secche. Rosa prende il rocchetto d'argento, caldo come una mano, e il Lare la aggredisce credendola una ladra… armato di un'oliva.
-- **Cap. 3 – "Il rocchetto dei Benedetti".** Il Lare spiega la magia: un capo si strappa dove la persona si è già strappata; ricucirlo con cura può ricucire anche lei, se lo vuole; costa fatica a chi cuce. Il Lare sta svanendo perché da marzo nessuno ricuce più. Arriva Matteo con i limoni e la manica strappata: le dice di vendere e tornare in America. Rosa prende l'ago: *"Cosa c'è da ricucire?"* — e la lampada della nicchia si riaccende.
+- **Cap. 2 – "Focaccia e scasso".** Il treno che sbuca sul mare, i carruggi, le vicine alle finestre ("è l'americana!"). Angela e la focaccia che la fa piangere. La bottega: i cassettini con la scrittura della nonna, il muro di fili colorati, la nicchia con olive secche. Rosa prende il rocchetto d'argento, caldo come una mano, e il Lare la aggredisce credendola una ladra… armato di un'oliva.
+- **Cap. 3 – "Il rocchetto dei Benedetti".** Il Lare spiega la magia: un capo si strappa dove la persona si è già strappata; ricucirlo con cura può ricucire anche lei, se lo vuole; costa fatica a chi cuce. Il Lare sta svanendo perché da marzo nessuno ricuce più. Arriva Mattia con i limoni e la manica strappata: le dice di vendere e tornare in America. Rosa prende l'ago: *"Cosa c'è da ricucire?"* — e la lampada della nicchia si riaccende.
 
 **Lunghezza:** i capitoli 1–3 sono circa 7.000 parole. Il libro completo sarà di circa 55.000–60.000 parole, la lunghezza tipica dei cozy fantasy in classifica.
+
+---
+
+## Titolo e parole chiave (rivisti con i dati delle classifiche)
+**Cosa si vede nei 60 cozy fantasy più venduti su Amazon.com:**
+- 30 su 60 usano un **sottotitolo che dice il genere**, del tipo ": A Cozy … Fantasy".
+- 22 hanno "Cozy" nel titolo e 20 hanno "Book 1" nella serie.
+- Le parole più usate sono quelle dei luoghi (Shop, Inn, Diner, Bakery) e "Slice-of-Life".
+
+Il titolo da solo (*Lemons & Loose Threads*) è bello e riconoscibile, ma **non contiene parole che le lettrici cercano**. Per questo aggiungiamo un sottotitolo.
+
+**Come compilare i campi su KDP:**
+| Campo KDP | Contenuto |
+|---|---|
+| Titolo | Lemons & Loose Threads |
+| Sottotitolo | A Cozy Midlife Fantasy in an Italian Seaside Village |
+| Serie | The Mending Shop of Castellare — Book 1 |
+| Autrice | Diana Marchetti |
+
+**Le 7 parole chiave nascoste di KDP** (non ripetono quelle già nel titolo):
+1. slice of life fantasy found family
+2. magical shop fantasy book series
+3. second chance romance over 40 slow burn
+4. women's fiction Italy Liguria travel
+5. Roman mythology household spirit folklore
+6. small town fantasy no spice low stakes
+7. sewing tailor seamstress heroine
+
+**Categorie da chiedere a KDP:**
+- Kindle Store › Fantasy › **Cozy**
+- Fantasy › Humorous
+- Women's Fiction › Friendship / Sisters
+- Fantasy › Myths & Legends
+
+Regole di Amazon: nel sottotitolo **niente** "bestseller", "gratis" o nomi di altri autori. Solo parole che descrivono davvero il libro, ed è il nostro caso.
