@@ -11,7 +11,7 @@ bg=bg+g[...,None]*0.3
 cv=Image.fromarray(bg.clip(0,255).astype(np.uint8)).convert('RGBA')
 SC=float(sys.argv[4]) if len(sys.argv)>4 else 0.88
 a0=Image.open('M1_s.png').convert('RGBA'); r=a0.resize((int(W*SC),int(H*SC)),Image.LANCZOS)
-art=Image.new('RGBA',(W,H),(0,0,0,0)); OY=H-r.size[1]-int(40*SC); art.alpha_composite(r,((W-r.size[0])//2,OY))
+art=Image.new('RGBA',(W,H),(0,0,0,0)); OY=2735-int(2990*SC); art.alpha_composite(r,((W-r.size[0])//2,OY))
 # warm glow behind ornaments for magic
 gl=art.split()[3].filter(ImageFilter.GaussianBlur(30)); c=Image.new('RGBA',(W,H),(255,206,120,0)); c.putalpha(gl.point(lambda v:int(v*0.35))); cv.alpha_composite(c)
 sh=art.split()[3].filter(ImageFilter.GaussianBlur(10)); s=Image.new('RGBA',(W,H),(0,0,10,0)); s.putalpha(sh.point(lambda v:int(v*0.55))); cv.alpha_composite(s,(8,14))
@@ -31,12 +31,12 @@ while pts<70:
     x=rng.uniform(150,W-150); y=rng.uniform(250,2900)
     if alpha[int(y),int(x)]>10: continue
     if 480<x<1570 and 250<y<1650 and rng.random()<0.7: continue
-    if 400<x<1650 and (TB-60<y<TB+260 or y<260): continue
+    if 400<x<1650 and (TB-60<y<TB+200 or y<230 or y>2720): continue
     r=float(rng.choice([2,2,3,3,4,6,9])); star(cv,x,y,r,rng.uniform(0.6,1)); pts+=1
 for _ in range(260):
     x=rng.uniform(120,W-120); y=rng.uniform(200,2950)
     if alpha[int(y),int(x)]>10: continue
-    if 400<x<1650 and (TB-60<y<TB+260 or y<260): continue
+    if 400<x<1650 and (TB-60<y<TB+200 or y<230 or y>2720): continue
     rr=rng.uniform(1,2.6); dd=ImageDraw.Draw(cv); dd.ellipse((x-rr,y-rr,x+rr,y+rr),fill=(255,230,170,int(rng.uniform(90,220))))
 TITLE='CinzelDecorative-Bold.ttf'
 IVORY=[(0,(255,252,240)),(0.45,(252,240,214)),(0.75,(240,220,176)),(1,(226,198,146))]
@@ -52,12 +52,14 @@ def fancy(mask,y):
     cv.alpha_composite(foil(mask,IVORY),(x,y))
     return y+mask.size[1]
 CREAM=(250,238,206)
-m_=text_mask('DIANA MORETTI',font('CormorantSC-SemiBold.ttf',112),tracking=22); y=place(cv,m_,W/2,88,foil(m_),shadow=(0,0,12,200),sblur=6,soff=(0,5))+55
+TOPGAP=int(sys.argv[6]) if len(sys.argv)>6 else 120
+m_=text_mask('A COZY MIDLIFE FANTASY',font('CinzelVar.ttf',40,600),tracking=12); y=place(cv,m_,W/2,105,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))+TOPGAP
 y=fancy(fitmask('LEMONS',TITLE,540,1420,10),y)-130
 y=fancy(text_mask('&',font(TITLE,270)),y)-118
 y=fancy(fitmask('LOOSE',TITLE,500,1280,8),y)-130
 y=fancy(fitmask('THREADS',TITLE,500,1460,8),y)-10
-m_=text_mask('A COZY MIDLIFE FANTASY',font('CinzelVar.ttf',40,600),tracking=10); y=place(cv,m_,W/2,y+115,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))-40
+y=y+30
 m_=text_mask('THE MENDING SHOP OF CASTELLARE  ·  BOOK ONE',font('CinzelVar.ttf',26,650),tracking=3); y=place(cv,m_,W/2,y,CREAM,shadow=(0,0,12,200),sblur=4,soff=(0,3))
 print(name,'series bottom',y,'spool top',OY+int(1829*SC))
+m_=text_mask('DIANA MORETTI',font('CormorantSC-SemiBold.ttf',138),tracking=28); yb=place(cv,m_,W/2,2770,foil(m_),shadow=(0,0,12,210),sblur=6,soff=(0,5),glow=((255,200,110),18,0.35)); print('author bottom',yb)
 cv.convert('RGB').save(name,quality=95)
