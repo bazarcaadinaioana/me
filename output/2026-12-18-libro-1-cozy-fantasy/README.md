@@ -224,3 +224,19 @@ Rilettura completa in inglese, capitolo per capitolo, con attenzione a date, et�
 > 🌟 low stakes, no violence, all heart
 >
 > *Lemons & Loose Threads* is the first book in **The Mending Shop of Castellare**, a cozy fantasy series. Grab a cup of coffee (it's behind the buttons) and come in.
+
+## Terza revisione (Luna, 18 dicembre)
+90 correzioni mirate: 49 nei capitoli 1–10 e 41 nei capitoli 11–20 più l'epilogo. I dettagli sono in `revisione-3-cap01-10.md` e `revisione-3-cap11-20.md`.
+Le correzioni principali:
+- la vendita del 1971 ora è un *preliminare* sciolto con la caparra raddoppiata (prima era un rogito "strappato", impossibile per la legge italiana);
+- tolti un funerale di domenica e una messa in latino negli anni '90;
+- l'età del Lare è sempre 19 secoli;
+- sistemati il biglietto aereo, i limoni del martedì e altri dettagli di continuità.
+
+Manoscritto, EPUB e DOCX sono stati rigenerati.
+
+## Copertine "da professionista" (proposte 8–10)
+Le illustrazioni sono generate senza testo. Titolo, autrice, sottotitolo e serie sono impaginati a mano con caratteri veri (Cinzel Decorative e Cinzel) ed effetto oro, con `make.py` e `comp.py`.
+- 8 acquerello;
+- 9 carruggio di sera;
+- 10 ornamentale verde petrolio.
