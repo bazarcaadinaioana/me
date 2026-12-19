@@ -59,13 +59,13 @@ cv.alpha_composite(spr,(X_SP0,0))
 # ---------- BACK ----------
 CREAM=(246,236,212); GOLDT=(236,200,120)
 L=round((B+0.62)*DPI); R=round((B+TW-0.62)*DPI); BW=R-L
-art=Image.open('R2.png').convert('RGBA')
+art=Image.open('R3.png').convert('RGBA')
 head=art.crop((0,0,2048,640))
 import numpy as _np
 _h=_np.array(head).astype(float); _f=_np.ones(640); _f[500:]=_np.linspace(1,0,140)
 _h[...,3]*=_f[:,None]; head=Image.fromarray(_h.astype('uint8')); hs=(B+TW-0.25)*DPI/2048
 head=head.resize((round(2048*hs),round(640*hs)),Image.LANCZOS)
-cv.alpha_composite(head,(round((B+TW)*DPI/2-head.size[0]/2),round((B+0.12)*DPI)))
+pass  # no corner art on back (clean)
 def wrap_lines(words,font,maxw):
     lines=[];cur=[]
     for w in words:
@@ -95,7 +95,7 @@ def shadowed(fn):
 body=F('EBGaramond.ttf',47); body.set_variation_by_axes([450])
 ital=F('EBGaramond-Italic.ttf',60); ital.set_variation_by_axes([500])
 ital_b=F('EBGaramond-Italic.ttf',47); ital_b.set_variation_by_axes([500])
-y=round((B+2.08)*DPI)
+y=round((B+1.25)*DPI)
 y=para('For nineteen years, she’s been “the lady in the back.” This summer, a whole town is about to learn her name.',y,ital,GOLDT,74,align='center',maxw=BW-80,x0=L+40)
 y+=40
 P=['At forty-eight, newly divorced Boston seamstress Rosa Benedetti is very good at being invisible. Then a call from Italy changes everything: her grandmother has left her a tiny tailor’s shop in Castellare, a sun-washed village of lemon terraces and painted houses on the Ligurian coast.',

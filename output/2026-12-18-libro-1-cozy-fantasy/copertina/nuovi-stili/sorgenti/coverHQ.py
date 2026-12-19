@@ -26,13 +26,13 @@ bgA=bgA+g[...,None]*0.22
 cv=Image.new('RGBA',(W,H),(0,0,0,0)) if FGONLY else Image.fromarray(bgA.clip(0,255).astype(np.uint8)).convert('RGBA')
 # ---- art
 SC=0.95; OY=k(40)
-a0=Image.open(sys.argv[5] if len(sys.argv)>5 else 'R2.png').convert('RGBA')
+a0=Image.open(sys.argv[5] if len(sys.argv)>5 else 'R3.png').convert('RGBA')
 r=a0.resize((int(W*SC),int(H*SC)),Image.LANCZOS)
 rgb=r.convert('RGB').filter(ImageFilter.UnsharpMask(radius=2.2,percent=70,threshold=2)); rgb.putalpha(r.split()[3]); r=rgb
 art=Image.new('RGBA',(W,H),(0,0,0,0)); art.alpha_composite(r,((W-r.size[0])//2,OY))
 al=art.split()[3]; _al=np.asarray(al)>30
 ARTBOT=int(np.where(_al.any(1))[0].max())
-gl=al.filter(ImageFilter.GaussianBlur(k(30))); c=Image.new('RGBA',(W,H),GLOWC+(0,)); c.putalpha(gl.point(lambda v:int(v*0.33))); cv.alpha_composite(c)
+gl=al.filter(ImageFilter.GaussianBlur(k(30))); c=Image.new('RGBA',(W,H),GLOWC+(0,)); c.putalpha(gl.point(lambda v:int(v*0.14))); cv.alpha_composite(c)
 sh=al.filter(ImageFilter.GaussianBlur(k(10))); s_=Image.new('RGBA',(W,H),(0,0,10,0)); s_.putalpha(sh.point(lambda v:int(v*0.55))); cv.alpha_composite(s_,(k(8),k(14)))
 cv.alpha_composite(art)
 # ---- sparkles (white)
@@ -91,23 +91,25 @@ def soft(mask,blur,color,op,off=(0,0)):
     P=int(blur*3)+abs(off[1])+4
     pm=Image.new('L',(mask.size[0]+2*P,mask.size[1]+2*P),0); pm.paste(mask,(P,P))
     g=pm.filter(ImageFilter.GaussianBlur(blur)); L=Image.new('RGBA',pm.size,color+(0,)); L.putalpha(g.point(lambda v:int(v*op))); return L,P
-IVORY=[(0,(255,253,245)),(0.4,(253,244,222)),(0.72,(244,226,186)),(1,(230,204,152))]
-GOLD=[(0,(255,236,170)),(0.28,(232,190,96)),(0.5,(176,124,44)),(0.68,(236,196,108)),(1,(156,104,36))]
+IVORY=[(0,(255,255,250)),(0.38,(255,248,230)),(0.7,(246,228,190)),(1,(226,196,140))]
+GOLD=[(0,(255,240,180)),(0.25,(240,200,105)),(0.5,(170,116,36)),(0.7,(244,204,112)),(1,(150,96,28))]
 FTITLE='CinzelDecorative-Bold.ttf'
+TM=[]
 def title_line(text,size,maxw,tr,y):
     while True:
         f=font(FTITLE,size); rim=max(3,int(size*0.018)); 
-        face,gold,dark=masks(text,f,k(tr),[0,k(rim),k(rim)+max(2,S)])
+        face,gold,dark=masks(text,f,k(tr),[0,k(rim),k(rim)+2*S])
         if face.getbbox()[2]-face.getbbox()[0]<=k(maxw): break
         size-=4
     x=(W-face.size[0])//2
-    L,P=soft(dark,k(30),(255,200,110),0.50); cv.alpha_composite(L,(x-P,y-P))              # warm glow
+    L,P=soft(dark,k(24),(255,205,120),0.26); cv.alpha_composite(L,(x-P,y-P))              # warm glow
+    TM.append((x,y,np.asarray(dark)>40))
     L,P=soft(dark,k(10),(0,0,14),0.75,(0,k(9))); cv.alpha_composite(L,(x-P,y-P+k(9)))      # drop shadow
-    darkL=Image.new('RGBA',dark.size,(58,34,8,0)); darkL.putalpha(dark); cv.alpha_composite(darkL,(x,y))  # hairline
-    cv.alpha_composite(gradfill(gold,GOLD,bevel=k(2.2),bev_amt=1.0,tex=0.03),(x,y))       # gold rim
+    darkL=Image.new('RGBA',dark.size,(36,20,4,0)); darkL.putalpha(dark); cv.alpha_composite(darkL,(x,y))  # hairline
+    cv.alpha_composite(gradfill(gold,GOLD,bevel=k(1.6),bev_amt=1.1,tex=0.0),(x,y))       # gold rim
     # thin inner shadow line where face meets rim
     inner=face.filter(ImageFilter.MinFilter(3)); edge=Image.fromarray((np.asarray(face,np.float32)-np.asarray(inner,np.float32)).clip(0,255).astype(np.uint8))
-    cv.alpha_composite(gradfill(face,IVORY,bevel=k(3.5),bev_amt=0.8,tex=0.012),(x,y))
+    cv.alpha_composite(gradfill(face,IVORY,bevel=k(3),bev_amt=1.05,tex=0.0),(x,y))
     eL=Image.new('RGBA',face.size,(120,84,30,0)); eL.putalpha(edge.point(lambda v:int(v*0.35))); cv.alpha_composite(eL,(x,y))
     return y+face.size[1]
 def small_line(text,fn,size,wght,tr,y,col):
@@ -118,10 +120,21 @@ def small_line(text,fn,size,wght,tr,y,col):
 CREAM=(252,242,214)
 y=small_line('THE MENDING SHOP OF CASTELLARE  ·  BOOK ONE','CinzelVar.ttf',30,650,5,k(62)-k(60)+k(40),CREAM)-k(36)-k(80)+k(40)
 y=small_line('A COZY MIDLIFE FANTASY','CinzelVar.ttf',40,600,12,y,CREAM)+k(230)-k(80)
-y=title_line('LEMONS',540,1420,10,y)-k(150)
-y=title_line('&',270,999,0,y)-k(140)
-y=title_line('LOOSE',500,1280,8,y)-k(150)
-y=title_line('THREADS',500,1460,8,y)
+import os as _o
+G=[int(v) for v in _o.environ.get('GAPS','150,140,150').split(',')]
+MW=[int(v) for v in _o.environ.get('MAXW','1420,1280,1460').split(',')]
+y+=k(int(_o.environ.get('TOPADJ','0')))
+y=title_line('LEMONS',540,MW[0],10,y)-k(G[0])
+y=title_line('&',int(_o.environ.get('AMP','270')),999,0,y)-k(G[1])
+y=title_line('LOOSE',500,MW[1],8,y)-k(G[2])
+y=title_line('THREADS',500,MW[2],8,y)
+# overlap checks
+full=[]
+for (x0,y0,m) in TM:
+    Z=np.zeros((H,W),bool); h_,w_=m.shape; Z[y0:y0+h_,x0:x0+w_]=m[:H-y0,:W-x0] if y0+h_>H else m; full.append(Z)
+artm=np.asarray(al)>30
+print('overlap art', [int((Z&artm).sum()) for Z in full])
+print('overlap lines', [int((full[i]&full[i+1]).sum()) for i in range(3)])
 print('title bottom',y/S,'art bottom',ARTBOT/S)
 # author
 f=font('CormorantSC-SemiBold.ttf',138); face,rimm=masks('DIANA MORETTI',f,k(28),[0,max(2,S)])
