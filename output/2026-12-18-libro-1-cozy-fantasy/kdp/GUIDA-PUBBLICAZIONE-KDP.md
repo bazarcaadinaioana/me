@@ -38,7 +38,7 @@ Clicca **+ Create** e poi **Kindle eBook**. Le schermate sono tre.
 | Publishing rights | *I own the copyright and I hold the necessary publishing rights* |
 | Primary audience | nessun contenuto sessualmente esplicito; età: lascia vuoto (è per adulti) |
 | Keywords (7 caselle) | slice of life found family feel good fantasy · paranormal women's fiction midlife heroine · second chance romance over 40 slow burn · women's fiction Italy Liguria travel · Roman mythology household spirit folklore · small town low stakes clean no spice · sewing tailor seamstress heroine |
-| Categories | Fantasy › Cozy; Fantasy › Humorous; Women's Fiction › Friendship |
+| Categories (3) | **Choose categories** → cerca "cozy", "humorous", "women's fiction": 1) Fantasy › Cozy · 2) Fantasy › Humorous · 3) Women's Fiction › Friendship (o Contemporary Women). **Non** scegliere Mystery › Cozy (non c'è un delitto) né Romance. Stesse categorie anche per il cartaceo. |
 | Pre-order | facoltativo: se vuoi far partire le prenotazioni prima dell'uscita |
 
 ### 1b. Kindle eBook Content
