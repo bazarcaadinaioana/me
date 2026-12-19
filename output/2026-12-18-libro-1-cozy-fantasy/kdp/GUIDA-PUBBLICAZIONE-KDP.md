@@ -7,11 +7,11 @@
 |---|---|
 | Ebook: testo | `kdp/Lemons-and-Loose-Threads.epub` |
 | Ebook: copertina | `copertina/COPERTINA-DEFINITIVA-2560x3840.jpg` (alta definizione) |
-| Cartaceo: interno (6×9 pollici, carta crema) | `kdp/Lemons-and-Loose-Threads-INTERNO-6x9.pdf` (182 pagine) |
+| Cartaceo: interno (6×9 pollici, carta crema) | `kdp/Lemons-and-Loose-Threads-INTERNO-6x9.pdf` (184 pagine) |
 | Cartaceo: copertina completa (retro + dorso + fronte) | `kdp/Lemons-and-Loose-Threads-COPERTINA-CARTACEO.pdf` |
 | Descrizione per Amazon | sezione "Descrizione per Amazon" nel `README.md` del libro |
 
-> ⚠️ La copertina del cartaceo è calcolata per **182 pagine su carta crema** (dorso 0,455 pollici, cioè 1,16 cm). Se cambi qualcosa nel testo, il numero di pagine cambia: chiedici di rigenerare interno e copertina insieme.
+> ⚠️ La copertina del cartaceo è calcolata per **184 pagine su carta crema** (dorso 0,46 pollici, cioè 1,17 cm). Se cambi qualcosa nel testo, il numero di pagine cambia: chiedici di rigenerare interno e copertina insieme.
 
 ---
 
@@ -37,7 +37,7 @@ Clicca **+ Create** e poi **Kindle eBook**. Le schermate sono tre.
 | Description | incolla la "Descrizione per Amazon" dal README del libro (testo inglese) |
 | Publishing rights | *I own the copyright and I hold the necessary publishing rights* |
 | Primary audience | nessun contenuto sessualmente esplicito; età: lascia vuoto (è per adulti) |
-| Keywords (7 caselle) | slice of life found family magical realism · magic shop book series for women · second chance romance over 40 slow burn · women's fiction Italy Liguria travel · Roman mythology household spirit folklore · small town low stakes clean no spice · sewing tailor seamstress heroine |
+| Keywords (7 caselle) | slice of life found family feel good fantasy · paranormal women's fiction midlife heroine · second chance romance over 40 slow burn · women's fiction Italy Liguria travel · Roman mythology household spirit folklore · small town low stakes clean no spice · sewing tailor seamstress heroine |
 | Categories | Fantasy › Cozy; Fantasy › Humorous; Women's Fiction › Friendship |
 | Pre-order | facoltativo: se vuoi far partire le prenotazioni prima dell'uscita |
 
