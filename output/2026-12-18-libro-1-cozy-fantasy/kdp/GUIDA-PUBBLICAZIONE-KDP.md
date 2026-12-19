@@ -7,11 +7,11 @@
 |---|---|
 | Ebook: testo | `kdp/Lemons-and-Loose-Threads.epub` |
 | Ebook: copertina | `copertina/COPERTINA-DEFINITIVA-2560x3840.jpg` (alta definizione) |
-| Cartaceo: interno (6×9 pollici, carta crema) | `kdp/Lemons-and-Loose-Threads-INTERNO-6x9.pdf` (184 pagine) |
+| Cartaceo: interno (6×9 pollici, carta crema) | `kdp/Lemons-and-Loose-Threads-INTERNO-6x9.pdf` (188 pagine) |
 | Cartaceo: copertina completa (retro + dorso + fronte) | `kdp/Lemons-and-Loose-Threads-COPERTINA-CARTACEO.pdf` |
 | Descrizione per Amazon | sezione "Descrizione per Amazon" nel `README.md` del libro |
 
-> ⚠️ La copertina del cartaceo è calcolata per **184 pagine su carta crema** (dorso 0,46 pollici, cioè 1,17 cm). Se cambi qualcosa nel testo, il numero di pagine cambia: chiedici di rigenerare interno e copertina insieme.
+> ⚠️ La copertina del cartaceo va calcolata per **188 pagine su carta crema** (dorso 0,47 pollici, cioè 1,19 cm). ⚠️ Il file attuale della copertina cartaceo è ancora per 184 pagine: va rifatto prima di caricarlo. Se cambi qualcosa nel testo, il numero di pagine cambia: chiedici di rigenerare interno e copertina insieme.
 
 ---
 
