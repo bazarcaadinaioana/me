@@ -58,7 +58,7 @@ Rosa sat down on the stool she was already sitting on—which is to say, she sat
 
 A pause on the line, the kind that cost money.
 
-"There is the shop," said the notary. "And the two rooms above it. And the contents. Your grandmother has left everything to you, Ms. Benedetti. Only to you. She was very specific." Another pause. "She was very specific about many things."
+"There is the shop," said the notary. "And the two rooms above it. And the contents. Your grandmother has left everything to you, Signora Benedetti. Only to you. She was very specific." Another pause. "She was very specific about many things."
 
 That sounded like Nonna.
 
@@ -178,13 +178,13 @@ The notary's email had given directions with the confidence of a man who had nev
 
 It was not very easy.
 
-Castellare did not have streets so much as a series of strong opinions about where you might be allowed to walk. Narrow alleys—Nonna had described them in a hundred letters, and not one of those letters had done them justice—ran between tall houses so close together that the laundry lines strung between the upper windows nearly touched. The lanes turned into staircases without warning. The staircases turned into tiny squares with a single fig tree and a shrine to the Madonna, and then into more staircases. Her suitcase wheels were useless. She carried the thing, bumping, step by step, sweating through her good blouse, while above her the shutters creaked open one by one, and faces appeared.
+Castellare did not have streets so much as a series of strong opinions about where you might be allowed to walk. Narrow alleys—Nonna had described them in a hundred letters, and not one of those letters had done them justice—ran between tall houses so close together that the laundry hung from the upper windows nearly met in the middle. The lanes turned into staircases without warning. The staircases turned into tiny squares with a single fig tree and a shrine to the Madonna, and then into more staircases. Her suitcase wheels were useless. She carried the thing, bumping, step by step, sweating through her good blouse, while above her the shutters creaked open one by one, and faces appeared.
 
 Old women, mostly. Women in housedresses with their arms folded on the windowsills like they'd been waiting there since 1974. They watched her climb with the frank, unblinking interest of people for whom a stranger with a suitcase was the best thing to happen since the last festival.
 
-"Good morning," Rosa panted, to the third one, in the careful Italian she hadn't used in years.
+"Good afternoon," Rosa panted to the third one, in the careful Italian she hadn't used in years.
 
-"Good morning," the woman said. And then, to the window across the lane, not quietly at all: "It's the American. Assunta's granddaughter."
+"Good afternoon," the woman said. And then, to the window across the lane, not quietly at all: "It is the American. Assunta's granddaughter."
 
 "Ah," said the window across the lane, with deep satisfaction. "She has her grandmother's legs."
 
@@ -470,7 +470,7 @@ He was wearing a linen jacket the color of weathered sand. The right sleeve was 
 
 Rosa's eyes went straight to it. She couldn't help it. Nineteen years.
 
-The man saw her looking. His jaw tightened, and he shifted the crate, so that the torn sleeve was turned away from her.
+The man saw her looking. His jaw tightened, and he shifted the crate so that the torn sleeve was turned away from her.
 
 "You're the granddaughter," he said. Not a question.
 
@@ -498,7 +498,7 @@ Rosa stood in the doorway holding a crate of lemons.
 
 "Who is he?"
 
-"Mattia. The lemon man. His wife died four years ago. Your grandmother made him that jacket, you know. For his wedding." The Lar looked at the empty lane where Mattia had gone. "She asked him a dozen times to let her mend the sleeve. He always said no."
+"Mattia. The lemon man. His wife died four years ago. Your grandmother made him that jacket, you know. For his wedding." The Lar looked at the empty lane where Mattia had gone. "She asked him every week for four years to let her mend the sleeve. He always said no."
 
 Rosa looked down at the lemons. They glowed in the lamplight like small suns.
 
@@ -690,7 +690,7 @@ The next morning, the Lar woke her by dropping a dried olive on her forehead.
 
 She stumbled to the window. She leaned out over the lane, where the morning shadows were still blue and cool, and looked down the steep steps toward the piazza.
 
-Through the gap between the houses she could see the yellow awning of Angela's Focaccia. Two women were sitting at the little metal table outside it. One had a cloud of copper hair held up with a pencil. The other was taller and thinner and white-haired, wearing a sensible cardigan and holding her purse on her lap with both hands as though she expected to be asked to leave.
+Through the gap between the houses she could see the yellow awning of Angela's Focaccia. Two women were sitting at a little metal table outside it. One had a cloud of copper hair held up with a pencil. The other was taller and thinner and white-haired, wearing a sensible cardigan and holding her purse on her lap with both hands as though she expected to be asked to leave.
 
 Between them, on the table, were two cups of coffee and a plate of focaccia.
 
@@ -714,11 +714,11 @@ Rosa pulled her head back in through the window and sat down very suddenly on th
 
 "I mean, it could just be—they could have—it could be a coincidence, Angela could have just called her—"
 
-"Granddaughter," said the Lar. "In one thousand nine hundred and some years, I have learned many things. One is that there is no such thing as a coincidence in this house." He leaned his little shoulder against her arm, very lightly, as if by accident. "Another is that Angela Parodi has not willingly shared focaccia with anyone since the Christian Democrats were in power."
+"Granddaughter," said the Lar. "In one thousand nine hundred and some years, I have learned many things. One is that there is no such thing as a coincidence in this house." He leaned his little shoulder against her arm, very lightly, as if by accident. "Another is that Angela Parodi has not willingly split her own focaccia with anyone since the Christian Democrats were in power."
 
 Rosa started to laugh. Then she started to cry. Then she was doing both at once, sitting on the floor in her nightgown in a strange country with a household god leaning on her elbow, and down in the piazza the bells of San Lorenzo began to ring for the morning, and somewhere a shutter banged open and a woman's voice shouted, delighted and scandalized:
 
-"Holy Mother of God—it's Luisa! Luisa's come back!"
+"Holy Mother of God—it is Luisa! Luisa has come back!"
 
 By lunchtime, the whole of Castellare knew.
 
@@ -728,7 +728,7 @@ By dinnertime, there were three new parcels waiting on the doorstep of Benedetti
 
 ## The Man from Milan
 
-The three parcels on the doorstep turned out to be a pair of men's trousers with a split seat, wrapped in yesterday's Genoa newspaper with a note that said only *Please. Don't say anything to my wife*; a lace tablecloth with a burn in the middle the exact shape of a stovetop coffeepot; and a small boy's jacket of navy wool, the lining torn out at the shoulder, folded so carefully that someone had clearly practiced.
+The three parcels on the doorstep turned out to be a pair of men's trousers with a split seat, wrapped in yesterday's Genoa newspaper with a note that said only *Please. Say nothing to my wife*; a lace tablecloth with a burn in the middle the exact shape of a stovetop coffeepot; and a small boy's jacket of navy wool, the lining torn out at the shoulder, folded so carefully that someone had clearly practiced.
 
 There was no note with the jacket. Only, pinned to the collar with a safety pin, a holy card of Saint Tarcisius, and on the back of the card, in a child's careful pencil, a single word: *Sunday.*
 
@@ -806,7 +806,7 @@ The Lar stopped dead and stared at her as if she had grown a second head.
 
 "Money," said the Lar, with infinite contempt.
 
-"Yes, money. Some of us need it. Some of us didn't get paid in olives for two thousand years." She heard the sharpness in her own voice and winced, but didn't take it back. "I have a daughter with forty thousand dollars of student debt. I have about six hundred dollars in my savings account, and half of that is the plane ticket home. I'm forty-eight years old, I have no pension, I have no house anymore, and the only job I've ever had is in the back of a dry cleaner's where my boss isn't totally sure of my last name. And a nice man in a nice suit just offered me enough money to fix all of that, and you want me to say no because of—" She waved the card at the niche, the lamp, the spool. "*This.*"
+"Yes, money. Some of us need it. Some of us didn't get paid in olives for two thousand years." She heard the sharpness in her own voice and winced, but didn't take it back. "I have a daughter with forty thousand dollars of student debt. I have about six hundred dollars in my savings account, and it has to last me until I fly home. I'm forty-eight years old, I have no pension, I have no house anymore, and the only job I've ever had is in the back of a dry cleaner's where my boss isn't totally sure of my last name. And a nice man in a nice suit just offered me enough money to fix all of that, and you want me to say no because of—" She waved the card at the niche, the lamp, the spool. "*This.*"
 
 The shop was very quiet.
 
@@ -896,7 +896,7 @@ Rosa sat on the bed for a long time after, holding the phone.
 
 Down in the shop, the little clay lamp in the niche burned steady through the night. In the morning, when she came down, she found that someone had left a single Taggiasca olive on the counter beside the navy jacket. A small, polite, slightly crooked offering.
 
-She didn't say anything about it. She just picked up the little navy jacket and a seam ripper, and began, very gently, to take out the ruined lining.
+She didn't say anything about it. She just picked up the little jacket and a seam ripper, and began, very gently, to take out the ruined lining.
 
 Sunday was coming, and it would not wait for either of them.
 
@@ -1176,7 +1176,7 @@ It wasn't planned. She had meant to go home with her olives and her peach and he
 
 His name was Beppe. He was eighty-one years old, and had been a fisherman for sixty of them, and had lost two fingers on his left hand to a winch in 1979, which he showed her immediately and with great pride. Franco, of the trousers, owned the café. The third man, a thin, mournful fellow called Silvio, said almost nothing all evening except to announce, every time someone played a card, "*Disaster.*"
 
-They fed her. Lord, how they fed her. A plate of trofie with pesto, the little twisted pasta glistening green, the sauce made, Franco swore, with a marble mortar and a wooden pestle, never a machine, "or the basil weeps." Then a dish of fried anchovies, crisp and salty, eaten by hand. Then *farinata*, a thin golden chickpea pancake cut into wedges from a huge copper pan, peppery and smoky from the wood oven. A carafe of cold white wine appeared and was refilled without anyone seeming to touch it. People stopped by the table—to greet Beppe, to argue with Franco, to stare at Rosa—and stayed, and pulled up chairs, until there were eleven people at a table for four.
+They fed her. Lord, how they fed her. A plate of *trofie* with pesto, the little twisted pasta glistening green, the sauce made, Franco swore, with a marble mortar and a wooden pestle, never a machine, "or the basil weeps." Then a dish of fried anchovies, crisp and salty, eaten by hand. Then *farinata*, a thin golden chickpea pancake cut into wedges from a huge copper pan, peppery and smoky from the wood oven. A carafe of cold white wine appeared and was refilled without anyone seeming to touch it. People stopped by the table—to greet Beppe, to argue with Franco, to stare at Rosa—and stayed, and pulled up chairs, until there were eleven people at a table for four.
 
 Somebody told the story of the shawl. Somebody else told it differently. Angela, passing on her way home from the bakery, stopped long enough to tell both of them they were wrong, kissed Rosa on the top of the head as if she were a small child, and narrowed her eyes. "*Chiara* says she is going to learn the button drawers."
 
@@ -1238,7 +1238,7 @@ The lamp burned on. It seemed to Rosa, though she was very tired and probably im
 
 As if he'd been fed something better than olives.
 
-Which was just as well. Because the following Tuesday, for the first time in twenty years, Mattia Ferrando didn't bring the lemons.
+The following Tuesday, for the first time in twenty years, Mattia Ferrando didn't bring the lemons.
 
 # Chapter Eight
 
@@ -1436,7 +1436,7 @@ Rosa felt her face go hot.
 
 ## Pina's Apron
 
-Chiara arrived fifteen minutes early for her first lesson on Monday, with her sketchbook, a pencil behind each ear, and a tin of her grandmother's flower-shaped butter cookies as what she called "a bribe for the shop."
+Chiara arrived fifteen minutes early for her first lesson on the Monday after the market, with her sketchbook, a pencil behind each ear, and a tin of her grandmother's flower-shaped butter cookies as what she called "a bribe for the shop."
 
 "The shop does not take bribes," said Rosa.
 
@@ -1486,13 +1486,13 @@ A woman's kitchen apron, the old-fashioned kind that went over the head and tied
 
 Rosa took the apron gently. It was soft as a handkerchief.
 
-"Every Sunday for fifty-four years," said Beppe, "Pina made the pansoti. You know pansoti? Little fat ravioli. With the wild greens inside—you go up the hill in the morning and pick them, borage, chard, the wild herbs, seven, eight kinds. And the sauce. Walnut sauce. In the mortar, with garlic and bread soaked in milk and the olive oil and—" His voice cracked. "And something else. Something she put in. I never asked what. I just ate. Fifty-four years, I sat at that table every Sunday and ate, and I never once asked her what she put in the sauce."
+"Every Sunday for fifty-four years," said Beppe, "Pina made the *pansoti*. You know pansoti? Little fat ravioli. With the wild greens inside—you go up the hill in the morning and pick them, borage, chard, the wild herbs, seven, eight kinds. And the sauce. Walnut sauce. In the mortar, with garlic and bread soaked in milk and the olive oil and—" His voice cracked. "And something else. Something she put in. I never asked what. I just ate. Fifty-four years, I sat at that table every Sunday and ate, and I never once asked her what she put in the sauce."
 
 He looked at his hands. The left one, with its two missing fingers.
 
 "Since she died," he said, "every Sunday I try. I go up the hill, I pick the greens. I make the pasta. I make the sauce. Every Sunday, it is wrong. Not bad. Just—" He shook his head. "Not hers. Something is missing. And I am eighty-one years old and I am starting to forget—" He stopped. Swallowed. "I am starting to forget how it tasted. The kitchen on Sunday. *Her*, in the kitchen on Sunday. You understand? It is going. It is all going."
 
-The shop was very quiet. In the niche, the little lamp had gone still, as though it were listening.
+Nothing in the shop moved. In the niche, the little lamp had gone still, as though it were listening.
 
 "She wore this every Sunday," said Beppe. "The pocket, she tore it on the cupboard. The last Christmas before she died. She said, 'Beppe, I will take it to Assunta.' And then she got sick. And after, I could not—" He stopped. "I kept it in the drawer. And then Assunta was gone too." He looked at Rosa with his small, shrewd, wet eyes. "Angela says you fix things. Not only clothes."
 
@@ -1520,11 +1520,11 @@ She sewed the pocket back on, a stitch at a time. Small stitches, patient ones. 
 
 Walnuts. She had been crushing walnuts.
 
-And Rosa, eleven years old and sulky and homesick, sitting on a stool in the corner, had asked, "What's that?" and her grandmother had said—
+And Rosa, eleven years old and sulky and homesick, sitting on a stool in the corner, had asked Nonna what she was putting in, and her grandmother had said—
 
 The needle stopped.
 
-Rosa sat frozen at the cutting table, with the apron in her lap and the silver thread running from her fingers into the faded cotton, and the memory came up through her like water rising in a well. Clear. Whole. Every detail.
+Rosa sat frozen at the cutting table, with the apron in her lap and the gray-gold thread running from her fingers into the faded cotton, and the memory came up through her like water rising in a well. Clear. Whole. Every detail.
 
 *Nonna, what's that you're putting in?*
 
@@ -1538,7 +1538,7 @@ Nobody was there.
 
 Only the cat, sitting in the doorway in a pool of sunlight, washing one paw.
 
-She looked down again. She had stopped sewing—she was holding the needle in midair, the silver thread pulled taut. She finished the stitch. She tied off the pocket. She sewed on a new tie, in the soft old blue, and knotted it, and cut the thread with Nonna's good scissors, and sat back.
+She looked down again. She had stopped sewing—she was holding the needle in midair, the gray-gold thread pulled taut. She finished the stitch. She tied off the pocket. She sewed on a new tie, in the soft old blue, and knotted it, and cut the thread with Nonna's good scissors, and sat back.
 
 The apron lay in her lap, whole. The pocket sat square and neat against the cornflowers, as if it had never torn at all.
 
@@ -1552,7 +1552,7 @@ But the memory—the memory had gone. The words her grandmother had said next, t
 
 Beppe came for the apron on Saturday morning. He looked at the pocket without speaking. Then he paid her—too much, and refused to take any back—and tucked the apron under his arm, and nodded to her once, curtly, and left.
 
-She didn't see him all day. He wasn't at the market. He wasn't at the card table in the piazza. Franco and Silvio played a sad, desultory two-handed game of cards without him, and Silvio said "*Disaster*" more often than usual, and nobody knew where he'd gone.
+She didn't see him all day. He wasn't at the market. He wasn't at the card table in the piazza. Franco and Silvio played a sad, desultory two-handed game without him, and Silvio said "*Disaster*" more often than usual, and nobody knew where he'd gone.
 
 Then, on Sunday, at about eleven in the morning, the children started running up and down the lanes, knocking on doors.
 
@@ -1604,7 +1604,7 @@ Then he turned and walked back up toward the terraces, the dog padding beside hi
 
 It was Chiara who found it.
 
-They were cleaning the dummy. It was a Thursday at the beginning of July, and the heat had settled over Castellare like a lid on a pot—a heavy, white, shimmering heat that drove the old women in from their windows and the cats into the deepest shadows and turned the sea a flat, dazzling silver. The shop, with its thick stone walls, was the coolest place on the lane. Chiara had started arriving an hour early for her lessons, "for the cool," she said, and Rosa had stopped pretending not to be glad of the company.
+They were cleaning the dummy. It was a Monday in the middle of July, and the heat had settled over Castellare like a lid on a pot—a heavy, white, shimmering heat that drove the old women in from their windows and the cats into the deepest shadows and turned the sea a flat, dazzling silver. The shop, with its thick stone walls, was the coolest place on the lane. Chiara had started arriving an hour early for her lessons, "for the cool," she said, and Rosa had stopped pretending not to be glad of the company.
 
 The dummy in the corner had stood untouched since Rosa arrived. It wore its half-finished jacket like a ghost wears a sheet: a woman's jacket, in a fine wool the color of dark honey, the body roughly assembled and pinned, the sleeves only basted on with long loose stitches of white thread, the collar not yet attached. Rosa had looked at it a hundred times and never touched it. It had felt like reading someone else's diary.
 
@@ -1674,7 +1674,7 @@ Rosa's hands had begun to shake.
 
 *In the morning there was a knock at the door.*
 
-*It was a boy from the seminary in Genoa. Twenty years old, home for the summer, with big ears and a terrible haircut and a bicycle. He had been to the shop as a child—I had made his First Communion suit—and he had heard in the piazza that I was selling. He said, "Signora Benedetti, you can't." I said, "Aurelio, go away, it is done." He said, "Things that are done can be undone. That is the whole point of a church."*
+*It was a boy from the seminary in Genoa. Twenty years old, home for the summer, with big ears and a terrible haircut and a bicycle. He had been to the shop as a child—I had made his First Communion suit—and he had heard in the piazza that I was selling. He said, "Signora Benedetti, you cannot." I said, "Aurelio, go away, it is done." He said, "Things that are done can be undone. That is the whole point of a church."*
 
 Rosa made a sound that was half laugh, half sob.
 
@@ -1740,7 +1740,7 @@ They stayed like that for a while—the woman and the household god—while the 
 
 ---
 
-That evening, she went down past San Lorenzo to the little house tucked against the side of the church, where Don Aurelio lived.
+That evening, she went down to the little house tucked against the side of San Lorenzo, where Don Aurelio lived.
 
 She found him in the walled garden at the back, sitting in a deck chair under a fig tree with his cassock unbuttoned at the collar and his shoes off, a glass of white wine on the ground beside him and a battered paperback detective novel open on his round belly. He looked up as she came through the gate, and his face broke into a smile so wide and so delighted that it rearranged every wrinkle on it.
 
@@ -1816,7 +1816,7 @@ The Lar looked. And his face went through several remarkable changes, one after 
 
 "A little monk," said the Lar.
 
-They were sitting at the cutting table. Rosa had made a second coffee and a slice of toast with Angela's apricot jam, because whatever this was, she suspected she was going to need sugar. The Lar was pacing up and down beside the jam jar with his hands clasped behind his back, like a general about to give a very bad briefing.
+They were sitting at the cutting table. Rosa had made a second coffee and a slice of toast with apricot jam, because whatever this was, she suspected she was going to need sugar. The Lar was pacing up and down beside the jam jar with his hands clasped behind his back, like a general about to give a very bad briefing.
 
 "A *what*?"
 
@@ -1936,9 +1936,9 @@ So in June he had climbed into the suitcase of a family going north for the summ
 
 "I want you to see me." Mimmo wiped his nose on the sleeve of his brown habit. "Like the old tailors. They see me. They yell at me. They say, 'Mimmo, you little demon, where you put my scissors?' Is nice." He looked up at her pleadingly. "You don't see me. You only see the cloth. And *him*." He jerked his chin at the Lar, without looking. "So I unpick. So you see."
 
-The shop was very quiet.
+For a moment, nobody said anything.
 
-Rosa looked at Mimmo. A small, rumpled, homesick creature in a brown habit, three hundred years old and a long way from home, standing on her grandmother's cutting table with his red cap hanging off one ear, having unpicked twelve feet of curtain hems because he was so lonely he couldn't think of anything else to do.
+Rosa looked at Mimmo. A small, rumpled, homesick creature in a brown habit, three hundred years old and a long way from Naples, standing on her grandmother's cutting table with his red cap hanging off one ear, having unpicked twelve feet of curtain hems because he was so lonely he couldn't think of anything else to do.
 
 She knew what that felt like. Not the curtains. The rest of it.
 
@@ -1990,7 +1990,7 @@ In the morning, Franco's curtains were hemmed.
 
 All twelve feet of them, folded neatly on the cutting table, every pin back in the tomato pincushion. The stitches were not Rosa's stitches. They were tiny and very slightly uneven and far too many, as though someone had been so anxious to get it right that they had put in three stitches where one would do.
 
-Beside the curtains, on the cutting table, was a single gold coin. Very old, very worn, stamped with the profile of some long-dead Bourbon king.
+Beside the curtains lay a single gold coin. Very old, very worn, stamped with the profile of some long-dead Bourbon king.
 
 And in the niche, beside the clay lamp, the Lar was sitting with his arms folded and his face like thunder, sharing a saucer of olives with a small brown creature in a bright red cap. They were not talking. They were very carefully not looking at each other.
 
@@ -2016,7 +2016,7 @@ It was *mandarin*—a deeper, more aggressive orange, with undertones of copper 
 
 "I don't really—"
 
-"Angela and Luisa. Nicolò Bertone. Beppe and the *pansoti*." Ornella ticked them off on her fingers. "And Franco's trousers, which is not a miracle, but which his wife still does not know about, which *is*." She set the box down on the cutting table with a thump. "So. Now you will work one for me."
+"Angela and Luisa. Nicolò Bertone. Beppe and the pansoti." Ornella ticked them off on her fingers. "And Franco's trousers, which is not a miracle, but which his wife still does not know about, which *is*." She set the box down on the cutting table with a thump. "So. Now you will work one for me."
 
 From the niche came a soft, delighted gasp. Rosa didn't need to look to know that the Lar had sat up very straight. And from somewhere high up in the wall of thread, a small, squeaky voice whispered, "Ooh, who's *this*?"
 
@@ -2064,7 +2064,7 @@ Rosa nearly dropped the dress.
 
 From the wall of thread came a muffled squeak, as of a little monk falling off a spool.
 
-They were nineteen and twenty-one that year, Ornella said. Silvio was a fisherman's son, quiet and serious and tall, with a beautiful voice he only ever used when he thought nobody was listening—singing to himself on the harbor wall at dawn, mending nets. Ornella was the loudest girl in Castellare. Everybody said it would never last. It lasted three years. And then he asked her to marry him, on the harbor wall, at dawn, and he sang to her, and she said yes before he'd finished the song.
+Silvio was a fisherman's son, Ornella said, quiet and serious and tall, with a beautiful voice he only ever used when he thought nobody was listening—singing to himself on the harbor wall at dawn, mending nets. Ornella was the loudest girl in Castellare. Everybody said it would never last. It lasted three years. And then, when he was nineteen and she was twenty-one, he asked her to marry him, on the harbor wall, at dawn, and he sang to her, and she said yes before he'd finished the song.
 
 The wedding was set for the second Saturday of September. The whole town was coming. Assunta made the dress. Ornella's mother cooked for a week.
 
@@ -2088,7 +2088,7 @@ Rosa looked at the dress in her hands. At the moth holes and the stains and the 
 
 ---
 
-She spent nearly two weeks on it.
+She spent the whole week on it.
 
 She had learned. She took it slowly—a little each day, never more than a few hours, with long walks to the harbor in between. She cleaned the silk first, so gently it was almost not cleaning at all: a soft brush, cool water, a drop of something from a brown bottle in Nonna's drawers, its label written in fading ink: *For silk. Never hot.* The yellow at the neck faded, not gone but softened, to the warm color of cream in a jug.
 
@@ -2098,7 +2098,7 @@ She resewed the side seam with the silver spool.
 
 And the buttons—
 
-The buttons took her a week. She couldn't find silk to match in Nonna's drawers; nothing was quite the right shade of old ivory. In the end, it was Mimmo who solved it. Rosa came down one morning to find a small heap of silk on the cutting table, exactly the right color, cut from somewhere she couldn't identify—and pinned to it, in a tiny, cramped hand, a note: *From the hem. Inside. She will not see. —M.*
+The buttons took her three days. She couldn't find silk to match in Nonna's drawers; nothing was quite the right shade of old ivory. In the end, it was Mimmo who solved it. Rosa came down one morning to find a small heap of silk on the cutting table, exactly the right color, cut from somewhere she couldn't identify—and pinned to it, in a tiny, cramped hand, a note: *From the hem. Inside. She will not see. —M.*
 
 The little monk had taken it from the deep inside hem of the skirt, from the turned-up allowance that Nonna had left extra wide, the way good dressmakers always did, *in case*. In case the bride grew taller. In case she needed more.
 
@@ -2118,7 +2118,7 @@ It was there in the back of everything, like a loose thread you keep catching wi
 
 She thought about it at three in the morning. About Giulia's student loans. About six hundred dollars. About going home to Boston in August to an empty apartment with a pale rectangle on the wall, and Mr. Kwan's nephew sewing zippers in upside down, and the little back room.
 
-She thought about it walking down to the harbor, when the old women in the windows now called out "Good morning, Rosa!" instead of "That's the American." She thought about it at the card table, eating *farinata* with Beppe and Franco and Silvio, while Silvio studied his cards with mournful concentration and said "Disaster" and did not, not once, look toward the bakery where Ornella sat outside every evening with her coffee and her mandarin hair.
+She thought about it walking down to the harbor, when the old women in the windows now called out "Good morning, Rosa!" instead of "That's the American." She thought about it at the card table, eating farinata with Beppe and Franco and Silvio, while Silvio studied his cards with mournful concentration and said "*Disaster*" and did not, not once, look toward the bakery where Ornella sat outside every evening with her coffee and her mandarin hair.
 
 And she thought about it on the lemon terraces, where she had gone up twice more on errands for Angela. Mattia hadn't said much either time. He had shown her where the oldest tree was, a gnarled thing a hundred and twenty years old that still fruited every spring. He had let Bruno lean on her. He had made her coffee in a dented moka pot on a camp stove in the shade of the fig tree, and they had drunk it sitting on Nonna's wall, looking at the sea.
 
@@ -2128,9 +2128,9 @@ And she thought about it on the lemon terraces, where she had gone up twice more
 
 "I talk all day. To customers. To—" She'd stopped herself just short of *a household god*. "To myself."
 
-He had turned his cup slowly in his big hands. "Up here," he'd said at last, "nobody needs me to say anything. The trees don't care. The dog doesn't care." A pause. "You don't seem to care either."
+He had turned his cup slowly in his big hands. "Up here," he'd said at last, "nobody needs me to say anything. The trees don't care. The dog doesn't care." A pause. "You don't seem to mind either."
 
-It was, Rosa decided later, walking down the hill with her arms full of lemons, the nicest thing anyone had said to her in years.
+It was, Rosa decided later, walking down the hill with her arms full of Angela's lemons, the nicest thing anyone had said to her in years.
 
 And when she left, both times, he had given her a lemon.
 
@@ -2258,7 +2258,7 @@ The next morning, on the church steps after Mass, the braid lady from the olive 
 
 The southwester came on the thirtieth of July, eleven days before the night of San Lorenzo.
 
-Beppe had seen it coming two days before anyone else. He'd stood on the harbor wall on Tuesday evening with his hands in his pockets, squinting at the horizon, at a thin dark line where the sea met the sky that looked to Rosa like nothing at all, and said, "It is coming."
+Beppe had seen it coming two days before anyone else. He'd stood on the harbor wall on Tuesday evening with his hands in his pockets, squinting at the horizon, at a thin dark line where the sea met the sky—a line that looked to Rosa like nothing at all—and said, "It is coming."
 
 "What's coming?"
 
@@ -2382,7 +2382,7 @@ He turned his head and looked at her too.
 
 And neither of them moved.
 
-The shop was very quiet. The light coming through the wavy window was gray and soft and growing pinker by the second. Rosa could hear her own heart. She could hear his breathing. She could smell rain, and mud, and wet linen, and underneath it, faintly, lemons.
+The shop had gone hushed. The light coming through the wavy window was gray and soft and growing pinker by the second. Rosa could hear her own heart. She could hear his breathing. She could smell rain, and mud, and wet linen, and underneath it, faintly, lemons.
 
 He lifted one hand. Slowly. As though he wasn't sure he was allowed. And very gently, with one rough fingertip, he moved a wet strand of hair off her cheek and tucked it behind her ear.
 
@@ -2414,7 +2414,7 @@ Nobody said anything.
 
 Then Angela looked at Rosa. At Rosa's face, which was, Rosa could feel, roughly the color of the tomato pincushion.
 
-"*Mm,*" said Angela.
+"Mm," said Angela.
 
 "Don't," said Rosa.
 
@@ -2436,7 +2436,7 @@ And then, under her breath, as she moved on: "Also, when somebody finally gets M
 
 "*Angela!*"
 
-"*Mm,*" said Angela, and kept mopping.
+"Mm," said Angela, and kept mopping.
 
 ---
 
@@ -2604,7 +2604,7 @@ She thought about Giulia's loans, and six hundred dollars, and a pale rectangle 
 
 She thought about a nice man in a nice suit who loved old buildings and would put her grandmother's thread under glass, where it would be perfectly safe and perfectly beautiful forever, and nobody would ever touch it again.
 
-She thought about Nonna, in 1971, sitting at a desk just like this one, in a building probably not far from this one, writing her name. *I have done the sensible thing.*
+She thought about Nonna, in 1971, sitting at a desk just like this one, in a building probably not far from here, writing her name. *I have done the sensible thing.*
 
 The nib touched the paper.
 
@@ -2720,7 +2720,7 @@ At the front of the line, holding a cotton apron in one hand and a bucket of som
 
 "Angela," said Rosa faintly. "What—what is this?"
 
-"This?" Angela looked over her shoulder at the line, as if noticing it for the first time. "This is mending. People have mending. You are a tailor shop. So." She held out the apron. It had a small, neat, perfectly straight cut across the pocket, exactly the length of a bread knife. "I tore it. On the oven."
+"This?" Angela looked over her shoulder at the line, as if noticing it for the first time. "This is mending. People have mending. You are a tailor shop. So." She held out the apron. It had a small, neat, perfectly straight cut across the pocket, exactly the width of a bread knife. "I tore it. On the oven."
 
 "That's a knife cut."
 
@@ -2832,7 +2832,7 @@ Rosa looked at the mountain on the cutting table. She reached into it, and found
 
 "This," said Rosa, and handed it to her. "Slowly. Don't hurry. Think about who it's for."
 
-Chiara threaded the needle with the silver thread. She took a breath. She bent her head over the little yellow cardigan, so that her long dark ponytail fell over one shoulder, and she began to darn the hole.
+Chiara threaded the needle from the silver spool. She took a breath. She bent her head over the little yellow cardigan, so that her long dark ponytail fell over one shoulder, and she began to darn the hole.
 
 She was slow. Clumsy, even, at first; darning was something they hadn't covered yet on Mondays and Thursdays. But Rosa watched her face as she worked, and she saw something come into it—a kind of stillness, a kind of listening. Chiara's lips moved slightly, as though she were talking to someone. Her needle slowed further, and steadied, and her stitches grew smaller and closer and more even, weaving back and forth across the hole, rebuilding the knit one loop at a time.
 
@@ -2852,17 +2852,17 @@ He was staring at Chiara.
 
 His face was the most astonished thing Rosa had ever seen.
 
-"*She can do it,*" he whispered. "*She is not a Benedetti, and she can do it.*"
+"She can do it," he whispered. "She is not a Benedetti, and she can do it."
 
 "Is that—" Rosa said under her breath, not wanting to break Chiara's concentration. "Is that—possible? Has it ever happened before?"
 
-"*I do not know.*" The Lar's voice was hoarse. "*Nineteen centuries, and I never—it was always the women of the house. Always. Mother to daughter. Grandmother to granddaughter.*" He shook his head. "*I always thought that was the rule. That it was in the blood. That it was—*" He stopped.
+"I do not know." The Lar's voice was hoarse. "Nineteen centuries, and I never—it was always the women of the house. Always. Mother to daughter. Grandmother to granddaughter." He shook his head. "I always thought that was the rule. That it was in the blood. That it was—" He stopped.
 
 "What?"
 
 The Lar looked at Rosa then, and his small, ancient eyes were very bright.
 
-"*I thought it was in the blood,*" he said. "*But it was never in the blood, was it? It was in the care. The women of this house cared. Every one of them. And they taught their daughters to care. And I mistook it for blood, for nineteen hundred years, because it always came down the same line.*" He let out a breath. "*Livia would laugh at me. Livia would laugh until she cried.*"
+"I thought it was in the blood," he said. "But it was never in the blood, was it? It was in the care. The women of this house cared. Every one of them. And they taught their daughters to care. And I mistook it for blood, for nineteen hundred years, because it always came down the same line." He let out a breath. "Livia would laugh at me. Livia would laugh until she cried."
 
 At the cutting table, Chiara tied off her last stitch, and snipped the thread, and held up the little yellow cardigan.
 
@@ -2890,7 +2890,7 @@ Taking turns with the spool. Rosa did the hard things—the burst seams, the del
 
 And neither of them fell down. That was the thing Rosa noticed, somewhere around midnight, when she should have been on the floor by then. She was tired—so tired her eyes were burning—but it wasn't the hollowed-out, scooped-clean exhaustion of the Communion jacket. It was the tiredness of a long, good day. Because the cost was being *shared*. Two pairs of hands. Two hearts. Half the weight each.
 
-"*Of course,*" said the Lar, when she whispered this to him at one in the morning. He had climbed down from the niche and was sitting on the cutting table between them, among the spools and scissors and scraps, watching them work with an expression of deep, private contentment. "*Of course it is lighter. Did you think Livia sat alone at her loom? Did you think Assunta mended this whole town by herself?*" He snorted. "*She had Angela's mother. And Angela. And Don Aurelio, threading needles with his big clumsy seminary fingers in 1971. And half the women of Castellare, sitting in the piazza on summer evenings with baskets of buttons in their laps.*" He looked at Rosa sideways. "*You are not your grandmother, granddaughter. You do not have to be. You only have to stop trying to do it all alone.*"
+"Of course," said the Lar, when she whispered this to him at one in the morning. He had climbed down from the niche and was sitting on the cutting table between them, among the spools and scissors and scraps, watching them work with an expression of deep, private contentment. "Of course it is lighter. Did you think Livia sat alone at her loom? Did you think Assunta mended this whole town by herself?" He snorted. "She had Angela's mother. And Angela. And Don Aurelio, threading needles with his big clumsy seminary fingers in 1971. And half the women of Castellare, sitting in the piazza on summer evenings with baskets of buttons in their laps." He looked at Rosa sideways. "You are not your grandmother, granddaughter. You do not have to be. You only have to stop trying to do it all alone."
 
 Rosa looked at Chiara, bent over a fisherman's sweater, mending the cuff with fierce concentration, her ponytail falling over her shoulder.
 
@@ -2912,7 +2912,7 @@ A streak of white light flashed across the sky. Then another. Then a third, long
 
 "The tears of San Lorenzo," Chiara whispered. "They're starting early."
 
-"*The sky is beginning to mend,*" said the Lar softly, in Rosa's ear. "*Three more nights.*"
+"The sky is beginning to mend," said the Lar softly, in Rosa's ear. "Three more nights."
 
 Rosa stood in the middle of the empty piazza with a sixteen-year-old girl beside her and a household god on her shoulder, and looked up at the stars falling over Castellare.
 
@@ -2938,11 +2938,11 @@ Chiara came at eight and didn't leave. Angela came at noon with a tray of sandwi
 
 By two o'clock there were six women sewing at the cutting table and two more on chairs in the doorway, with baskets in their laps. The Lar sat in his niche, solid as a brick, his lamp burning a steady, healthy gold, and watched them all with his chin on his fist and the expression of a man at his favorite opera.
 
-"*This,*" he murmured to Rosa as she passed the niche with an armful of shirts. "*This is how it was. In the old days. Before the machines. Before everybody went to the shopping center in Chiavari and bought everything new.*" He sighed with deep contentment. "*Women in the doorway, sewing and talking. Livia would have loved it.*"
+"This," he murmured to Rosa as she passed the niche with an armful of shirts. "This is how it was. In the old days. Before the machines. Before everybody went to the shopping center in Chiavari and bought everything new." He sighed with deep contentment. "Women in the doorway, sewing and talking. Livia would have loved it."
 
 "Did Livia like gossip?"
 
-"*Granddaughter,*" said the Lar, "*Livia was the worst gossip in the history of the Roman Empire. She once caused a minor scandal in the Senate.*" He paused. "*Well. A senator's wife. Close enough.*"
+"Granddaughter," said the Lar, "Livia was the worst gossip in the history of the Roman Empire. She once caused a minor scandal in the Senate." He paused. "Well. A senator's wife. Close enough."
 
 ---
 
@@ -2962,7 +2962,7 @@ Six women looked up at him with an expression of deep and unanimous suspicion.
 
 Angela looked at the bag. Then at Leonardo. Then at Rosa.
 
-"*Mm,*" she said, and went back to her button.
+"Mm," she said, and went back to her button.
 
 Leonardo came inside. He moved carefully, the way people do in church, stepping around the baskets and the buckets of lime. He stopped beside the wall of thread and stood looking at it, his hands in his pockets.
 
@@ -3012,7 +3012,7 @@ It was a small mending. Barely anything. A straight tear in good linen, the easi
 
 She did it slowly anyway.
 
-She sat on the second stool, facing him, with his wrist resting on her knee. She threaded the needle with silver thread. She began at the bottom of the tear with small, careful stitches, drawing the torn edges back together. And as she worked, she didn't talk. She just let the silence sit there, unhurried, the way she'd been learning to all summer. With Nicolò. With Mattia. The way you let a seam rest after pressing.
+She sat on the second stool, facing him, with his wrist resting on her knee. She threaded the needle from the silver spool. She began at the bottom of the tear with small, careful stitches, drawing the torn edges back together. And as she worked, she didn't talk. She just let the silence sit there, unhurried, the way she'd been learning to all summer. With Nicolò. With Mattia. The way you let a seam rest after pressing.
 
 The women at the cutting table had gone quiet too. Even Tonino, on his stepladder, had stopped singing.
 
@@ -3070,7 +3070,7 @@ He didn't finish. He stood up. He buttoned his cuff with fingers that weren't qu
 
 "About the eleventh?"
 
-"About a lot of things." He picked up the paper bag of *canestrelli* from the counter where he'd left it, looked at it as though he didn't know how it had gotten into his hand, and set it down again. "I'll see you at the festival, Rosa. On the tenth. Midnight."
+"About a lot of things." He picked up the paper bag of canestrelli from the counter where he'd left it, looked at it as though he didn't know how it had gotten into his hand, and set it down again. "I'll see you at the festival, Rosa. On the tenth. Midnight."
 
 "Leonardo—"
 
@@ -3116,25 +3116,25 @@ That evening, when the women had gone home and Tonino had packed up his buckets 
 
 The Lar climbed down from the niche and sat on the table beside her.
 
-"*Well,*" he said.
+"Well," he said.
 
 "Yeah."
 
-"*That was a good mending.*"
+"That was a good mending."
 
 "It was a shirt cuff."
 
-"*It was not a shirt cuff, and you know it.*" He looked at her with his small bright eyes. "*You saw it, did you not? Before you even picked up the needle. You saw where he was torn.*"
+"It was not a shirt cuff, and you know it." He looked at her with his small bright eyes. "You saw it, did you not? Before you even picked up the needle. You saw where he was torn."
 
 Rosa was quiet for a while.
 
 "I've been seeing it all summer," she said finally. "Nicolò. Mattia. Angela's shawl. I thought it was—I don't know. A lucky guess. Being good at my job." She turned the silver spool over in her fingers. "But it's not, is it? It's the thread. It's teaching me to see."
 
-"*No,*" said the Lar gently. "*It is not the thread, granddaughter.*"
+"No," said the Lar gently. "It is not the thread, granddaughter."
 
 She looked at him.
 
-"*You could always see,*" he said. "*For nineteen years, in that little back room in Boston, you saw everyone who brought you their clothes. Every torn pocket. Every split seam. You knew. You always knew.*" He leaned his tiny shoulder against the spool. "*You only thought nobody wanted you to say so.*"
+"You could always see," he said. "For nineteen years, in that little back room in Boston, you saw everyone who brought you their clothes. Every torn pocket. Every split seam. You knew. You always knew." He leaned his tiny shoulder against the spool. "You only thought nobody wanted you to say so."
 
 Rosa sat very still.
 
@@ -3142,13 +3142,13 @@ Outside, a star fell over the harbor—a long white streak across the darkening 
 
 "Two more nights," said Rosa.
 
-"*Two more nights,*" agreed the Lar.
+"Two more nights," agreed the Lar.
 
 "I'm going to see Mattia tomorrow." She hadn't known she was going to say it until she did. "He hasn't been down since the storm. Not once. He even sent Tuesday's lemons down with a boy from the next farm. Angela says he's been on the terraces every day, hasn't come to the bakery, hasn't come to the piazza. I need to—" She stopped. "I don't know what I need to do. But I need to see him. Before the tenth."
 
 The Lar looked at her. Then he looked at the dummy in the corner, with its half-finished honey-colored jacket.
 
-"*Yes,*" he said. "*I think perhaps you do.*"
+"Yes," he said. "I think perhaps you do."
 
 # Chapter Seventeen
 
@@ -3212,7 +3212,7 @@ Rosa's heart dropped.
 
 Rosa didn't move. She didn't breathe.
 
-"And then your grandmother," said Mattia. "Eighty years in that shop. And then one day in February she says *I'm tired, Mattia, I think I'll sit in the window for a while.* And three weeks later Angela comes up the hill crying." He stood up again, abruptly, his hands full of earth, and turned around, and she saw his face, and it wasn't calm anymore. "Everybody leaves. Everybody. They say *I need time* and *I'm tired* and *I'll decide* and then they *go*. And I stay here, and I rebuild the walls, and I graft the trees, and I wait for the next one."
+"And then your grandmother," said Mattia. "Eighty years in that shop. And then one day in February she says *I am tired, Mattia. I think I will sit in the window for a while.* And three weeks later Angela comes up the hill crying." He stood up again, abruptly, his hands full of earth, and turned around, and she saw his face, and it wasn't calm anymore. "Everybody leaves. Everybody. They say *I need time* and *I am tired* and *I'll decide* and then they *go*. And I stay here, and I rebuild the walls, and I graft the trees, and I wait for the next one."
 
 "I haven't gone anywhere," said Rosa.
 
@@ -3346,11 +3346,11 @@ She looked everywhere.
 
 She looked in the button drawers, all of them, every single one, tipping out horn and mother-of-pearl and bone and brass onto the cutting table and sifting through them with her fingers. She looked in the thimble drawer and the hook drawer and the drawer of tissue paper *for beautiful things*. She looked in the pockets of every garment in the shop. She looked under the counter, behind the counter, inside the counter where the wood had rotted and Tonino had pulled out the bottom boards. She looked in the moka pot behind the buttons.
 
-"*Somewhere you look at every day,*" said the Lar, from the niche, for the eleventh time. He was sitting with his chin in his hands, frowning. "*Somewhere you look at every day. What do you look at every day?*"
+"Somewhere you look at every day," said the Lar, from the niche, for the eleventh time. He was sitting with his chin in his hands, frowning. "Somewhere you look at every day. What do you look at every day?"
 
 "Everything! I look at everything in this shop every day!"
 
-"*Not everything. Think.*"
+"Not everything. Think."
 
 Rosa sat down on the stool. It was late afternoon. Chiara had gone home. The women with their baskets had gone home. Tonino and Mirko had left for the evening, and the shop smelled of drying lime, and the light coming through the wavy window was turning gold.
 
@@ -3358,17 +3358,17 @@ Tomorrow was San Lorenzo. Tomorrow at midnight, she had to give Leonardo Sacchi 
 
 And she was sitting on her grandmother's stool with swollen eyes and a heap of upended buttons in front of her, and no idea where to look next.
 
-"*Mimmo,*" said the Lar suddenly, lifting his head. "*Have you seen anything? You are always hiding things in strange places. Have you found anything strange?*"
+"Mimmo," said the Lar suddenly, lifting his head. "Have you seen anything? You are always hiding things in strange places. Have you found anything strange?"
 
 There was a pause. Then a small, squeaky voice from the top of the wall of thread.
 
-"*Strange how?*"
+"Strange how?"
 
-"*A letter. Blue paper. Like the others.*"
+"A letter. Blue paper. Like the others."
 
 Another pause.
 
-"*No letter,*" said Mimmo. "*But—*" He hesitated. "*When I hide the scissors. The good ones. Yesterday. I put them behind the mirror. And there is—*" He stopped. "*There is something already. Behind. I think is just old paper. I don't look.*"
+"No letter," said Mimmo. "But—" He hesitated. "When I hide the scissors. The good ones. Yesterday. I put them behind the mirror. And there is—" He stopped. "There is something already. Behind. I think is just old paper. I don't look."
 
 Rosa stood up so fast the stool fell over.
 
@@ -3376,7 +3376,7 @@ Rosa stood up so fast the stool fell over.
 
 The mirror hung on the back of the shop door.
 
-It was long and narrow, framed in old dark wood, the glass faintly speckled with age at the corners. Rosa had looked into it every single day since she'd arrived. Every morning, to check her hair before she turned the sign to *OPEN*. Every customer—Nicolò in his Communion jacket, Ornella in her ivory silk, a hundred people this summer—had turned to it to see themselves mended. It was the last thing she saw when she left the shop at night and the first thing she saw when she came back.
+It was long and narrow, framed in old dark wood, the glass faintly speckled with age at the corners. Rosa had looked into it every single day since she'd arrived. Every morning, to check her hair before she turned the sign to OPEN. Every customer—Nicolò in his Communion jacket, Ornella in her ivory silk, a hundred people this summer—had turned to it to see themselves mended. It was the last thing she saw when she left the shop at night and the first thing she saw when she came back.
 
 She had never once looked *behind* it.
 
@@ -3452,11 +3452,11 @@ A woman Rosa had never been.
 
 She looked at the honey-colored wool. It was the color of her eyes in the sun, apparently. Nobody had ever told her that.
 
-"*Well?*" said the Lar softly, from the cutting table.
+"Well?" said the Lar softly, from the cutting table.
 
 "I'm going to finish it," said Rosa. "Tonight."
 
-"*Slowly,*" said the Lar.
+"Slowly," said the Lar.
 
 "Slowly," Rosa agreed.
 
@@ -3486,13 +3486,13 @@ She thought about how easy it had been to become invisible. How she had *chosen*
 
 The tear was not in her heart. It wasn't anything so dramatic. It was in the place right between her shoulder blades, where you hunch when you're trying to make yourself small. It had been there since she was sixteen. Since the box went into the basement.
 
-She finished the collar. And then she took out Nonna's long white basting stitches from the sleeves, and set the sleeves properly, with the silver thread—easing the curve of the sleeve cap into the armhole the way she'd shown Chiara at the market, so that the fabric would hang *across*, would move with the body, *like water*. And she finished the buttonholes, by hand, five of them, and sewed on five buttons of dark horn from the drawer marked *horn*. And she pressed every seam. And then it was finished.
+She finished the collar. And then she took out Nonna's long white basting stitches from the sleeves, and set the sleeves properly, with the thread from the silver spool—easing the curve of the sleeve cap into the armhole the way she'd shown Chiara at the market, so that the fabric would hang *across*, would move with the body, *like water*. And she finished the buttonholes, by hand, five of them, and sewed on five buttons of dark horn from the drawer marked *horn*. And she pressed every seam. And then it was finished.
 
 It was nearly two in the morning. Ornella had fallen asleep in the doorway with her head against the frame. Angela and Luisa were dozing against each other under the blue shawl. Chiara was curled up on the floor with her sketchbook open on her chest.
 
 The Lar was awake. He was always awake.
 
-"*Put it on,*" he said softly.
+"Put it on," he said softly.
 
 ---
 
@@ -3598,7 +3598,7 @@ It was going to be a beautiful night for falling stars.
 
 By noon, everyone in Castellare knew that the American was staying.
 
-Rosa had told exactly one person. She had gone down to the bakery at seven in the morning in her honey-colored jacket, and Angela had looked up from the oven, and seen the jacket, and seen Rosa's face, and put down her wooden paddle, and said, "Well?"
+Rosa had told exactly one person in Castellare. She had gone down to the bakery at seven in the morning in Nonna's jacket, and Angela had looked up from the oven, and seen the jacket, and seen Rosa's face, and put down her wooden paddle, and said, "Well?"
 
 "I'm staying," Rosa had said.
 
@@ -3640,17 +3640,17 @@ It was the least sensible thing she had ever done in her life.
 
 She felt wonderful.
 
-"*Well,*" said the Lar from the niche. He was sitting very upright, with his toga carefully re-pinned and his beard combed—*combed*; Rosa had caught him at it that morning with one of the tiny bone-handled combs from the notions drawer—and he was looking at her with an expression she had never seen on his face before. Something almost shy. "*Well, granddaughter. And the eight thousand euros?*"
+"Well," said the Lar from the niche. He was sitting very upright, with his toga carefully re-pinned and his beard combed—*combed*; Rosa had caught him at it that morning with one of the tiny bone-handled combs from the notions drawer—and he was looking at her with an expression she had never seen on his face before. Something almost shy. "Well, granddaughter. And the eight thousand euros?"
 
 "I'll figure it out."
 
-"*How?*"
+"How?"
 
 "I have no idea," said Rosa cheerfully. "I'll mend things. One at a time. Slowly. And if it takes ten years, it takes ten years." She looked at him. "Are you all right with that? Ten years?"
 
 The Lar considered this. Then he looked around the shop—at the new walls, the working lights, the wall of thread, the mending on the table.
 
-"*Granddaughter,*" he said, "*I have been here for one thousand nine hundred and some years. Ten years is a long weekend.*"
+"Granddaughter," he said, "I have been here for one thousand nine hundred and some years. Ten years is a long weekend."
 
 ---
 
@@ -3658,7 +3658,7 @@ The festival began at sunset.
 
 Rosa had heard about the Feast of San Lorenzo all summer, from everyone, in tones ranging from fond to reverent to deeply competitive (there was, it emerged, a long-standing rivalry with the town of Recco over whose fireworks were better, which nobody was willing to discuss calmly). But nothing anyone had told her had prepared her for it.
 
-The piazza was full of light. Strings of bulbs swung between the plane trees and across the facade of San Lorenzo, so that the striped black-and-white stone glowed like the inside of a seashell. The long tables from Beppe's *pansoti* day had come out again, end to end from the church steps to the fountain, covered in white cloths and crowded with food—trays of Angela's focaccia, great copper pans of *farinata*, platters of fried anchovies and stuffed zucchini flowers and slices of savory Easter pie, bowls of peaches and figs and the last of the summer apricots. There was a band on a little wooden stage by the fountain: an accordion, a guitar, a double bass, and an elderly man on clarinet who was, Rosa was told, Silvio's cousin, and who played with his eyes closed and tears running down his face.
+The piazza was full of light. Strings of bulbs swung between the plane trees and across the facade of San Lorenzo, so that the striped black-and-white stone glowed like mother-of-pearl. The long tables from Beppe's pansoti day had come out again, end to end from the church steps to the fountain, covered in white cloths and crowded with food—trays of Angela's focaccia, great copper pans of farinata, platters of fried anchovies and stuffed zucchini flowers and slices of savory Easter pie, bowls of peaches and figs and the last of the summer apricots. There was a band on a little wooden stage by the fountain: an accordion, a guitar, a double bass, and an elderly man on clarinet who was, Rosa was told, Silvio's cousin, and who played with his eyes closed and his cheeks wet.
 
 The whole town was there. Everyone. The old women from the windows, out of their windows for once, in their best black dresses with lace collars. The fishermen in clean shirts. The children, wild with excitement and sugar, running in packs under the tables. Nicolò in his navy Communion jacket. Ornella and Silvio, sitting at the end of the long table in matching shades of pale blue, holding hands under the tablecloth and not caring who saw. Beppe in Pina's cornflower apron, presiding over a vast pot of something that smelled of walnuts and garlic. Angela and Luisa at the bakery end, sharing the blue shawl. Don Aurelio, everywhere at once, pink-cheeked and beaming, a glass of terrible wine in one hand and a plate of anchovies in the other.
 
@@ -3734,13 +3734,13 @@ The band had stopped playing. The lights in the plane trees had been turned off,
 
 Rosa went home.
 
-Not to leave the festival. Just to the door. She stood in the open doorway of Benedetti Tailoring, at the top of Via dei Sarti, with the lane falling away below her toward the dark piazza and the sea, and the warm stone at her back, and the honey-colored jacket on her shoulders.
+Not to leave the festival. Just to the door. She stood in the open doorway of Benedetti Tailoring, at the top of Via dei Sarti, with the lane falling away below her toward the dark piazza and the sea, and the warm stone at her back, and Nonna's jacket on her shoulders.
 
 Behind her, in the niche, the lamp was burning.
 
 And beside it, sitting very straight with his hands folded in his lap and his beard combed and his eyes fixed on the open door, was the Lar. Mimmo sat beside him, holding his red cap in both hands, uncharacteristically silent.
 
-"*It is time,*" said the Lar quietly.
+"It is time," said the Lar quietly.
 
 Rosa didn't turn around. She was looking up.
 
@@ -3772,19 +3772,19 @@ The stars went on falling.
 
 The Lar lowered his arms. He looked down at himself—at the bright white toga, at his own small hands, solid and warm and brown. He looked up at Rosa, standing in the doorway in her honey-colored jacket with tears running down her face.
 
-"*Look,*" he said, in a voice of total, childlike wonder. "*Look, granddaughter. My toga. It is WHITE.*"
+"Look," he said, in a voice of total, childlike wonder. "Look, granddaughter. My toga. It is WHITE."
 
 "I see it," said Rosa, laughing and crying at once.
 
-"*It has not been white since Diocletian!*"
+"It has not been white since Diocletian!"
 
 "I know."
 
-"*Mimmo! Look at my toga!*"
+"Mimmo! Look at my toga!"
 
-"*I see, I see, grandpa,*" said the little monk, wiping his eyes with his red cap. "*Is very white. Very nice. Very senator.*"
+"I see, I see, grandpa," said the little monk, wiping his eyes with his red cap. "Is very white. Very nice. Very senator."
 
-"*It is magnificent,*" said the Lar, and turned around twice in the niche to admire it from every angle, and nearly fell off the edge, and was caught by a small brown hand.
+"It is magnificent," said the Lar, and turned around twice in the niche to admire it from every angle, and nearly fell off the edge, and was caught by a small brown hand.
 
 Down in the piazza, the first firework went up—a great bloom of gold and red over the harbor, reflected in the black water—and four hundred people cheered. Somewhere below, the band struck up again. And from the long table at the end of the piazza, a thin, high, cracked old voice began to sing a Ligurian love song, and a second voice—a woman's, loud and slightly off-key and entirely happy—joined in.
 
@@ -3798,7 +3798,7 @@ She had given her answer.
 
 She didn't see him at first.
 
-She was turning back into the shop, wiping her eyes on the sleeve of the honey-colored jacket, about to tell the Lar to stop spinning before he fell off the niche, when something made her pause. Some instinct. Some change in the air, like the soft pressure before a storm.
+She was turning back into the shop, wiping her eyes on her sleeve, about to tell the Lar to stop spinning before he fell off the niche, when something made her pause. Some instinct. Some change in the air, like the soft pressure before a storm.
 
 She looked down Via dei Sarti, toward the dark piazza.
 
@@ -3812,19 +3812,19 @@ He stood there, looking up at her, at the golden light pouring out of the open d
 
 He just waited.
 
-Rosa's heart stopped, and started again, and began to beat very hard and very fast, like a sewing machine on a long seam.
+Rosa's heart stopped, and started again, and began to beat very hard and very fast, like a treadle under a hurried foot.
 
 Behind her, in the niche, the Lar had stopped spinning. He stood motionless in his bright white toga, looking past Rosa, down the lane, at the man and the dog in the starlight.
 
-"*Ah,*" he said softly.
+"Ah," he said softly.
 
 And then, to Rosa, very gently:
 
-"*Go on, granddaughter. You know what to do. You have always known.*"
+"Go on, granddaughter. You know what to do. You have always known."
 
 # Chapter Twenty
 
-## Lemons and Loose Threads
+## Lemons & Loose Threads
 
 She walked down the lane to meet him.
 
@@ -3908,7 +3908,7 @@ He looked at it. Then he sat. Carefully, the way a big man sits on a small stool
 
 Rosa spread the jacket on the cutting table under the green-shaded lamp.
 
-It was worse than she'd thought. Four years of wear on top of the tear. The linen had gone soft and thin at the elbows, and the cuffs were frayed, and the long rip down the right sleeve—from the cuff almost to the elbow, a few inches longer since the day it had caught on that branch up on the terraces—had stretched and puckered and been rained on and sun-bleached until the edges were furred and pale. In places the threads had worn right through.
+It was worse than she'd thought. Four years of wear on top of the tear. The linen had gone soft and thin at the elbows, and the cuffs were frayed, and the long rip down the right sleeve—from the cuff to just past the elbow now, a few inches longer than before it had snagged on that branch up on the terraces—had stretched and puckered and been rained on and sun-bleached until the edges were furred and pale. In places the threads had worn right through.
 
 But it was good linen. Elena had chosen it well. And the cut was beautiful still—fourteen fittings' worth of beautiful. The shoulders sat right. The collar rolled. It was a jacket made to be remembered for the rest of a man's life, and it had been.
 
@@ -3932,13 +3932,13 @@ He laughed, telling it. Rosa didn't think he knew he was doing it. A low, rusty,
 
 She sewed, and listened, and didn't look up.
 
-She closed the long tear stitch by stitch, from the cuff up toward the elbow. Tiny stitches, close and even, drawing the soft worn edges of the linen back together over the backing strip. The silver thread went through the cloth like it had been waiting to. And as she sewed, she felt it—the small tiredness, the warm heaviness settling into her shoulders and the backs of her hands. But tonight it was different. It was lighter than it had ever been. As though, this time, someone else were carrying half of it.
+She closed the long tear stitch by stitch, from the cuff up toward the elbow. Tiny stitches, close and even, drawing the soft worn edges of the linen back together over the backing strip. The gray-gold thread went through the cloth like it had been waiting to. And as she sewed, she felt it—the small tiredness, the warm heaviness settling into her shoulders and the backs of her hands. But tonight it was different. It was lighter than it had ever been. As though, this time, someone else were carrying half of it.
 
 She looked up once, near the end, and saw why.
 
 Mattia had stopped talking. He was sitting on the stool with his big hands loose on his knees, watching her needle. And his face—
 
-His face was open. Not like a door. Like a window. Like a room that has been shut up all winter, with the shutters suddenly thrown back and the light pouring in.
+His face was open. Not the way a door opens a crack to see who is knocking. All the way, like shutters thrown back on the first warm morning of the year, with the light pouring in.
 
 She finished the sleeve. She tied off the thread. She cut it with Nonna's good scissors—*not* with her teeth; Nonna would have known—and laid the needle down.
 
@@ -3950,7 +3950,7 @@ Mattia looked at it.
 
 Then he stood up, and took the jacket from the cutting table, and put it on.
 
-He settled it on his shoulders. He shook out the sleeves. He looked down at his right arm—at the long pale line running up the inside of it, from the cuff almost to the elbow.
+He settled it on his shoulders. He shook out the sleeves. He looked down at his right arm—at the long pale line running up the inside of it, from the cuff to just past the elbow.
 
 And Rosa watched him stand up straighter.
 
@@ -3998,7 +3998,7 @@ He unfolded it. He read it. And then he handed it to Rosa without a word, and sh
 
 *—A.B.*
 
-*P.S. Rosa, he has a face like a closed door. Don't let that fool you. It's only that nobody has knocked properly in a long time.*
+*P.S. Rosa, he has a face like a closed door. Do not let that fool you. It is only that nobody has knocked properly in a long time.*
 
 ---
 
@@ -4036,17 +4036,17 @@ When they finally stepped apart, Rosa found that she was laughing, and that her 
 
 Behind them, in the shop, a small voice cleared its throat.
 
-"*Ahem.*"
+"Ahem."
 
 They both turned. Mattia, Rosa noticed, turned exactly as fast as she did.
 
 The Lar was standing on the counter in his bright white toga, with his arms folded and his beard bristling and his face arranged into an expression of the utmost dignity.
 
-"*That,*" he said, "*was adequate.*"
+"That," he said, "was adequate."
 
 And then, to Rosa, much more quietly, with a small, private, entirely undignified smile:
 
-"*Olives, granddaughter. Taggiasca. It has been a very long night.*"
+"Olives, granddaughter. Taggiasca. It has been a very long night."
 
 ---
 
@@ -4062,7 +4062,9 @@ A great deal had happened since August.
 
 The partnership with Sacchi Hospitality had been signed in October—read over, at Rosa's insistence, by a lawyer from Genoa who was *not* Rinaldi, and who had made her sign only four papers. It contained one clause Rosa had written herself, in pencil, in the margin: *Castellare comes first.* The town's mending would always be done before the guests', at Castellare prices—which was to say in cash when people had it, and in eggs, focaccia, and gossip when they didn't. Leonardo had initialed it without a word.
 
-Don Aurelio had found her father's baptismal record in the parish register—1950, in his predecessor's spidery hand—and walked it down to the town hall himself, so that Rosa's application for Italian citizenship could begin. Her father had been born in Castellare, which made her, as far as the Republic was concerned, an Italian who had simply been away for a while. The whole town knew by Sunday. The last of the money for the walls had come through in November. On Tuesday and Thursday afternoons now, small groups of very polite and slightly bewildered guests from Leonardo's scattered hotel came up the lane to sit at the long cutting table and learn to sew on buttons, and darn socks, and turn up a hem. Most of them were terrible at it. A few were not. One, a retired surgeon from Hamburg, had cried when he finished his first buttonhole, and had booked the same room for next summer.
+The last of the money for the walls had come through in November. On Tuesday and Thursday afternoons now, small groups of very polite and slightly bewildered guests from Leonardo's scattered hotel came up the lane to sit at the long cutting table and learn to sew on buttons, and darn socks, and turn up a hem. Most of them were terrible at it. A few were not. One, a retired surgeon from Hamburg, had cried when he finished his first buttonhole, and had booked the same room for next summer.
+
+Don Aurelio had found Rosa's father's baptismal record in the parish register—1950, in his predecessor's spidery hand—and walked it down to the town hall himself, so that her application for Italian citizenship could begin. Her father had been born in Castellare, which made her, as far as the Republic was concerned, an Italian who had simply been away for a while. The whole town knew by Sunday.
 
 She had called Mr. Kwan at the end of August—one o'clock in Castellare, seven in the morning in Boston, just as he was unlocking the shop—to tell him she was not coming back. There had been a long silence on the line. Then he had said, "I know. My wife said so in June." Another silence. "The back room goes to my nephew. He is getting better. A little. Send me a picture of your shop, Rosa." She had sent him a dozen. He had answered every one of them with the same thumbs-up, which, from Mr. Kwan, was practically a sonnet.
 
@@ -4079,21 +4081,21 @@ He came down the hill every Sunday now, in that same jacket, as instructed. He s
 
 And the Lar had eaten, by Rosa's careful estimate, eleven kilos of Taggiasca olives since August, and had not faded once. Not even at the edges.
 
-"*Granddaughter,*" he said now, from the niche, where he was sitting beside the lamp in his bright white toga, playing a long, bitter, ongoing game of cards with Mimmo, using a deck that Mimmo had cut down from an old one of Franco's. "*Your daughter's train arrives at four.*"
+"Granddaughter," he said now, from the niche, where he was sitting beside the lamp in his bright white toga, playing a long, bitter, ongoing game of cards with Mimmo, using a deck that Mimmo had cut down from an old one of Franco's. "Your daughter's train arrives at four."
 
 "I know."
 
-"*It is half past two.*"
+"It is half past two."
 
 "I *know*." Rosa smoothed the front of her honey-colored jacket. She had been smoothing it all day. "I'm going down to the station at three. Mattia's coming with the car to bring her bags up."
 
-"*Mattia,*" said Mimmo, with deep relish, "*is coming with the car.*"
+"Mattia," said Mimmo, with deep relish, "is coming with the car."
 
-"*Mattia is always coming with something,*" said the Lar. "*Lemons. Firewood. That enormous dog.*" He laid down a card with a snap. "*Yesterday he came with a ladder to fix a shutter that was not broken. I watched him. He unscrewed it first so he could fix it.*"
+"Mattia is always coming with something," said the Lar. "Lemons. Firewood. That enormous dog." He laid down a card with a snap. "Yesterday he came with a ladder to fix a shutter that was not broken. I watched him. He unscrewed it first so he could fix it."
 
 "He did not."
 
-"*Granddaughter, I have been watching men pretend to fix things for nineteen centuries. I know the signs.*"
+"Granddaughter, I have been watching men pretend to fix things for nineteen centuries. I know the signs."
 
 Rosa was laughing when the thimble bell rang.
 
@@ -4115,15 +4117,15 @@ The old woman stood in the doorway of Benedetti Tailoring with the snow melting 
 
 Then she looked at Rosa.
 
-"Good afternoon," she said. Her voice was like dry leaves, and like a crackling fire, and like the creak of an old door. "I'm told you mend things here."
+"Good afternoon," she said. Her voice was like dry leaves, and like a crackling fire, and like the creak of an old door. "I am told you mend things here."
 
 She swung the sack down from her shoulder and set it gently on the floor. Then she unwound the black shawl from her head, and held it out. It was ancient, and patched, and full of holes—and one long side of it had been torn almost in two, a great ragged rent from one corner nearly to the other, as though it had caught on something very sharp, very high up, in the dark. A chimney pot, perhaps.
 
-"I don't have much time," said the old woman. She smiled, and her face crinkled up like a walnut, and her black eyes sparkled. "I have to leave on the night of the fifth of January. And I can't fly with a torn shawl."
+"I do not have much time," said the old woman. She smiled, and her face crinkled up like a winter apple, and her black eyes sparkled. "I have to leave on the night of the fifth of January. And I cannot fly with a torn shawl."
 
 In the niche, very faintly, the Lar whispered:
 
-"*Oh, no. Oh, Jupiter. Not* her."
+"Oh, no. Oh, Jupiter. Not *her*."
 
 Rosa looked at the old woman with the broom. At the torn black shawl in her gnarled, outstretched hands. At the sack on the floor, clinking softly.
 
