@@ -13,3 +13,4 @@
 | 2026-12-19 | Libro 1: seconda revisione madrelingua (revisione 8, 156 correzioni con registro prima→dopo), Genoa/drystone wall/First Communion uniformati; copertina corretta (titolo più nitido e staccato dalla cornice, rami dorati, ditale, retro pulito) | output/2026-12-18-libro-1-cozy-fantasy/ |
 | 2026-12-19 | Libro 1: revisione 11 madrelingua riga per riga (37 correzioni) + coerenza applicata (calendario, filo, corsivi, ripetizioni); KDP rigenerati (184 pagine, dorso invariato); proposte fan 5 stelle in attesa di approvazione | Luna |
 | 2026-12-19 | Libro 1: revisione 15 + 12 migliorie fan applicate; testo definitivo (188 pagine). Proposte rev16 rifiutate dalla titolare. Copertina cartaceo da rifare per dorso 0,47" | Luna |
+| 2026-12-19 | Libro 1: scelta copertina blu; copertina cartaceo rifatta per 188 pagine (dorso 0,47") | Luna |

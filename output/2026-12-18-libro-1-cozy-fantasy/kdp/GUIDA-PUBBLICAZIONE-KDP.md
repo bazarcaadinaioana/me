@@ -11,7 +11,7 @@
 | Cartaceo: copertina completa (retro + dorso + fronte) | `kdp/Lemons-and-Loose-Threads-COPERTINA-CARTACEO.pdf` |
 | Descrizione per Amazon | sezione "Descrizione per Amazon" nel `README.md` del libro |
 
-> ⚠️ La copertina del cartaceo va calcolata per **188 pagine su carta crema** (dorso 0,47 pollici, cioè 1,19 cm). ⚠️ Il file attuale della copertina cartaceo è ancora per 184 pagine: va rifatto prima di caricarlo. Se cambi qualcosa nel testo, il numero di pagine cambia: chiedici di rigenerare interno e copertina insieme.
+> ⚠️ La copertina del cartaceo va calcolata per **188 pagine su carta crema** (dorso 0,47 pollici, cioè 1,19 cm). Il file della copertina cartaceo è già fatto per 188 pagine (3816×2775 px, 300 dpi). Se cambi qualcosa nel testo, il numero di pagine cambia: chiedici di rigenerare interno e copertina insieme.
 
 ---
 
