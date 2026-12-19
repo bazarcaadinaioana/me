@@ -148,8 +148,8 @@ Così com'è oggi: il ch10 è "a Thursday in **late** July"; il ch11 si svolge i
 - 1b · `capitoli/09.md`
   - attuale: `Chiara arrived fifteen minutes early for her first lesson on Monday,`
   - nuovo: `Chiara arrived fifteen minutes early for her first lesson that same afternoon,`
-- 1c · `capitoli/10.md`
-  - attuale: `It was a Thursday in late July,`
+- 1c · `capitoli/10.md` (nel frattempo un'altra revisione ha cambiato "late July" in "the beginning of July". Non basta: un giovedì di inizio luglio, il 2 o il 9, viene **prima** dei pansoti del 12 luglio, eppure in questo capitolo Don Aurelio chiede a Rosa di raccontarglieli)
+  - attuale: `It was a Thursday at the beginning of July,`
   - nuovo: `It was a Monday in the middle of July,`
   - (Il lunedì è giorno di lezione. Don Aurelio ha perso i pansoti "il giorno prima" e il ch11, martedì, comincia proprio "the next morning".)
 - 1d · `capitoli/12.md`
