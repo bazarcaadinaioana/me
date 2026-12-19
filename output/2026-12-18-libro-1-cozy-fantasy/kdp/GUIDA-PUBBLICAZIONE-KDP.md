@@ -90,6 +90,7 @@ Se il previewer dice che la copertina ha una misura diversa da quella attesa, vu
 5. Prima di pubblicare ordina **una copia di prova** (*Request printed proofs*): costa solo la stampa e la spedizione. Guardala dal vero, poi clicca **Publish your paperback**.
 
 ## Passo 3 – Dopo la pubblicazione
+- **Pagina della collana:** dalla Bookshelf apri la scheda **Series**, scegli *The Mending Shop of Castellare* e clicca *Edit series details*. Nel campo **Description** incolla il testo di `kdp/DESCRIZIONE-COLLANA.txt`, dalla riga "Some things can't be fixed…" fino alla fine.
 - Su **author.amazon.com** (Author Central) crea la pagina autrice di Diana Moretti e collega i due formati.
 - Controlla che ebook e cartaceo compaiano nella stessa pagina prodotto (Amazon li collega in 1–3 giorni; se non succede, si chiede dal *Contact us* di KDP).
 - Prima di spendere in pubblicità aspetta le prime recensioni. Diana può chiederle nella nota finale del libro, come abbiamo già fatto.
