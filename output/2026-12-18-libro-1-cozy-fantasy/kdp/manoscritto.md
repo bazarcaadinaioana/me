@@ -126,7 +126,7 @@ Rosa stood there with her mouth slightly open.
 
 ---
 
-She packed one suitcase, then unpacked it and packed a smaller one, because she was going for two weeks to sign papers and that was all. She packed her good scissors—the Italian ones, heavy, with brass screws, the ones Nonna had sent for her eighteenth birthday with a note that said *Never cut paper with these or I will know*. She packed her pincushion, the old tomato, faded almost pink. She did not pack anything she would have called *nice*, because she did not own anything she would have called nice, because for the last twenty years every nice thing she'd made had been for someone else.
+She packed one suitcase, then unpacked it and packed a smaller one, because she was going for two weeks to sign papers and that was all. She packed her good scissors—the Italian ones, heavy, with brass screws, the ones that had been Nonna's own until she sent them for Rosa's eighteenth birthday, with a note that said *Never cut paper with these or I will know*. She packed her pincushion, the old tomato, faded almost pink. She did not pack anything she would have called *nice*, because she did not own anything she would have called nice, because for the last twenty years every nice thing she'd made had been for someone else.
 
 At the bottom of her drawer she found a bundle of Nonna's letters, tied with a strip of selvedge. She put them in her carry-on without quite deciding to.
 
@@ -1124,7 +1124,7 @@ Clutched to her chest was a fat, dog-eared sketchbook, bristling with pencil stu
 
 She held out the sketchbook.
 
-Rosa didn't want to take it. She was very aware of how tired she still was—the Communion jacket had left her wrung out for three days, and the Lar had been as good as his word about the needles; she had found one in a lemon only that morning. She was very aware that she was here until the tenth of August and not a day more, probably, maybe, and that a sixteen-year-old girl with Angela's eyes deserved better than a teacher with one foot on the plane.
+Rosa didn't want to take it. She was very aware of how tired she still was—the Communion jacket had left her wrung out for three days, and the Lar had been as good as his word about the needles; she had found one in a lemon only that morning. She was very aware that she was here until the middle of August and not a day more, probably, maybe, and that a sixteen-year-old girl with Angela's eyes deserved better than a teacher with one foot on the plane.
 
 She took the sketchbook anyway. Her hands did it before the rest of her could object.
 
