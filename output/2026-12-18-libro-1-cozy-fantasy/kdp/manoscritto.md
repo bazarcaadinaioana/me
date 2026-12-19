@@ -14,7 +14,7 @@ The Mending Shop of Castellare, Book One
 
 Copyright © 2026 Diana Moretti. All rights reserved.
 
-This is a work of fiction. Names, characters, places, and events are products of the author's imagination or are used fictitiously. Castellare is a fictional village; any resemblance to actual persons, living or dead, is entirely coincidental.
+This is a work of fiction. Names, characters, places, and events are products of the author's imagination or are used fictitiously. Castellare is a fictional village. Any resemblance to actual persons, living or dead, is entirely coincidental.
 
 No part of this book may be reproduced or used in any manner without the written permission of the author, except for the use of brief quotations in a book review.
 
@@ -4124,7 +4124,7 @@ Then she smiled, and held out her hands, and took the shawl.
 
 Thank you for spending a summer in Castellare.
 
-Castellare doesn't exist—but the Ligurian coast does, with its dry stone walls and lemon terraces, its focaccia and its *pansoti* with walnut sauce, its painted houses and its night of falling stars on the tenth of August. So does the Lar, the household spirit the ancient Romans honored with bread, wine, and a small flame in a niche in the wall. And so, of course, does the Befana.
+Castellare doesn't exist—but the Ligurian coast does, with its drystone walls and lemon terraces, its focaccia and its *pansoti* with walnut sauce, its painted houses and its night of falling stars on the tenth of August. So does the Lar, the household spirit the ancient Romans honored with bread, wine, and a small flame in a niche in the wall. And so, of course, does the Befana.
 
 If Rosa, the Lar, Angela, and the rest of the town made you smile, the kindest thing you can do is leave a short review. It helps other readers find their way up Via dei Sarti.
 
