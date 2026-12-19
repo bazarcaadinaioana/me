@@ -6,10 +6,10 @@
 | Cosa | File |
 |---|---|
 | Ebook: testo | `kdp/Lemons-and-Loose-Threads.epub` |
-| Ebook: copertina | `copertina/COPERTINA-DEFINITIVA-2560x3840.jpg` (alta definizione) |
+| Ebook: copertina | `kdp/COPERTINA-EBOOK-2560x3840.jpg` (alta definizione) |
 | Cartaceo: interno (6×9 pollici, carta crema) | `kdp/Lemons-and-Loose-Threads-INTERNO-6x9.pdf` (188 pagine) |
 | Cartaceo: copertina completa (retro + dorso + fronte) | `kdp/Lemons-and-Loose-Threads-COPERTINA-CARTACEO.pdf` |
-| Descrizione per Amazon | sezione "Descrizione per Amazon" nel `README.md` del libro |
+| Descrizione per Amazon | `kdp/DESCRIZIONE-AMAZON.txt` |
 
 > ⚠️ La copertina del cartaceo va calcolata per **188 pagine su carta crema** (dorso 0,47 pollici, cioè 1,19 cm). Il file della copertina cartaceo è già fatto per 188 pagine (3816×2775 px, 300 dpi). Se cambi qualcosa nel testo, il numero di pagine cambia: chiedici di rigenerare interno e copertina insieme.
 
@@ -34,7 +34,7 @@ Clicca **+ Create** e poi **Kindle eBook**. Le schermate sono tre.
 | Series | crea la serie **The Mending Shop of Castellare**, numero **1** |
 | Edition number | lascia vuoto |
 | Author | Diana Moretti |
-| Description | incolla la "Descrizione per Amazon" dal README del libro (testo inglese) |
+| Description | incolla il testo di `kdp/DESCRIZIONE-AMAZON.txt` (inglese) |
 | Publishing rights | *I own the copyright and I hold the necessary publishing rights* |
 | Primary audience | nessun contenuto sessualmente esplicito; età: lascia vuoto (è per adulti) |
 | Keywords (7 caselle) | slice of life found family feel good fantasy · paranormal women's fiction midlife heroine · second chance romance over 40 slow burn · women's fiction Italy Liguria travel · Roman mythology household spirit folklore · small town low stakes clean no spice · sewing tailor seamstress heroine |
@@ -44,7 +44,7 @@ Clicca **+ Create** e poi **Kindle eBook**. Le schermate sono tre.
 ### 1b. Kindle eBook Content
 1. **Manuscript**: carica `Lemons-and-Loose-Threads.epub`.
 2. **DRM**: a tua scelta. Quasi tutti gli autori indipendenti scelgono "No".
-3. **Kindle eBook Cover**: scegli *Upload a cover you already have* e carica `COPERTINA-DEFINITIVA-2560x3840.jpg`.
+3. **Kindle eBook Cover**: scegli *Upload a cover you already have* e carica `COPERTINA-EBOOK-2560x3840.jpg`.
 4. **AI-Generated Content**: Amazon chiede se hai usato l'intelligenza artificiale. **Rispondi Yes** sia per il testo sia per le immagini e scegli le opzioni che descrivono come sono stati fatti. Il testo è stato scritto con l'AI e poi rivisto più volte; l'illustrazione di copertina è stata generata con l'AI. Questa informazione non compare ai lettori, ma è obbligatoria e va data in modo veritiero.
 5. **Kindle eBook Preview**: clicca *Launch Previewer* e sfoglia il libro come su Kindle, telefono e tablet. Controlla l'indice, l'inizio dei capitoli e la nota finale.
 6. **ISBN**: per l'ebook non serve, lascia vuoto.
