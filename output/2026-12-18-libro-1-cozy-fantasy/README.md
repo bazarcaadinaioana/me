@@ -11,7 +11,7 @@
 | **Romanzo completo: 20 capitoli + epilogo, ~57.000 parole** | ✅ in `capitoli/` |
 | **Manoscritto unico + file per KDP** | ✅ in `kdp/`: `manoscritto.md`, `Lemons-and-Loose-Threads.epub` (ebook), `Lemons-and-Loose-Threads.docx` (Word, per il cartaceo o la revisione) |
 | Descrizione per Amazon | ✅ bozza qui sotto (da far rifinire a Benji) |
-| Copertina (Bianca) | ✅ **Definitiva (rifatta il 19/12): stile "metallo" su fondo blu, con colori veri.** Limoni gialli, foglie verdi, fiori bianchi, rocchetto d'argento della nonna con filo d'oro, forbici e ditale, in un'unica illustrazione senza giunte. Solo stelline bianche (niente stelle d'oro). Titolo grande avorio con bordo d'oro al centro, serie e "A Cozy Midlife Fantasy" in alto, autrice in oro in basso. Per i prossimi libri della serie si tiene lo stesso schema e si cambiano colori e fantasia. File: `copertina/COPERTINA-DEFINITIVA-2048x3072.jpg`, `copertina/COPERTINA-KINDLE-1600x2400.jpg`; cartaceo: `kdp/Lemons-and-Loose-Threads-COPERTINA-CARTACEO.pdf` (anteprima `copertina/COPERTINA-CARTACEO-anteprima.jpg`). Sorgenti in `copertina/nuovi-stili/sorgenti/`, versioni scartate in `copertina/scartate/` |
+| Copertina (Bianca) | ✅ **Definitiva (rifatta il 19/12): stile "metallo" su fondo blu, con colori veri.** Limoni gialli, foglie verdi, fiori bianchi, rocchetto d'argento della nonna con filo d'oro, forbici e ditale, in un'unica illustrazione senza giunte. Solo stelline bianche (niente stelle d'oro). Titolo grande avorio con bordo d'oro al centro, serie e "A Cozy Midlife Fantasy" in alto, autrice in oro in basso. Per i prossimi libri della serie si tiene lo stesso schema e si cambiano colori e fantasia. File: `copertina/COPERTINA-DEFINITIVA-2560x3840.jpg` (master in altissima definizione `copertina/COPERTINA-MASTER-4096x6144.png`; titolo ridisegnato al doppio della risoluzione per la massima nitidezza; prova su fondo verde in `copertina/prova-fondo-verde/`), `copertina/COPERTINA-KINDLE-1600x2400.jpg`; cartaceo: `kdp/Lemons-and-Loose-Threads-COPERTINA-CARTACEO.pdf` (anteprima `copertina/COPERTINA-CARTACEO-anteprima.jpg`). Sorgenti in `copertina/nuovi-stili/sorgenti/`, versioni scartate in `copertina/scartate/` |
 | Revisione completa (Luna) | ✅ fatta il 18/12: tutti i 20 capitoli riletti e corretti (vedi "Revisione del 18 dicembre") |
 | Rilettura di un lettore madrelingua | ⏳ consigliata prima di pubblicare |
 | Pubblicazione su KDP | ⏳ la fa la titolare |
@@ -206,7 +206,7 @@ Rilettura completa in inglese, capitolo per capitolo, con attenzione a date, et�
 ---
 
 ## Descrizione per Amazon (bozza, in inglese)
-> **She spent nineteen years as "the lady in the back." One summer in Italy, the whole town learns her name.**
+> **For nineteen years, she's been "the lady in the back." This summer, a whole town is about to learn her name.**
 >
 > At forty-eight, newly divorced Boston seamstress Rosa Benedetti is very good at being invisible. Then a call from Italy changes everything: her grandmother has left her a tiny tailor's shop in Castellare, a sun-washed village of lemon terraces and painted houses on the Ligurian coast.
 >
@@ -214,7 +214,7 @@ Rilettura completa in inglese, capitolo per capitolo, con attenzione a date, et�
 >
 > There's a silver spool whose thread never runs out—and whatever it mends in a garment, it can mend in the person who wears it. There's a grumpy, olive-obsessed household spirit—a Roman Lar—who has guarded the hearth for nineteen centuries and is fading fast. There's a baker who knows everything, a priest who can't keep a secret, a lonely sprite who hides the scissors, and a widowed lemon grower who refuses to let anyone touch his torn jacket.
 >
-> And there's a deadline: if the shop isn't mending again by the Night of the Falling Stars, the Lar will be gone forever.
+> And there's a deadline: if the shop isn't back in business by the Night of the Falling Stars, the Lar will be gone for good.
 >
 > **Perfect for readers who love:**
 > ✂️ a heroine over 40 finding herself again
