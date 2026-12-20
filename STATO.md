@@ -15,3 +15,4 @@
 | 2026-12-19 | Libro 1: revisione 15 + 12 migliorie fan applicate; testo definitivo (188 pagine). Proposte rev16 rifiutate dalla titolare. Copertina cartaceo da rifare per dorso 0,47" | Luna |
 | 2026-12-19 | Libro 1: scelta copertina blu; copertina cartaceo rifatta per 188 pagine (dorso 0,47") | Luna |
 | 2026-12-19 | Libro 1 PUBBLICATO dalla titolare su KDP: ebook + cartaceo (14,99 $) | Luna |
+| 2026-12-20 | Libro 1: ebook e cartaceo approvati da Amazon e in vendita | Luna |
