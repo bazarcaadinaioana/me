@@ -41,3 +41,19 @@ B0H45222LY
 
 Esclusi di proposito i grandi venditori con migliaia di recensioni (es. Jade Summer «Cozy Animals»): chi è su quelle pagine sceglie quasi sempre il libro famoso.
 Regola: dopo circa 20 clic senza vendite, mettere in pausa i libri che prendono clic e non vendono.
+
+## Revisione del 22/12 (dopo il controllo della titolare)
+La titolare ha visto che molti libri dell'elenco non hanno recensioni, quindi le loro pagine hanno poche visite. Nuovo elenco:
+
+Libri con il panda rosso (pochi visitatori, ma pubblico perfetto):
+B0FC6GP8CX, B0G2BKQW7M, B0FPB1QX5F, B0H3NZDMVH, B0H2YTD8Y8
+
+Libri cozy molto venduti (molte visite; fonte: guida KawaiiToons, 22/09/2026; Cozy Corner e Cozy Cuties citati come 1° e 2° nella classifica bambini di novembre da CrayonForge):
+B0D5HVSW5T Coco Wyo – Little Corner
+B0D4YLQRMP Coco Wyo – Cozy Friends
+B0DSDN3M6D Coco Wyo – Cozy Corner
+B0DL5SF36B Coco Wyo – Girl Moments
+1961737183 Jade Summer – 100 Bold Coloring Book
+
+Più la categoria «Coloring Books for Grown-Ups» con filtri: 4 stelle o più, prezzo 8–15 $.
+Numero di recensioni dei singoli libri: non verificato (Amazon blocca la lettura automatica delle pagine).
